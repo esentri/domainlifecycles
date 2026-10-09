@@ -308,15 +308,33 @@ their `SELECT` via `JdbcDialect.selectByColumnSql(...)` (see [dialects](#dialect
 passed to `selectWithSql`/`selectOne` directly is, by definition, already fully written by the caller and is
 not touched.
 
-A typical custom `findAll`-style query, resolving the resulting rows into full Aggregates via the fetcher:
+A typical custom `findAll`-style query, resolving the resulting rows into full Aggregates via the fetcher.
+`JdbcAggregateRepository` does not expose the connection provider or the schema metadata to subclasses, so the
+repository reads them off the injected `JdbcDomainPersistenceProvider` itself:
 
 ```Java
-public Stream<Order> findAllOrders() {
-    var fetcher = getFetcher();
-    var table = schemaMetadata.table("ORDER");
-    var records = JdbcRecordMapper.selectWithSql(connectionProvider, table, "SELECT * FROM " + table.qualifiedName());
-    return records.stream()
-        .map(record -> fetcher.fetchDeep(record).resultValue().get());
+@Component
+public class OrderRepository extends JdbcAggregateRepository<Order, OrderId> {
+
+    private final JdbcDomainPersistenceProvider jdbcDomainPersistenceProvider;
+    private final JdbcConnectionProvider connectionProvider;
+    private final JdbcSchemaMetadata schemaMetadata;
+
+    public OrderRepository(JdbcDomainPersistenceProvider jdbcDomainPersistenceProvider,
+                           PersistenceEventPublisher persistenceEventPublisher) {
+        super(Order.class, jdbcDomainPersistenceProvider, persistenceEventPublisher);
+        this.jdbcDomainPersistenceProvider = jdbcDomainPersistenceProvider;
+        this.connectionProvider = jdbcDomainPersistenceProvider.connectionProvider;
+        this.schemaMetadata = jdbcDomainPersistenceProvider.schemaMetadata;
+    }
+
+    public Stream<Order> findAllOrders() {
+        var fetcher = getFetcher();
+        var table = schemaMetadata.table("ORDER");
+        var records = JdbcRecordMapper.selectWithSql(connectionProvider, table, "SELECT * FROM " + table.qualifiedName());
+        return records.stream()
+            .map(record -> fetcher.fetchDeep(record).resultValue().get());
+    }
 }
 ```
 
@@ -327,20 +345,26 @@ difference is that a `RecordProvider<JdbcRecord, JdbcRecord>` operates on the ge
 sides, rather than on two distinct generated record types. Extending
 `io.domainlifecycles.jdbc.imp.JdbcRecordProvider` instead of implementing `RecordProvider<JdbcRecord,
 JdbcRecord>` directly gives access to the same `JdbcRecordMapper`-backed helpers as `protected` instance
-methods, so only `provide(JdbcRecord)`/`provideCollection(JdbcRecord)` need to be written:
+methods, so only `provide(JdbcRecord)`/`provideCollection(JdbcRecord)` need to be written. Within the
+`OrderRepository` shown above, using a dedicated fetcher instance, so the record provider does not affect the
+repository's default fetcher returned by `getFetcher()`:
 
 ```Java
-var itemTable = schemaMetadata.table("ORDER_ITEM");
-fetcher.withRecordProvider(
-    new JdbcRecordProvider(jdbcDomainPersistenceProvider) {
-        @Override
-        public Collection<JdbcRecord> provideCollection(JdbcRecord parentRecord) {
-            return selectByColumn(itemTable, "ORDER_ID", parentRecord.get("ID"));
-        }
-    },
-    Order.class,
-    OrderItem.class,
-    List.of("orderItems"));
+public Optional<Order> findOrderWithItems(OrderId id) {
+    var fetcher = new JdbcAggregateFetcher<Order, OrderId>(Order.class, jdbcDomainPersistenceProvider);
+    var itemTable = schemaMetadata.table("ORDER_ITEM");
+    fetcher.withRecordProvider(
+        new JdbcRecordProvider(jdbcDomainPersistenceProvider) {
+            @Override
+            public Collection<JdbcRecord> provideCollection(JdbcRecord parentRecord) {
+                return selectByColumn(itemTable, "ORDER_ID", parentRecord.get("ID"));
+            }
+        },
+        Order.class,
+        OrderItem.class,
+        List.of("orderItems"));
+    return fetcher.fetchDeep(id).resultValue();
+}
 ```
 
 <a name="or-mapping"></a>
