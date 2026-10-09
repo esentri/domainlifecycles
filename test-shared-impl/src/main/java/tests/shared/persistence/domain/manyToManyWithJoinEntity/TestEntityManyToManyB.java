@@ -37,7 +37,7 @@ public class TestEntityManyToManyB extends EntityBase<TestEntityManyToManyBId> {
     private TestEntityManyToManyBId id;
     private String name;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntityManyToManyB(TestEntityManyToManyBId id,
                                  long concurrencyVersion,
                                  String name

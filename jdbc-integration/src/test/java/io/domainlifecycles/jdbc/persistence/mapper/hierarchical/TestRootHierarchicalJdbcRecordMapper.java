@@ -27,10 +27,10 @@ public class TestRootHierarchicalJdbcRecordMapper extends AbstractRecordMapper<J
         }
         Long parentId = (Long) record.get(PhysicalNames.name("PARENT_ID"));
         return new InnerClassDomainObjectBuilder<>(TestRootHierarchical.builder()
-            .setId(new TestRootHierarchicalId((Long) record.get(PhysicalNames.name("ID"))))
-            .setName((String) record.get(PhysicalNames.name("NAME")))
-            .setParentId(parentId == null ? null : new TestRootHierarchicalId(parentId))
-            .setConcurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
+            .id(new TestRootHierarchicalId((Long) record.get(PhysicalNames.name("ID"))))
+            .name((String) record.get(PhysicalNames.name("NAME")))
+            .parentId(parentId == null ? null : new TestRootHierarchicalId(parentId))
+            .concurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
     }
 
     @Override

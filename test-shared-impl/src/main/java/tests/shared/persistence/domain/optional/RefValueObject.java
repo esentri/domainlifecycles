@@ -40,7 +40,7 @@ public class RefValueObject extends ValueObjectBase {
     private Optional<RefAggId> optionalRef;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public RefValueObject(String mandatoryText,
                           RefAggId optionalRef
     ) {

@@ -38,7 +38,7 @@ public class TestEntityAOneToOneFollowingLeading extends EntityBase<TestEntityAO
     private String name;
     private TestRootOneToOneFollowingLeadingId testRootId;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntityAOneToOneFollowingLeading(TestEntityAOneToOneFollowingLeadingId id,
                                                TestRootOneToOneFollowingLeadingId testRootId,
                                                long concurrencyVersion,

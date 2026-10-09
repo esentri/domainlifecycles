@@ -37,7 +37,7 @@ public class ThreeLevelVo extends ValueObjectBase {
     private final ThreeLevelVoLevelTwo levelTwoA;
     private final ThreeLevelVoLevelTwo levelTwoB;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ThreeLevelVo(long ownValue, ThreeLevelVoLevelTwo levelTwoA, ThreeLevelVoLevelTwo levelTwoB
     ) {
         this.ownValue = ownValue;

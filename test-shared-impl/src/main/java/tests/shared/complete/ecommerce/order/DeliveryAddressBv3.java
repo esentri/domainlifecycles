@@ -54,7 +54,7 @@ public class DeliveryAddressBv3 extends EntityBase<DeliveryAddressIdBv3> {
     @Size(max = 200)
     private String city;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public DeliveryAddressBv3(DeliveryAddressIdBv3 id,
                             long concurrencyVersion,
                             String name,

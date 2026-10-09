@@ -93,8 +93,8 @@ public class OrderRepository_SpringBoot_ITest {
 
         //when
         inserted.setPromoCodes(TestDataGenerator.newArrayListOf(
-            PromoCodeBv3.builder().setValue("ABC").build(),
-            PromoCodeBv3.builder().setValue("DEF").build()
+            PromoCodeBv3.builder().value("ABC").build(),
+            PromoCodeBv3.builder().value("DEF").build()
         ));
         OrderBv3 updated = orderRepository.update(inserted);
 
@@ -139,9 +139,9 @@ public class OrderRepository_SpringBoot_ITest {
         inserted.removeOrderItem(inserted.getOrderItems().get(0));
         inserted.getOrderComments().add(
             OrderCommentBv3.builder()
-                .setCommentText("Den Scheiß will ich doch nicht!")
-                .setCommentedAt(LocalDateTime.of(2021, 01, 2, 12, 2))
-                .setId(new OrderCommentIdBv3(3l))
+                .commentText("Den Scheiß will ich doch nicht!")
+                .commentedAt(LocalDateTime.of(2021, 01, 2, 12, 2))
+                .id(new OrderCommentIdBv3(3l))
                 .build()
         );
         OrderBv3 updated = orderRepository.update(inserted);
@@ -165,27 +165,27 @@ public class OrderRepository_SpringBoot_ITest {
         inserted.removeOrderItem(inserted.getOrderItems().get(0));
         inserted.getOrderComments().add(
             OrderCommentBv3.builder()
-                .setCommentText("Den Scheiß will ich doch nicht!")
-                .setCommentedAt(LocalDateTime.of(2021, 01, 2, 12, 2))
-                .setId(new OrderCommentIdBv3(3l))
+                .commentText("Den Scheiß will ich doch nicht!")
+                .commentedAt(LocalDateTime.of(2021, 01, 2, 12, 2))
+                .id(new OrderCommentIdBv3(3l))
                 .build()
         );
         inserted.addOrderItem(
             OrderItemBv3.builder()
-                .setId(new OrderItemIdBv3(3l))
-                .setUnitPrice(PriceBv3.builder()
-                    .setAmount(BigDecimal.ONE)
-                    .setCurrency(CurrencyEnumBv3.EUR)
+                .id(new OrderItemIdBv3(3l))
+                .unitPrice(PriceBv3.builder()
+                    .amount(BigDecimal.ONE)
+                    .currency(CurrencyEnumBv3.EUR)
                     .build())
-                .setQuantity(50)
-                .setArticleId(new ArticleIdBv3(1l))
+                .quantity(50)
+                .articleId(new ArticleIdBv3(1l))
                 .build()
         );
         inserted.getOrderComments().add(
             OrderCommentBv3.builder()
-                .setCommentText("Ne ich nehm's doch, aber nur die Hälfte! (Weil's jetzt billiger ist....hähähähä)")
-                .setCommentedAt(LocalDateTime.of(2021, 01, 2, 12, 3))
-                .setId(new OrderCommentIdBv3(4l))
+                .commentText("Ne ich nehm's doch, aber nur die Hälfte! (Weil's jetzt billiger ist....hähähähä)")
+                .commentedAt(LocalDateTime.of(2021, 01, 2, 12, 3))
+                .id(new OrderCommentIdBv3(4l))
                 .build()
         );
         OrderBv3 updated = orderRepository.update(inserted);
@@ -207,13 +207,13 @@ public class OrderRepository_SpringBoot_ITest {
         //when
         inserted.getOrderItems().add(
             OrderItemBv3.builder()
-                .setId(new OrderItemIdBv3(3l))
-                .setUnitPrice(PriceBv3.builder()
-                    .setAmount(BigDecimal.ONE)
-                    .setCurrency(CurrencyEnumBv3.EUR)
+                .id(new OrderItemIdBv3(3l))
+                .unitPrice(PriceBv3.builder()
+                    .amount(BigDecimal.ONE)
+                    .currency(CurrencyEnumBv3.EUR)
                     .build())
-                .setQuantity(50)
-                .setArticleId(new ArticleIdBv3(1l))
+                .quantity(50)
+                .articleId(new ArticleIdBv3(1l))
                 .build()
         );
 

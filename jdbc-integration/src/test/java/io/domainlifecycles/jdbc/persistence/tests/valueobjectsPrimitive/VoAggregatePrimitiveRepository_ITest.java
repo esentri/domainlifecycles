@@ -163,56 +163,56 @@ public class VoAggregatePrimitiveRepository_ITest extends JdbcBasePersistence_IT
         VoAggregatePrimitive inserted = voAggregatePrimitiveRepository.insert(r);
         VoAggregatePrimitive copy = persistenceEventTestHelper.kryo.copy(inserted);
         copy.setComplex(ComplexVoPrimitive.builder()
-            .setNum(5l)
-            .setVal(88l)
+            .num(5l)
+            .val(88l)
             .build());
         copy.setNested(NestedVoPrimitive.builder()
-            .setSimple(SimpleVoPrimitive.builder()
-                .setVal(88l)
+            .simple(SimpleVoPrimitive.builder()
+                .val(88l)
                 .build())
-            .setComplex(ComplexVoPrimitive.builder()
-                .setNum(6l)
-                .setVal(88l)
+            .complex(ComplexVoPrimitive.builder()
+                .num(6l)
+                .val(88l)
                 .build())
             .build());
         copy.setSimple(SimpleVoPrimitive.builder()
-            .setVal(88l)
+            .val(88l)
             .build());
         copy.setOptionalSimple(Optional.of(SimpleVoPrimitive.builder()
-            .setVal(88l)
+            .val(88l)
             .build()));
         copy.setOptionalNested(Optional.of(
             NestedVoPrimitive.builder()
-                .setSimple(SimpleVoPrimitive.builder()
-                    .setVal(88l)
+                .simple(SimpleVoPrimitive.builder()
+                    .val(88l)
                     .build())
-                .setComplex(ComplexVoPrimitive.builder()
-                    .setNum(6l)
-                    .setVal(88l)
+                .complex(ComplexVoPrimitive.builder()
+                    .num(6l)
+                    .val(88l)
                     .build())
                 .build()
         ));
         copy.setOptionalComplex(Optional.of(
             ComplexVoPrimitive.builder()
-                .setNum(5l)
-                .setVal(88l)
+                .num(5l)
+                .val(88l)
                 .build()
         ));
         copy.setRecordMappedComplex(ComplexVoPrimitive.builder()
-            .setNum(5l)
-            .setVal(88l)
+            .num(5l)
+            .val(88l)
             .build());
         copy.setRecordMappedNested(NestedVoPrimitive.builder()
-            .setSimple(SimpleVoPrimitive.builder()
-                .setVal(88l)
+            .simple(SimpleVoPrimitive.builder()
+                .val(88l)
                 .build())
-            .setComplex(ComplexVoPrimitive.builder()
-                .setNum(6l)
-                .setVal(88l)
+            .complex(ComplexVoPrimitive.builder()
+                .num(6l)
+                .val(88l)
                 .build())
             .build());
         copy.setRecordMappedSimple(SimpleVoPrimitive.builder()
-            .setVal(88l)
+            .val(88l)
             .build());
         persistenceEventTestHelper.resetEventsCaught();
 

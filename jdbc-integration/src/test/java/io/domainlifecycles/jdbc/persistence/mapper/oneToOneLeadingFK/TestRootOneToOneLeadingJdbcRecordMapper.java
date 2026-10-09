@@ -22,9 +22,9 @@ public class TestRootOneToOneLeadingJdbcRecordMapper extends AbstractRecordMappe
             return null;
         }
         return new InnerClassDomainObjectBuilder<>(TestRootOneToOneLeading.builder()
-            .setId(new TestRootOneToOneLeadingId((Long) record.get(PhysicalNames.name("ID"))))
-            .setName((String) record.get(PhysicalNames.name("NAME")))
-            .setConcurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
+            .id(new TestRootOneToOneLeadingId((Long) record.get(PhysicalNames.name("ID"))))
+            .name((String) record.get(PhysicalNames.name("NAME")))
+            .concurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
     }
 
     @Override

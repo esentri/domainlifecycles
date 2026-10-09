@@ -35,7 +35,7 @@ public class ConverterStringVo extends ValueObjectBase {
 
     private final String value;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ConverterStringVo(String value) {
         this.value = value;
     }

@@ -132,7 +132,7 @@ DLC provides following core features:
     * The SootUp based analysis implementation is a module of its own
       (`io.domainlifecycles:static-analysis-sootup`), so reading a result does not require it
     * JSON (de)serialization of an analysis result, so it can be produced once and consumed
-      elsewhere, e.g. by an external diagram viewer tool:
+      elsewhere, e.g. by the [DLC Diagram Viewer](https://github.com/esentri/diagram-viewer):
       [`static-analysis-serialization-jackson3`](static-analysis-serialization-jackson3/readme.md)
         * Optional Jackson 2 legacy support:
           [`static-analysis-serialization-jackson2`](static-analysis-serialization-jackson2/readme.md)
@@ -292,7 +292,7 @@ at runtime. Diagrams can be restricted to structural filters (packages, blacklis
 classes taking part in a concrete call flow, forward (`includeFlowsFrom`, "what does this lead to") or backward
 (`includeFlowsTo`, "what leads into this"), and can optionally render non-domain classes (e.g. controllers) that
 reference or are referenced by a service kind. The plugins also support exporting the domain model as JSON and
-uploading it to an external diagram viewer. See [dlc-plugins/readme.md](./dlc-plugins/readme.md) for full
+uploading it to the [DLC Diagram Viewer](https://github.com/esentri/diagram-viewer). See [dlc-plugins/readme.md](./dlc-plugins/readme.md) for full
 configuration options and Gradle/Maven examples.
 
 The DLC plugin is configured to generate domain model diagrams. 

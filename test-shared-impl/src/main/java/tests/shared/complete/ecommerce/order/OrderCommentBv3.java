@@ -52,7 +52,7 @@ public class OrderCommentBv3 extends EntityBase<OrderCommentIdBv3> {
     private LocalDateTime commentedAt;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public OrderCommentBv3(OrderCommentIdBv3 id,
                                long concurrencyVersion,
                                String commentText,

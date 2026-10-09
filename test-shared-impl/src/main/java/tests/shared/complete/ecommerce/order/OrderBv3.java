@@ -73,7 +73,7 @@ public class OrderBv3 extends AggregateRootBase<OrderIdBv3> {
     private final List<OrderCommentBv3> orderComments;
     private List<PromoCodeBv3> promoCodes;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public OrderBv3(OrderIdBv3 id,
                          long concurrencyVersion,
                          Byte priority,

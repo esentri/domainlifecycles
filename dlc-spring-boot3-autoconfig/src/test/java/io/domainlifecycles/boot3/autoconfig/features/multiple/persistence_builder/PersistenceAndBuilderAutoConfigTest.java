@@ -99,8 +99,8 @@ public class PersistenceAndBuilderAutoConfigTest {
         );
 
         TestRootSimple trs = TestRootSimple.builder()
-            .setId(new TestRootSimpleId(1L))
-            .setName("TestRoot")
+            .id(new TestRootSimpleId(1L))
+            .name("TestRoot")
             .build();
         persistenceEventTestHelper.resetEventsCaught();
 
@@ -122,7 +122,7 @@ public class PersistenceAndBuilderAutoConfigTest {
 
     @Test
     public void testBuild() {
-        var aggregateRootTestBuilder = TestRootSimple.builder().setId(new TestRootSimpleId(5L)).setName("Test-Name");
+        var aggregateRootTestBuilder = TestRootSimple.builder().id(new TestRootSimpleId(5L)).name("Test-Name");
         var innerBuilder = new InnerClassDomainObjectBuilder<>(aggregateRootTestBuilder);
         var built = innerBuilder.build();
         assertThat(built).isNotNull();
@@ -168,7 +168,7 @@ public class PersistenceAndBuilderAutoConfigTest {
         repository.deleteById(id);
 
         //when: every operation gets a connection of its own from the pool
-        repository.insert(TestRootSimple.builder().setId(id).setName("WithoutTransaction").build());
+        repository.insert(TestRootSimple.builder().id(id).name("WithoutTransaction").build());
         TestRootSimple found = repository.findById(id).orElseThrow();
         found.setName("WithoutTransactionUpdated");
         repository.update(found);
@@ -185,7 +185,7 @@ public class PersistenceAndBuilderAutoConfigTest {
         SimpleAggregateRootRepository repository = repositoryForConnectionChecks();
         TestRootSimpleId id = new TestRootSimpleId(4713L);
         repository.deleteById(id);
-        repository.insert(TestRootSimple.builder().setId(id).setName("BeforeTransaction").build());
+        repository.insert(TestRootSimple.builder().id(id).name("BeforeTransaction").build());
         TransactionTemplate transaction = new TransactionTemplate(transactionManager);
         TransactionCacheProvider<?> cacheProvider =
             applicationContext.getBean("dlcTransactionCacheProvider", TransactionCacheProvider.class);

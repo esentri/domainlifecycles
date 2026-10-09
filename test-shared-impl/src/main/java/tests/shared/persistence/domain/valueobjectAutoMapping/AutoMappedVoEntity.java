@@ -42,7 +42,7 @@ public class AutoMappedVoEntity extends EntityBase<AutoMappedVoEntityId> {
     private Set<AutoMappedVoOneToManyEntity> valueObjectsOneToMany;
     private AutoMappedComplexVo myComplexVo;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public AutoMappedVoEntity(AutoMappedVoEntityId id,
                               AutoMappedVoAggregateRootId rootId,
                               long concurrencyVersion,

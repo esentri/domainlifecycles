@@ -119,7 +119,7 @@ public class RecordTestRepository_ITest extends BasePersistence_ITest {
     @Test
     public void buildVoWithAssertionError() {
         var ex = assertThrows(DomainAssertionException.class, () -> RecordVo.builder()
-            .setValue2(1l)
+            .value2(1l)
             .build());
         assertThat(ex.getMessage()).contains("value1");
 

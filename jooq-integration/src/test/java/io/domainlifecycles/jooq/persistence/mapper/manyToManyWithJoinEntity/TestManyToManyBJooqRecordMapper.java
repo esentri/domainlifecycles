@@ -24,9 +24,9 @@ public class TestManyToManyBJooqRecordMapper extends AbstractRecordMapper<TestEn
         }
         TestEntityManyToManyBRecord testEntityManyToManyBRecord = record.into(Tables.TEST_ENTITY_MANY_TO_MANY_B);
         return new InnerClassDomainObjectBuilder<TestEntityManyToManyB>(TestEntityManyToManyB.builder()
-            .setId(new TestEntityManyToManyBId(testEntityManyToManyBRecord.getId()))
-            .setName(testEntityManyToManyBRecord.getName())
-            .setConcurrencyVersion(testEntityManyToManyBRecord.getConcurrencyVersion()));
+            .id(new TestEntityManyToManyBId(testEntityManyToManyBRecord.getId()))
+            .name(testEntityManyToManyBRecord.getName())
+            .concurrencyVersion(testEntityManyToManyBRecord.getConcurrencyVersion()));
     }
 
     @Override

@@ -21,9 +21,9 @@ public class TestRootHierarchicalBackrefJooqRecordMapper extends AbstractRecordM
         TestRootHierarchicalBackrefRecord testRootHierarchicalRecord = record.into(
             Tables.TEST_ROOT_HIERARCHICAL_BACKREF);
         return new InnerClassDomainObjectBuilder<TestRootHierarchicalBackref>(TestRootHierarchicalBackref.builder()
-            .setId(new TestRootHierarchicalBackrefId(testRootHierarchicalRecord.getId()))
-            .setName(testRootHierarchicalRecord.getName())
-            .setConcurrencyVersion(testRootHierarchicalRecord.getConcurrencyVersion()));
+            .id(new TestRootHierarchicalBackrefId(testRootHierarchicalRecord.getId()))
+            .name(testRootHierarchicalRecord.getName())
+            .concurrencyVersion(testRootHierarchicalRecord.getConcurrencyVersion()));
     }
 
     @Override

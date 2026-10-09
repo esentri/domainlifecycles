@@ -36,7 +36,7 @@ public class ComplexVo extends ValueObjectBase {
     private final String valueA;
     private final SimpleVo valueB;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ComplexVo(String valueA, SimpleVo valueB
     ) {
         this.valueA = valueA;

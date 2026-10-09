@@ -89,13 +89,13 @@ public class ConfigurationRepository_ITest extends BasePersistence_ITest {
         // Create the configuration (first context which uses shared kernel)
         Configuration configuration = Configuration
             .builder()
-            .setId(new ConfigurationId(1L))
-            .setConcurrencyVersion(0)
-            .setClassA(GlobalConfigurationTableEntry.builder()
-                .setId(new GlobalConfigurationTableEntryId(1L))
-                .setConfigurationId(new ConfigurationId(1L))
-                .setX(73)
-                .setY(42)
+            .id(new ConfigurationId(1L))
+            .concurrencyVersion(0)
+            .classA(GlobalConfigurationTableEntry.builder()
+                .id(new GlobalConfigurationTableEntryId(1L))
+                .configurationId(new ConfigurationId(1L))
+                .x(73)
+                .y(42)
                 .build())
             .build();
 
@@ -108,13 +108,13 @@ public class ConfigurationRepository_ITest extends BasePersistence_ITest {
         // Create the antoher configuration (second context which uses shared kernel)
         AnotherConfiguration anotherConfiguration = AnotherConfiguration
             .builder()
-            .setId(new AnotherConfigurationId(1L))
-            .setConcurrencyVersion(0)
-            .setClassA(TangibleConfigurationTableEntry.builder()
-                .setId(new TangibleConfigurationTableEntryId(1L))
-                .setAnotherConfigurationId(new AnotherConfigurationId(1L))
-                .setX(73)
-                .setY(42)
+            .id(new AnotherConfigurationId(1L))
+            .concurrencyVersion(0)
+            .classA(TangibleConfigurationTableEntry.builder()
+                .id(new TangibleConfigurationTableEntryId(1L))
+                .anotherConfigurationId(new AnotherConfigurationId(1L))
+                .x(73)
+                .y(42)
                 .build())
             .build();
 

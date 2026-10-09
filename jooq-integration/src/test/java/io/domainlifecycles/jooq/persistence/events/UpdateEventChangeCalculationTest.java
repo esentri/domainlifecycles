@@ -131,8 +131,8 @@ public class UpdateEventChangeCalculationTest extends BasePersistence_ITest {
         OrderBv3 b = buildOrder();
         b.getOrderItems().get(0).setUnitPrice(PriceBv3
             .builder()
-            .setAmount(BigDecimal.valueOf(44))
-            .setCurrency(CurrencyEnumBv3.EUR)
+            .amount(BigDecimal.valueOf(44))
+            .currency(CurrencyEnumBv3.EUR)
             .build());
         DomainObjectInstanceAccessModel<UpdatableRecord<?>> bModel =
             persistenceConfiguration.domainPersistenceProvider.buildAccessModel(
@@ -188,54 +188,54 @@ public class UpdateEventChangeCalculationTest extends BasePersistence_ITest {
 
     private OrderBv3 buildOrder() {
         OrderBv3 b = OrderBv3.builder()
-            .setId(new OrderIdBv3(1l))
-            .setCustomerNumber(new CustomerNumberBv3("777777"))
-            .setPriority(Byte.valueOf("1"))
-            .setDeliveryAddress(
+            .id(new OrderIdBv3(1l))
+            .customerNumber(new CustomerNumberBv3("777777"))
+            .priority(Byte.valueOf("1"))
+            .deliveryAddress(
                 DeliveryAddressBv3.builder()
-                    .setId(new DeliveryAddressIdBv3(1l))
-                    .setName("Thor")
-                    .setCity("Donnerberg")
-                    .setPostalCode("77777")
-                    .setStreet("Hammerallee 7")
+                    .id(new DeliveryAddressIdBv3(1l))
+                    .name("Thor")
+                    .city("Donnerberg")
+                    .postalCode("77777")
+                    .street("Hammerallee 7")
                     .build()
             )
-            .setOrderComments(newArrayListOf(
+            .orderComments(newArrayListOf(
                 OrderCommentBv3.builder()
-                    .setId(new OrderCommentIdBv3(1l))
-                    .setCommentedAt(LocalDateTime.of(2021, 01, 1, 12, 0))
-                    .setCommentText("Mach schnell sonst kommt der Hammer!")
+                    .id(new OrderCommentIdBv3(1l))
+                    .commentedAt(LocalDateTime.of(2021, 01, 1, 12, 0))
+                    .commentText("Mach schnell sonst kommt der Hammer!")
                     .build(),
                 OrderCommentBv3.builder()
-                    .setId(new OrderCommentIdBv3(2l))
-                    .setCommentedAt(LocalDateTime.of(2021, 01, 2, 12, 0))
-                    .setCommentText("Der Donnergott grüßt!")
+                    .id(new OrderCommentIdBv3(2l))
+                    .commentedAt(LocalDateTime.of(2021, 01, 2, 12, 0))
+                    .commentText("Der Donnergott grüßt!")
                     .build()
             ))
-            .setOrderStatus(
+            .orderStatus(
                 OrderStatusBv3.builder()
-                    .setStatusChangedAt(LocalDateTime.of(2021, 01, 1, 12, 1))
-                    .setStatusCode(OrderStatusCodeEnumBv3.INITIAL)
-                    .setId(new OrderStatusIdBv3(1l))
+                    .statusChangedAt(LocalDateTime.of(2021, 01, 1, 12, 1))
+                    .statusCode(OrderStatusCodeEnumBv3.INITIAL)
+                    .id(new OrderStatusIdBv3(1l))
                     .build()
-            ).setOrderItems(
+            ).orderItems(
                 newArrayListOf(
                     OrderItemBv3.builder()
-                        .setId(new OrderItemIdBv3(1l))
-                        .setArticleId(new ArticleIdBv3(1l))
-                        .setQuantity(100)
-                        .setUnitPrice(PriceBv3.builder()
-                            .setAmount(BigDecimal.ONE)
-                            .setCurrency(CurrencyEnumBv3.EUR)
+                        .id(new OrderItemIdBv3(1l))
+                        .articleId(new ArticleIdBv3(1l))
+                        .quantity(100)
+                        .unitPrice(PriceBv3.builder()
+                            .amount(BigDecimal.ONE)
+                            .currency(CurrencyEnumBv3.EUR)
                             .build())
                         .build(),
                     OrderItemBv3.builder()
-                        .setId(new OrderItemIdBv3(2l))
-                        .setArticleId(new ArticleIdBv3(2l))
-                        .setQuantity(10)
-                        .setUnitPrice(PriceBv3.builder()
-                            .setAmount(BigDecimal.TEN)
-                            .setCurrency(CurrencyEnumBv3.EUR)
+                        .id(new OrderItemIdBv3(2l))
+                        .articleId(new ArticleIdBv3(2l))
+                        .quantity(10)
+                        .unitPrice(PriceBv3.builder()
+                            .amount(BigDecimal.TEN)
+                            .currency(CurrencyEnumBv3.EUR)
                             .build())
                         .build()
                 )
@@ -247,8 +247,8 @@ public class UpdateEventChangeCalculationTest extends BasePersistence_ITest {
 
     private TestRootSimple buildTestRootSimple() {
         TestRootSimple trs = TestRootSimple.builder()
-            .setId(new TestRootSimpleId(1l))
-            .setName("TestRoot")
+            .id(new TestRootSimpleId(1l))
+            .name("TestRoot")
             .build();
         return trs;
     }

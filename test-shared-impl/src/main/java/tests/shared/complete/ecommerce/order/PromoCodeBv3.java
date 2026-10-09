@@ -32,7 +32,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Builder;
 
 
-@Builder(setterPrefix = "set")
+@Builder
 public record PromoCodeBv3(
     @NotEmpty(message = "Ein Aktionscode darf nicht leer sein!") @Size(max = 15, message = "Ein Aktionscode darf aus " +
         "maximal 15 Zeichen bestehen!") String value

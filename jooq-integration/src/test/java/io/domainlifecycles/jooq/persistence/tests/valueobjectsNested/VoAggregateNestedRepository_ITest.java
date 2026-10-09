@@ -163,14 +163,14 @@ public class VoAggregateNestedRepository_ITest extends BasePersistence_ITest {
         VoAggregateNested r = TestDataGenerator.buildVoNestedEmpty();
         VoAggregateNested inserted = voAggregateNestedRepository.insert(r);
         VoAggregateNested copy = persistenceEventTestHelper.kryo.copy(inserted);
-        copy.setNestedEnumSingleValued(NestedEnumSingleValued.builder().setEnumValue(MyEnum.A).build());
-        copy.setNestedSimpleVo(NestedSimpleVo.builder().setNested(
-            tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().setVal(9l).build()).build());
-        copy.setNestedId(NestedId.builder().setIdRef(new VoAggregateNestedId(55l)).build());
-        copy.setNestedEnumSingleValuedList(List.of(NestedEnumSingleValued.builder().setEnumValue(MyEnum.B).build()));
-        copy.setNestedSimpleVoList(List.of(NestedSimpleVo.builder().setNested(
-            tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().setVal(90l).build()).build()));
-        copy.setNestedIdList(List.of(NestedId.builder().setIdRef(new VoAggregateNestedId(550l)).build()));
+        copy.setNestedEnumSingleValued(NestedEnumSingleValued.builder().enumValue(MyEnum.A).build());
+        copy.setNestedSimpleVo(NestedSimpleVo.builder().nested(
+            tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().val(9l).build()).build());
+        copy.setNestedId(NestedId.builder().idRef(new VoAggregateNestedId(55l)).build());
+        copy.setNestedEnumSingleValuedList(List.of(NestedEnumSingleValued.builder().enumValue(MyEnum.B).build()));
+        copy.setNestedSimpleVoList(List.of(NestedSimpleVo.builder().nested(
+            tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().val(90l).build()).build()));
+        copy.setNestedIdList(List.of(NestedId.builder().idRef(new VoAggregateNestedId(550l)).build()));
 
 
         persistenceEventTestHelper.resetEventsCaught();

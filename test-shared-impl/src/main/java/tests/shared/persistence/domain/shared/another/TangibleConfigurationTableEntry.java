@@ -36,7 +36,7 @@ public class TangibleConfigurationTableEntry extends Entry<TangibleConfiguration
     private TangibleConfigurationTableEntryId id;
     AnotherConfigurationId anotherConfigurationId;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TangibleConfigurationTableEntry(
         AnotherConfigurationId anotherConfigurationId,
         TangibleConfigurationTableEntryId id,

@@ -45,7 +45,7 @@ public class OrderStatusBv3 extends EntityBase<OrderStatusIdBv3> {
     @NotNull
     private LocalDateTime statusChangedAt;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public OrderStatusBv3(OrderStatusIdBv3 id,
                             long concurrencyVersion,
                             OrderStatusCodeEnumBv3 statusCode,

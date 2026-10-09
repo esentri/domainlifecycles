@@ -29,17 +29,17 @@ public class VehicleJdbcRecordMapper extends AbstractRecordMapper<JdbcRecord, Ve
         if (Bike.class.getSimpleName().equals(type)) {
             Long gears = (Long) record.get(PhysicalNames.name("GEARS"));
             return new InnerClassDomainObjectBuilder<>(Bike.builder()
-                .setId(id)
-                .setGears(gears.intValue())
-                .setLengthCm(lengthCm)
-                .setConcurrencyVersion(concurrencyVersion));
+                .id(id)
+                .gears(gears.intValue())
+                .lengthCm(lengthCm)
+                .concurrencyVersion(concurrencyVersion));
         }
         if (Car.class.getSimpleName().equals(type)) {
             return new InnerClassDomainObjectBuilder<>(Car.builder()
-                .setId(id)
-                .setBrand(Car.Brand.valueOf((String) record.get(PhysicalNames.name("BRAND"))))
-                .setLengthCm(lengthCm)
-                .setConcurrencyVersion(concurrencyVersion));
+                .id(id)
+                .brand(Car.Brand.valueOf((String) record.get(PhysicalNames.name("BRAND"))))
+                .lengthCm(lengthCm)
+                .concurrencyVersion(concurrencyVersion));
         }
         throw new IllegalStateException("Vehicles are only Cars or Bikes!");
     }

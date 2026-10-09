@@ -919,11 +919,11 @@ public class TestOneToManyJooqRecordMapper extends AbstractRecordMapper<TestEnti
         }
         TestEntityOneToManyRecord testEntityOneToManyRecord = record.into(Tables.TEST_ENTITY_ONE_TO_MANY);
         return new InnerClassDomainObjectBuilder<TestEntityOneToMany>(TestEntityOneToMany.builder()
-            .setId(new TestEntityOneToManyId(testEntityOneToManyRecord.getId()))
-            .setName(testEntityOneToManyRecord.getName())
-            .setTestRootId(testEntityOneToManyRecord.getTestRootId() == null ?
+            .id(new TestEntityOneToManyId(testEntityOneToManyRecord.getId()))
+            .name(testEntityOneToManyRecord.getName())
+            .testRootId(testEntityOneToManyRecord.getTestRootId() == null ?
                 null : new TestRootOneToManyId(testEntityOneToManyRecord.getTestRootId()))
-            .setConcurrencyVersion(testEntityOneToManyRecord.getConcurrencyVersion()), domainMirror);
+            .concurrencyVersion(testEntityOneToManyRecord.getConcurrencyVersion()), domainMirror);
     }
 
     @Override
@@ -1210,18 +1210,18 @@ public class VehicleRecordMapper extends AbstractRecordMapper<VehicleRecord, Veh
         VehicleRecord vehicleRecord = record.into(Tables.VEHICLE);
         if(Bike.class.getSimpleName().equals(vehicleRecord.getType())){
             return new InnerClassDomainObjectBuilder(Bike.builder()
-                .setId(new VehicleId(vehicleRecord.getId()))
-                .setGears(vehicleRecord.getGears().intValue())
-                .setLengthCm(vehicleRecord.getLengthCm())
-                .setConcurrencyVersion(vehicleRecord.getConcurrencyVersion())
+                .id(new VehicleId(vehicleRecord.getId()))
+                .gears(vehicleRecord.getGears().intValue())
+                .lengthCm(vehicleRecord.getLengthCm())
+                .concurrencyVersion(vehicleRecord.getConcurrencyVersion())
                 , domainMirror);
         }
         if(Car.class.getSimpleName().equals(vehicleRecord.getType())){
             return new InnerClassDomainObjectBuilder(Car.builder()
-                .setId(new VehicleId(vehicleRecord.getId()))
-                .setBrand(Car.Brand.valueOf(vehicleRecord.getBrand()))
-                .setLengthCm(vehicleRecord.getLengthCm())
-                .setConcurrencyVersion(vehicleRecord.getConcurrencyVersion())
+                .id(new VehicleId(vehicleRecord.getId()))
+                .brand(Car.Brand.valueOf(vehicleRecord.getBrand()))
+                .lengthCm(vehicleRecord.getLengthCm())
+                .concurrencyVersion(vehicleRecord.getConcurrencyVersion())
                 , domainMirror);
         }
         throw new IllegalStateException("Vehicles are only Cars or Bikes!");

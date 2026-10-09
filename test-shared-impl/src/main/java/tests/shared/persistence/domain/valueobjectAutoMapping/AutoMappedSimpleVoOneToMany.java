@@ -34,7 +34,7 @@ public class AutoMappedSimpleVoOneToMany extends ValueObjectBase {
 
     private final String value;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public AutoMappedSimpleVoOneToMany(String value
     ) {
         this.value = value;

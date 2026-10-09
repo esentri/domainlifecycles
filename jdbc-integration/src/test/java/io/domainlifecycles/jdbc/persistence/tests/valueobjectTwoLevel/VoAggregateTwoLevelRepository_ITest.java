@@ -105,7 +105,7 @@ public class VoAggregateTwoLevelRepository_ITest extends JdbcBasePersistence_ITe
         VoAggregateTwoLevel r = TestDataGenerator.buildVoAggregateTwoLevel();
         VoAggregateTwoLevel inserted = voAggregateTwoLevelRepository.insert(r);
         VoAggregateTwoLevel copy = persistenceEventTestHelper.kryo.copy(inserted);
-        copy.setLevelOne(VoLevelOne.builder().setSecond(VoLevelTwoA.builder().setText("MIDDLE").build()).build());
+        copy.setLevelOne(VoLevelOne.builder().second(VoLevelTwoA.builder().text("MIDDLE").build()).build());
         persistenceEventTestHelper.resetEventsCaught();
 
         //when

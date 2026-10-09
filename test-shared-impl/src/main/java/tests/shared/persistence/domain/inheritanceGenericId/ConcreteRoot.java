@@ -30,7 +30,7 @@ import lombok.Builder;
 
 public class ConcreteRoot extends AbstractRoot<ConcreteRootId> {
 
-    @Builder(setterPrefix = "set")
+    @Builder
     protected ConcreteRoot(ConcreteRootId id, String name, long concurrencyVersion) {
         super(id, name, concurrencyVersion);
     }

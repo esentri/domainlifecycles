@@ -42,7 +42,7 @@ public class TestEntity2 extends EntityBase<TestEntity2Id> {
     private TestRootId testRootId;
     private List<TestEntity3> testEntity3List;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntity2(TestEntity2Id id,
                        TestRootId testRootId,
                        String name,

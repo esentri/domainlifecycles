@@ -43,7 +43,7 @@ public class TestRootHierarchical extends AggregateRootBase<TestRootHierarchical
 
     private TestRootHierarchical child;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootHierarchical(TestRootHierarchicalId id,
                                 TestRootHierarchicalId parentId,
                                 long concurrencyVersion,

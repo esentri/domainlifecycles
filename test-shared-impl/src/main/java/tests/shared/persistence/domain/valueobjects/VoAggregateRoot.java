@@ -46,7 +46,7 @@ public class VoAggregateRoot extends AggregateRootBase<VoAggregateRootId> {
     private List<VoEntity> entities;
     private VoIdentityRef voIdentityRef;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public VoAggregateRoot(VoAggregateRootId id,
                            long concurrencyVersion,
                            String text,

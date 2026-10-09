@@ -39,7 +39,7 @@ public class TestRoot extends AggregateRootBase<TestRootId> {
     private TestEntity1 testEntity1;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRoot(TestRootId id,
                     long concurrencyVersion,
                     String name,

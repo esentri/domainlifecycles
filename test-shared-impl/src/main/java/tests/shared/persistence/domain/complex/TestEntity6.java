@@ -37,7 +37,7 @@ public class TestEntity6 extends EntityBase<TestEntity6Id> {
     private TestEntity6Id id;
     private String name;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntity6(TestEntity6Id id,
                        long concurrencyVersion,
                        String name

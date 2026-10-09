@@ -260,14 +260,14 @@ public class ComplexAggregateRootRepository_ITest extends JdbcBasePersistence_IT
         TestEntity3Id addedToId = inserted.getTestEntity1().getTestEntity2A().getTestEntity3List().get(0).getId();
         inserted.getTestEntity1().getTestEntity2A().getTestEntity3List().get(0).setTestEntity4List(Arrays.asList(
             TestEntity4.builder()
-                .setId(new TestEntity4Id(55l))
-                .setName("New1")
-                .setTestEntity3Id(addedToId)
+                .id(new TestEntity4Id(55l))
+                .name("New1")
+                .testEntity3Id(addedToId)
                 .build(),
             TestEntity4.builder()
-                .setId(new TestEntity4Id(56l))
-                .setName("New2")
-                .setTestEntity3Id(addedToId)
+                .id(new TestEntity4Id(56l))
+                .name("New2")
+                .testEntity3Id(addedToId)
                 .build()
         ));
         TestRoot updated = complexAggregateRootRepository.update(inserted);
@@ -357,10 +357,10 @@ public class ComplexAggregateRootRepository_ITest extends JdbcBasePersistence_IT
         insertedCopy.getTestEntity1().setTestEntity2B(null);
         insertedCopy.getTestEntity1().getTestEntity2A().getTestEntity3List().get(0).setName("Test2BTest3_1");
         insertedCopy.getTestEntity1().getTestEntity2A().getTestEntity3List().add(TestEntity3.builder()
-            .setId(new TestEntity3Id(45L))
-            .setName("Test2BTest3_2")
-            .setTestRootId(insertedCopy.getId())
-            .setTestEntity2Id(insertedCopy.getTestEntity1().getTestEntity2A().getId())
+            .id(new TestEntity3Id(45L))
+            .name("Test2BTest3_2")
+            .testRootId(insertedCopy.getId())
+            .testEntity2Id(insertedCopy.getTestEntity1().getTestEntity2A().getId())
             .build());
         persistenceEventTestHelper.resetEventsCaught();
         //when
@@ -397,10 +397,10 @@ public class ComplexAggregateRootRepository_ITest extends JdbcBasePersistence_IT
         insertedCopy.getTestEntity1().setTestEntity2B(null);
         insertedCopy.getTestEntity1().getTestEntity2A().getTestEntity3List().get(0).setName("Test2BTest3_1");
         insertedCopy.getTestEntity1().getTestEntity2A().getTestEntity3List().add(TestEntity3.builder()
-            .setId(new TestEntity3Id(45L))
-            .setName("Test2BTest3_1")
-            .setTestRootId(insertedCopy.getId())
-            .setTestEntity2Id(insertedCopy.getTestEntity1().getTestEntity2A().getId())
+            .id(new TestEntity3Id(45L))
+            .name("Test2BTest3_1")
+            .testRootId(insertedCopy.getId())
+            .testEntity2Id(insertedCopy.getTestEntity1().getTestEntity2A().getId())
             .build());
         persistenceEventTestHelper.resetEventsCaught();
         //when
@@ -484,23 +484,23 @@ public class ComplexAggregateRootRepository_ITest extends JdbcBasePersistence_IT
 
         preparedCopy.getTestEntity1().setTestEntity2A(null);
         TestEntity3 t2B_3_1 = TestEntity3.builder()
-            .setId(new TestEntity3Id(7l))
-            .setName("Test2BTest3_1")
-            .setTestRootId(inserted.getId())
-            .setTestEntity2Id(new TestEntity2Id(4l))
+            .id(new TestEntity3Id(7l))
+            .name("Test2BTest3_1")
+            .testRootId(inserted.getId())
+            .testEntity2Id(new TestEntity2Id(4l))
             .build();
         TestEntity3 t2B_3_2 = TestEntity3.builder()
-            .setId(new TestEntity3Id(8l))
-            .setName("Test2BTest3_2")
-            .setTestRootId(inserted.getId())
-            .setTestEntity2Id(new TestEntity2Id(4l))
+            .id(new TestEntity3Id(8l))
+            .name("Test2BTest3_2")
+            .testRootId(inserted.getId())
+            .testEntity2Id(new TestEntity2Id(4l))
             .build();
 
         preparedCopy.getTestEntity1().setTestEntity2B(TestEntity2.builder()
-            .setId(new TestEntity2Id(4l))
-            .setName("TestEntity 2 B")
-            .setTestRootId(inserted.getId())
-            .setTestEntity3List(TestDataGenerator.newArrayListOf(t2B_3_1, t2B_3_2))
+            .id(new TestEntity2Id(4l))
+            .name("TestEntity 2 B")
+            .testRootId(inserted.getId())
+            .testEntity3List(TestDataGenerator.newArrayListOf(t2B_3_1, t2B_3_2))
             .build());
 
         TestRoot updated = complexAggregateRootRepository.update(preparedCopy);

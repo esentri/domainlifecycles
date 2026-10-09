@@ -39,7 +39,7 @@ public class SimpleVoOneToMany2 extends ValueObjectBase {
     private final String value;
     private final Set<SimpleVoOneToMany3> oneToMany3Set;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public SimpleVoOneToMany2(String value, Set<SimpleVoOneToMany3> oneToMany3Set) {
         this.value = value;
         this.oneToMany3Set = oneToMany3Set;

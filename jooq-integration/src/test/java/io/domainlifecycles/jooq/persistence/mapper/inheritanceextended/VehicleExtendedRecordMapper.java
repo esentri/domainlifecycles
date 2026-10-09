@@ -21,17 +21,17 @@ public class VehicleExtendedRecordMapper extends AbstractRecordMapper<VehicleExt
         VehicleExtendedRecord vehicleRecord = record.into(Tables.VEHICLE_EXTENDED);
         if (BikeWithComponents.class.getSimpleName().equals(vehicleRecord.getType())) {
             return new InnerClassDomainObjectBuilder(BikeWithComponents.builder()
-                .setId(new VehicleExtendedId(vehicleRecord.getId()))
-                .setGears(vehicleRecord.getGears().intValue())
-                .setLengthCm(vehicleRecord.getLengthCm())
-                .setConcurrencyVersion(vehicleRecord.getConcurrencyVersion()));
+                .id(new VehicleExtendedId(vehicleRecord.getId()))
+                .gears(vehicleRecord.getGears().intValue())
+                .lengthCm(vehicleRecord.getLengthCm())
+                .concurrencyVersion(vehicleRecord.getConcurrencyVersion()));
         }
         if (CarWithEngine.class.getSimpleName().equals(vehicleRecord.getType())) {
             return new InnerClassDomainObjectBuilder(CarWithEngine.builder()
-                .setId(new VehicleExtendedId(vehicleRecord.getId()))
-                .setBrand(CarWithEngine.Brand.valueOf(vehicleRecord.getBrand()))
-                .setLengthCm(vehicleRecord.getLengthCm())
-                .setConcurrencyVersion(vehicleRecord.getConcurrencyVersion()));
+                .id(new VehicleExtendedId(vehicleRecord.getId()))
+                .brand(CarWithEngine.Brand.valueOf(vehicleRecord.getBrand()))
+                .lengthCm(vehicleRecord.getLengthCm())
+                .concurrencyVersion(vehicleRecord.getConcurrencyVersion()));
         }
         throw new IllegalStateException("VehiclesExtended are only CarWithEngine or BikeWithComponents!");
 

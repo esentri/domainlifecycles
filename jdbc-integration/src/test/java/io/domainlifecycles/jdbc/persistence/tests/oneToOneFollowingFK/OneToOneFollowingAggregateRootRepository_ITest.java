@@ -128,9 +128,9 @@ public class OneToOneFollowingAggregateRootRepository_ITest extends JdbcBasePers
         TestRootOneToOneFollowing insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityOneToOneFollowing testEntityOneToOneFollowing = TestEntityOneToOneFollowing.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityOneToOneFollowingId(3l))
-            .setTestRootId(insertedCopy.getId())
+            .name("TestEntityAdded")
+            .id(new TestEntityOneToOneFollowingId(3l))
+            .testRootId(insertedCopy.getId())
             .build();
 
         insertedCopy.setTestEntityOneToOneFollowing(testEntityOneToOneFollowing);

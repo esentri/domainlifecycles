@@ -31,9 +31,9 @@ public class VehicleRepository_ITest extends BasePersistence_ITest {
     public void testInsertCar() {
         //given
         Car car = Car.builder()
-            .setId(new VehicleId(1l))
-            .setBrand(Car.Brand.AUDI)
-            .setLengthCm(350)
+            .id(new VehicleId(1l))
+            .brand(Car.Brand.AUDI)
+            .lengthCm(350)
             .build();
         persistenceEventTestHelper.resetEventsCaught();
         //when
@@ -50,9 +50,9 @@ public class VehicleRepository_ITest extends BasePersistence_ITest {
     public void testUpdateCar() {
         //given
         Car car = Car.builder()
-            .setId(new VehicleId(1l))
-            .setBrand(Car.Brand.AUDI)
-            .setLengthCm(350)
+            .id(new VehicleId(1l))
+            .brand(Car.Brand.AUDI)
+            .lengthCm(350)
             .build();
         Car inserted = (Car) vehicleRepository.insert(car);
         Car insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
@@ -72,9 +72,9 @@ public class VehicleRepository_ITest extends BasePersistence_ITest {
     public void testDeleteCar() {
         //given
         Car car = Car.builder()
-            .setId(new VehicleId(1l))
-            .setBrand(Car.Brand.AUDI)
-            .setLengthCm(350)
+            .id(new VehicleId(1l))
+            .brand(Car.Brand.AUDI)
+            .lengthCm(350)
             .build();
         Car inserted = (Car) vehicleRepository.insert(car);
         persistenceEventTestHelper.resetEventsCaught();
@@ -93,9 +93,9 @@ public class VehicleRepository_ITest extends BasePersistence_ITest {
     public void testInsertBike() {
         //given
         Bike bike = Bike.builder()
-            .setId(new VehicleId(1l))
-            .setGears(18)
-            .setLengthCm(150)
+            .id(new VehicleId(1l))
+            .gears(18)
+            .lengthCm(150)
             .build();
         persistenceEventTestHelper.resetEventsCaught();
         //when
@@ -111,9 +111,9 @@ public class VehicleRepository_ITest extends BasePersistence_ITest {
     public void testUpdateBike() {
         //given
         Bike bike = Bike.builder()
-            .setId(new VehicleId(1l))
-            .setGears(18)
-            .setLengthCm(150)
+            .id(new VehicleId(1l))
+            .gears(18)
+            .lengthCm(150)
             .build();
         Bike inserted = (Bike) vehicleRepository.insert(bike);
         Bike insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
@@ -133,9 +133,9 @@ public class VehicleRepository_ITest extends BasePersistence_ITest {
     public void testDeleteBike() {
         //given
         Bike bike = Bike.builder()
-            .setId(new VehicleId(1l))
-            .setGears(18)
-            .setLengthCm(150)
+            .id(new VehicleId(1l))
+            .gears(18)
+            .lengthCm(150)
             .build();
         Bike inserted = (Bike) vehicleRepository.insert(bike);
         persistenceEventTestHelper.resetEventsCaught();
@@ -154,14 +154,14 @@ public class VehicleRepository_ITest extends BasePersistence_ITest {
     public void testFindAll() {
         //given
         Bike bike = Bike.builder()
-            .setId(new VehicleId(1l))
-            .setGears(18)
-            .setLengthCm(150)
+            .id(new VehicleId(1l))
+            .gears(18)
+            .lengthCm(150)
             .build();
         Car car = Car.builder()
-            .setId(new VehicleId(2l))
-            .setBrand(Car.Brand.AUDI)
-            .setLengthCm(350)
+            .id(new VehicleId(2l))
+            .brand(Car.Brand.AUDI)
+            .lengthCm(350)
             .build();
         persistenceEventTestHelper.resetEventsCaught();
         //when

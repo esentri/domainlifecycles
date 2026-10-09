@@ -36,7 +36,7 @@ public class BikeComponent extends ValueObjectBase {
     private final BikeComponentType type;
     private final String manufacturer;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public BikeComponent(BikeComponentType type, String manufacturer) {
         this.type = type;
         this.manufacturer = manufacturer;

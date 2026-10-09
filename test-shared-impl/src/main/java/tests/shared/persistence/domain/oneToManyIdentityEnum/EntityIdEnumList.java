@@ -45,7 +45,7 @@ public class EntityIdEnumList extends EntityBase<EntityIdEnumList.EntityIdEnumLi
     private List<MyId> idList;
     private ValueWithLists valueWithLists;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public EntityIdEnumList(EntityIdEnumListId id,
                             long concurrencyVersion,
                             List<MyEnum> enumList,

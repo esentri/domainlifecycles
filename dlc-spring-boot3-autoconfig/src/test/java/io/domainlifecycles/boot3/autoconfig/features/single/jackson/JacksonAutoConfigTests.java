@@ -83,7 +83,7 @@ public class JacksonAutoConfigTests {
 
     @Test
     public void testTestRootSimpleJacksonMapping() throws JsonProcessingException {
-        TestRootSimple testRootSimple = TestRootSimple.builder().setId(new TestRootSimpleId(1L)).setName("TEST").build();
+        TestRootSimple testRootSimple = TestRootSimple.builder().id(new TestRootSimpleId(1L)).name("TEST").build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(testRootSimple);
 
         TestRootSimple mappedTestRootSimple = objectMapper.readValue(json, TestRootSimple.class);

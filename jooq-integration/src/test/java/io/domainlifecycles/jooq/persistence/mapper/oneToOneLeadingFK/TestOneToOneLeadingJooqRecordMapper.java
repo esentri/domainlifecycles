@@ -23,9 +23,9 @@ public class TestOneToOneLeadingJooqRecordMapper extends AbstractRecordMapper<Te
         TestEntityOneToOneLeadingRecord testEntityOneToOneLeadingRecord = record.into(
             Tables.TEST_ENTITY_ONE_TO_ONE_LEADING);
         return new InnerClassDomainObjectBuilder<>(TestEntityOneToOneLeading.builder()
-            .setId(new TestEntityOneToOneLeadingId(testEntityOneToOneLeadingRecord.getId()))
-            .setName(testEntityOneToOneLeadingRecord.getName())
-            .setConcurrencyVersion(testEntityOneToOneLeadingRecord.getConcurrencyVersion()));
+            .id(new TestEntityOneToOneLeadingId(testEntityOneToOneLeadingRecord.getId()))
+            .name(testEntityOneToOneLeadingRecord.getName())
+            .concurrencyVersion(testEntityOneToOneLeadingRecord.getConcurrencyVersion()));
     }
 
     @Override

@@ -101,7 +101,7 @@ class JdbcAggregateRepositoryTest {
             TestRootSimple.class, domainPersistenceProvider, publishedActions::add);
 
         var id = (TestRootSimpleId) identityProvider.provideFor(TestRootSimple.class.getName());
-        var root = TestRootSimple.builder().setId(id).setConcurrencyVersion(0L).setName("Alice").build();
+        var root = TestRootSimple.builder().id(id).concurrencyVersion(0L).name("Alice").build();
 
         repository.insert(root);
 
@@ -135,12 +135,12 @@ class JdbcAggregateRepositoryTest {
         var childId2 = (TestEntityOneToManyId) identityProvider.provideFor(TestEntityOneToMany.class.getName());
 
         var child1 = TestEntityOneToMany.builder()
-            .setId(childId1).setConcurrencyVersion(0L).setName("Child A").setTestRootId(rootId).build();
+            .id(childId1).concurrencyVersion(0L).name("Child A").testRootId(rootId).build();
         var child2 = TestEntityOneToMany.builder()
-            .setId(childId2).setConcurrencyVersion(0L).setName("Child B").setTestRootId(rootId).build();
+            .id(childId2).concurrencyVersion(0L).name("Child B").testRootId(rootId).build();
         var root = TestRootOneToMany.builder()
-            .setId(rootId).setConcurrencyVersion(0L).setName("Root")
-            .setTestEntityOneToManyList(new ArrayList<>(List.of(child1, child2)))
+            .id(rootId).concurrencyVersion(0L).name("Root")
+            .testEntityOneToManyList(new ArrayList<>(List.of(child1, child2)))
             .build();
 
         repository.insert(root);

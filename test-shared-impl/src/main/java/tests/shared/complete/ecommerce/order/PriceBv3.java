@@ -33,7 +33,7 @@ import lombok.Builder;
 
 import java.math.BigDecimal;
 
-@Builder(setterPrefix = "set")
+@Builder
 public record PriceBv3(
     @NotNull CurrencyEnumBv3 currency,
     @NotNull @Positive BigDecimal amount

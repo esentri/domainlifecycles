@@ -42,7 +42,7 @@ public class TestRootManyToMany extends AggregateRootBase<TestRootManyToManyId> 
 
     private List<TestEntityManyToManyA> testEntityManyToManyAList;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootManyToMany(TestRootManyToManyId id,
                               long concurrencyVersion,
                               String name,

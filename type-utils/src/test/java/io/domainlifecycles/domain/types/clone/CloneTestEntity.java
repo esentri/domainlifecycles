@@ -15,7 +15,7 @@ public class CloneTestEntity extends EntityBase<CloneTestEntityId> {
     public List<String> tags;
     public byte[] payload;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public CloneTestEntity(CloneTestEntityId id, long concurrencyVersion, List<String> tags, byte[] payload) {
         super(concurrencyVersion);
         this.id = id;

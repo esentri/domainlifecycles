@@ -165,9 +165,9 @@ public class HierarchicalAggregateRootBackrefRepository_ITest extends BasePersis
         TestRootHierarchicalBackref insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestRootHierarchicalBackref testAdded = TestRootHierarchicalBackref.builder()
-            .setName("TestAdded")
-            .setId(new TestRootHierarchicalBackrefId(3l))
-            .setParent(insertedCopy)
+            .name("TestAdded")
+            .id(new TestRootHierarchicalBackrefId(3l))
+            .parent(insertedCopy)
             .build();
 
         insertedCopy.setChild(testAdded);

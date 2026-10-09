@@ -23,11 +23,11 @@ public class TestOneToManyJooqRecordMapper extends AbstractRecordMapper<TestEnti
         }
         TestEntityOneToManyRecord testEntityOneToManyRecord = record.into(Tables.TEST_ENTITY_ONE_TO_MANY);
         return new InnerClassDomainObjectBuilder<>(TestEntityOneToMany.builder()
-            .setId(new TestEntityOneToManyId(testEntityOneToManyRecord.getId()))
-            .setName(testEntityOneToManyRecord.getName())
-            .setTestRootId(testEntityOneToManyRecord.getTestRootId() == null ?
+            .id(new TestEntityOneToManyId(testEntityOneToManyRecord.getId()))
+            .name(testEntityOneToManyRecord.getName())
+            .testRootId(testEntityOneToManyRecord.getTestRootId() == null ?
                 null : new TestRootOneToManyId(testEntityOneToManyRecord.getTestRootId()))
-            .setConcurrencyVersion(testEntityOneToManyRecord.getConcurrencyVersion()));
+            .concurrencyVersion(testEntityOneToManyRecord.getConcurrencyVersion()));
     }
 
     @Override

@@ -39,7 +39,7 @@ import java.math.BigDecimal;
  *
  * @author Mario Herb
  */
-@Builder(setterPrefix = "set")
+@Builder
 public record Price(
     @NotNull @PositiveOrZero @Digits(integer = 10, fraction = 2) BigDecimal amount
 ) implements ValueObject {

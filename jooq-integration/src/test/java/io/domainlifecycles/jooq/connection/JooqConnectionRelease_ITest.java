@@ -87,7 +87,7 @@ class JooqConnectionRelease_ITest {
 
     private static TestRootSimple newRoot(DSLContext dslContext) {
         var id = (TestRootSimpleId) new JooqEntityIdentityProvider(dslContext).provideFor(TestRootSimple.class.getName());
-        return TestRootSimple.builder().setId(id).setName("ConnectionRelease").build();
+        return TestRootSimple.builder().id(id).name("ConnectionRelease").build();
     }
 
     /**

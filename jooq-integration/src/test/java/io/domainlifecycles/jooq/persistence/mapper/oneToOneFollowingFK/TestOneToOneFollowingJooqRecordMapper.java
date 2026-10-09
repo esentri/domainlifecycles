@@ -26,11 +26,11 @@ public class TestOneToOneFollowingJooqRecordMapper extends AbstractRecordMapper<
         TestEntityOneToOneFollowingRecord testEntityOneToOneFollowingRecord = record.into(
             Tables.TEST_ENTITY_ONE_TO_ONE_FOLLOWING);
         return new InnerClassDomainObjectBuilder<>(TestEntityOneToOneFollowing.builder()
-            .setId(new TestEntityOneToOneFollowingId(testEntityOneToOneFollowingRecord.getId()))
-            .setName(testEntityOneToOneFollowingRecord.getName())
-            .setTestRootId(testEntityOneToOneFollowingRecord.getTestRootId() == null ?
+            .id(new TestEntityOneToOneFollowingId(testEntityOneToOneFollowingRecord.getId()))
+            .name(testEntityOneToOneFollowingRecord.getName())
+            .testRootId(testEntityOneToOneFollowingRecord.getTestRootId() == null ?
                 null : new TestRootOneToOneFollowingId(testEntityOneToOneFollowingRecord.getTestRootId()))
-            .setConcurrencyVersion(testEntityOneToOneFollowingRecord.getConcurrencyVersion()));
+            .concurrencyVersion(testEntityOneToOneFollowingRecord.getConcurrencyVersion()));
     }
 
     @Override

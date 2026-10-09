@@ -36,7 +36,7 @@ public class VoIdentityRef extends ValueObjectBase {
     private final String value;
     private final VoEntityId idRef;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public VoIdentityRef(String value, VoEntityId idRef
     ) {
         this.value = value;

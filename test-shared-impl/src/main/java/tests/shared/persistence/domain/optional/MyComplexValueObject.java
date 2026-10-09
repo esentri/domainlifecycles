@@ -42,7 +42,7 @@ public class MyComplexValueObject extends ValueObjectBase {
     private MySimpleValueObject mandatorySimpleValueObject;
     private Optional<MySimpleValueObject> optionalSimpleValueObject;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public MyComplexValueObject(String mandatoryText,
                                 String optionalText,
                                 Long optionalLong,

@@ -42,7 +42,7 @@ public class TestRootHierarchicalBackref extends AggregateRootBase<TestRootHiera
     private TestRootHierarchicalBackref child;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootHierarchicalBackref(TestRootHierarchicalBackrefId id,
                                        TestRootHierarchicalBackref parent,
                                        long concurrencyVersion,

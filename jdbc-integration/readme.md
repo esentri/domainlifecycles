@@ -388,10 +388,10 @@ public class VehicleJdbcRecordMapper extends AbstractRecordMapper<JdbcRecord, Ve
         }
         if (Bike.class.getSimpleName().equals(record.get("TYPE"))) {
             return new InnerClassDomainObjectBuilder(Bike.builder()
-                .setId(new VehicleId((Long) record.get("ID")))
-                .setGears((Integer) record.get("GEARS"))
-                .setLengthCm((Integer) record.get("LENGTH_CM"))
-                .setConcurrencyVersion((Long) record.get("CONCURRENCY_VERSION")), domainMirror);
+                .id(new VehicleId((Long) record.get("ID")))
+                .gears((Integer) record.get("GEARS"))
+                .lengthCm((Integer) record.get("LENGTH_CM"))
+                .concurrencyVersion((Long) record.get("CONCURRENCY_VERSION")), domainMirror);
         }
         // ... Car case ...
         throw new IllegalStateException("Vehicles are only Cars or Bikes!");

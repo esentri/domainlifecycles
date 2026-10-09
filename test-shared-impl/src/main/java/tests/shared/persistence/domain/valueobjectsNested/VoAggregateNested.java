@@ -57,7 +57,7 @@ public class VoAggregateNested extends AggregateRootBase<VoAggregateNestedId> {
     @Setter
     private List<NestedId> nestedIdList;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public VoAggregateNested(VoAggregateNestedId id,
                              long concurrencyVersion,
                              NestedEnumSingleValued nestedEnumSingleValued,

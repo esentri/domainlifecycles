@@ -37,7 +37,7 @@ public class TestEntityOneToOneLeading extends EntityBase<TestEntityOneToOneLead
     private TestEntityOneToOneLeadingId id;
     private String name;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntityOneToOneLeading(TestEntityOneToOneLeadingId id,
                                      long concurrencyVersion,
                                      String name

@@ -50,9 +50,9 @@ public class SimpleUuidAggregateRootRepository_ITest extends BasePersistence_ITe
         TestRootSimpleUuid trs = TestDataGenerator.buildTestRootSimpleUUID();
         TestRootSimpleUuid inserted = simpleUuidAggregateRootRepository.insert(trs);
         TestRootSimpleUuid insertedCopy = TestRootSimpleUuid.builder()
-            .setId(new TestRootSimpleUuidId(inserted.getId().value()))
-            .setName("TestRoot")
-            .setConcurrencyVersion(inserted.concurrencyVersion())
+            .id(new TestRootSimpleUuidId(inserted.getId().value()))
+            .name("TestRoot")
+            .concurrencyVersion(inserted.concurrencyVersion())
             .build();
         insertedCopy.setName("UPDATED");
         persistenceEventTestHelper.resetEventsCaught();

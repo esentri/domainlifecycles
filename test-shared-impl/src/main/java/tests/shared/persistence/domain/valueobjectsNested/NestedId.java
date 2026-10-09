@@ -29,6 +29,6 @@ package tests.shared.persistence.domain.valueobjectsNested;
 import io.domainlifecycles.domain.types.ValueObject;
 import lombok.Builder;
 
-@Builder(setterPrefix = "set")
+@Builder
 public record NestedId(VoAggregateNestedId idRef) implements ValueObject {
 }

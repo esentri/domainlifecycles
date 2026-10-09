@@ -74,7 +74,7 @@ public class OpenApiMirrorBased_SpringBoot_ITest {
             AutoMappedComplexVo.class);
         assertThat(res).isNotNull();
         assertThat(res.getValueA()).isEqualTo("1 5 2 3 4");
-        assertThat(res.getValueB()).isEqualTo(AutoMappedSimpleVo.builder().setValue("abc").build());
+        assertThat(res.getValueB()).isEqualTo(AutoMappedSimpleVo.builder().value("abc").build());
     }
 
     @Test

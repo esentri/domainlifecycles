@@ -154,7 +154,7 @@ public class Jackson_SpringBoot_ITest {
 
     @Test
     public void testJacksonMappingSimpleVOOnly() throws Throwable {
-        AutoMappedSimpleVo simpleVo = AutoMappedSimpleVo.builder().setValue("TEST").build();
+        AutoMappedSimpleVo simpleVo = AutoMappedSimpleVo.builder().value("TEST").build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(simpleVo);
         log.info("JSON = " + json);
 
@@ -165,7 +165,7 @@ public class Jackson_SpringBoot_ITest {
 
     @Test
     public void testJacksonMappingSimpleVOOnlyCallback() throws Throwable {
-        AutoMappedSimpleVo simpleVo = AutoMappedSimpleVo.builder().setValue("TEST").build();
+        AutoMappedSimpleVo simpleVo = AutoMappedSimpleVo.builder().value("TEST").build();
 
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(simpleVo);
         log.info("JSON = " + json);
@@ -179,7 +179,7 @@ public class Jackson_SpringBoot_ITest {
     public void testJacksonMappingInnerSimpleVO() throws Throwable {
 
         TestClass tc = new TestClass();
-        tc.setSimpleVo(AutoMappedSimpleVo.builder().setValue("INNER").build());
+        tc.setSimpleVo(AutoMappedSimpleVo.builder().value("INNER").build());
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(tc);
         log.info("JSON = " + json);
 
@@ -205,8 +205,8 @@ public class Jackson_SpringBoot_ITest {
     public void testJacksonMappingAutoMappedComplexVo() throws Throwable {
 
         AutoMappedComplexVo cvo = AutoMappedComplexVo.builder()
-            .setValueA("ValueA")
-            .setValueB(AutoMappedSimpleVo.builder().setValue("ValueB").build())
+            .valueA("ValueA")
+            .valueB(AutoMappedSimpleVo.builder().value("ValueB").build())
             .build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cvo);
         log.info("JSON = " + json);
@@ -219,7 +219,7 @@ public class Jackson_SpringBoot_ITest {
     @Test
     public void testJacksonMappingReadAutoMappedComplexVoNullA() throws Throwable {
         AutoMappedComplexVo cvo = AutoMappedComplexVo.builder()
-            .setValueB(AutoMappedSimpleVo.builder().setValue("ValueB").build())
+            .valueB(AutoMappedSimpleVo.builder().value("ValueB").build())
             .build();
         String json = "{\n" +
             "  \"valueA\" : null,\n" +
@@ -235,7 +235,7 @@ public class Jackson_SpringBoot_ITest {
     @Test
     public void testJacksonMappingReadAutoMappedComplexVoNullB() throws Throwable {
         AutoMappedComplexVo cvo = AutoMappedComplexVo.builder()
-            .setValueA("ValueA")
+            .valueA("ValueA")
             .build();
         String json = "{\n" +
             "  \"valueA\" : \"ValueA\",\n" +
@@ -252,7 +252,7 @@ public class Jackson_SpringBoot_ITest {
     public void testJacksonMappingAutoMappedComplexVoOnlyA() throws Throwable {
 
         AutoMappedComplexVo cvo = AutoMappedComplexVo.builder()
-            .setValueA("ValueA")
+            .valueA("ValueA")
             .build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cvo);
         log.info("JSON = " + json);
@@ -266,7 +266,7 @@ public class Jackson_SpringBoot_ITest {
     public void testJacksonMappingAutoMappedComplexVoOnlyB() throws Throwable {
 
         AutoMappedComplexVo cvo = AutoMappedComplexVo.builder()
-            .setValueB(AutoMappedSimpleVo.builder().setValue("ValueB").build())
+            .valueB(AutoMappedSimpleVo.builder().value("ValueB").build())
             .build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(cvo);
         log.info("JSON = " + json);
@@ -279,11 +279,11 @@ public class Jackson_SpringBoot_ITest {
     @Test
     public void testJacksonMappingSimpleVOOneTOMany2OnlyFull() throws Throwable {
         Set<AutoMappedSimpleVoOneToMany3> set = new HashSet<>();
-        set.add(AutoMappedSimpleVoOneToMany3.builder().setValue("A").build());
-        set.add(AutoMappedSimpleVoOneToMany3.builder().setValue("B").build());
-        set.add(AutoMappedSimpleVoOneToMany3.builder().setValue("C").build());
+        set.add(AutoMappedSimpleVoOneToMany3.builder().value("A").build());
+        set.add(AutoMappedSimpleVoOneToMany3.builder().value("B").build());
+        set.add(AutoMappedSimpleVoOneToMany3.builder().value("C").build());
 
-        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().setValue("TEST").setOneToMany3Set(
+        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().value("TEST").oneToMany3Set(
             set).build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(vo);
         log.info("JSON = " + json);
@@ -297,7 +297,7 @@ public class Jackson_SpringBoot_ITest {
     public void testJacksonMappingSimpleVOOneTOMany2OnlyEmptySet() throws Throwable {
         Set<AutoMappedSimpleVoOneToMany3> set = new HashSet<>();
 
-        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().setValue("TEST").setOneToMany3Set(
+        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().value("TEST").oneToMany3Set(
             set).build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(vo);
         log.info("JSON = " + json);
@@ -309,7 +309,7 @@ public class Jackson_SpringBoot_ITest {
 
     @Test
     public void testJacksonMappingSimpleVOOneTOMany2OnlyNullSet() throws Throwable {
-        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().setValue("TEST").setOneToMany3Set(
+        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().value("TEST").oneToMany3Set(
             null).build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(vo);
         log.info("JSON = " + json);
@@ -321,7 +321,7 @@ public class Jackson_SpringBoot_ITest {
 
     @Test
     public void testJacksonMappingSimpleVOOneTOMany2ReadOnlyNullSet() throws Throwable {
-        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().setValue("TEST").build();
+        AutoMappedSimpleVoOneToMany2 vo = AutoMappedSimpleVoOneToMany2.builder().value("TEST").build();
         String json = "{\n" +
             "  \"value\" : \"TEST\",\n" +
             "  \"oneToMany3Set\" : null" +
@@ -529,12 +529,12 @@ public class Jackson_SpringBoot_ITest {
     public void testIdProvisioningDtoRegularWithId() throws Throwable {
         IdProvisioningDto dto = new IdProvisioningDto();
         dto.orderItem = OrderItemBv3.builder()
-            .setId(new OrderItemIdBv3(1l))
-            .setArticleId(new ArticleIdBv3(1l))
-            .setQuantity(100)
-            .setUnitPrice(PriceBv3.builder()
-                .setAmount(BigDecimal.ONE)
-                .setCurrency(CurrencyEnumBv3.EUR)
+            .id(new OrderItemIdBv3(1l))
+            .articleId(new ArticleIdBv3(1l))
+            .quantity(100)
+            .unitPrice(PriceBv3.builder()
+                .amount(BigDecimal.ONE)
+                .currency(CurrencyEnumBv3.EUR)
                 .build())
             .build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(dto);
@@ -561,12 +561,12 @@ public class Jackson_SpringBoot_ITest {
 
         IdProvisioningDto dtoToAssert = new IdProvisioningDto();
         dtoToAssert.orderItem = OrderItemBv3.builder()
-            .setId(new OrderItemIdBv3(1l))
-            .setArticleId(new ArticleIdBv3(1l))
-            .setQuantity(100)
-            .setUnitPrice(PriceBv3.builder()
-                .setAmount(BigDecimal.ONE)
-                .setCurrency(CurrencyEnumBv3.EUR)
+            .id(new OrderItemIdBv3(1l))
+            .articleId(new ArticleIdBv3(1l))
+            .quantity(100)
+            .unitPrice(PriceBv3.builder()
+                .amount(BigDecimal.ONE)
+                .currency(CurrencyEnumBv3.EUR)
                 .build())
             .build();
 

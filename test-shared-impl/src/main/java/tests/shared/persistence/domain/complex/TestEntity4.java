@@ -42,7 +42,7 @@ public class TestEntity4 extends EntityBase<TestEntity4Id> {
     private TestEntity3Id testEntity3Id;
     private List<TestEntity5> testEntity5List;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntity4(TestEntity4Id id,
                        long concurrencyVersion,
                        TestEntity3Id testEntity3Id,

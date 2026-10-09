@@ -138,21 +138,21 @@ public class OptionalAggregateRepository_ITest extends JdbcBasePersistence_ITest
         OptionalAggregate insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
         insertedCopy.setOptionalEntity(
             OptionalEntity.builder()
-                .setId(new OptionalEntityId(5l))
-                .setMandatoryText("New")
-                .setMandatorySimpleValueObject(MySimpleValueObject
+                .id(new OptionalEntityId(5l))
+                .mandatoryText("New")
+                .mandatorySimpleValueObject(MySimpleValueObject
                     .builder()
-                    .setValue("New")
+                    .value("New")
                     .build())
-                .setMandatoryComplexValueObject(
+                .mandatoryComplexValueObject(
                     MyComplexValueObject
                         .builder()
-                        .setMandatoryText("New")
-                        .setOptionalText("New2")
-                        .setMandatorySimpleValueObject(
+                        .mandatoryText("New")
+                        .optionalText("New2")
+                        .mandatorySimpleValueObject(
                             MySimpleValueObject
                                 .builder()
-                                .setValue("New3")
+                                .value("New3")
                                 .build())
                         .build()
                 )
@@ -184,7 +184,7 @@ public class OptionalAggregateRepository_ITest extends JdbcBasePersistence_ITest
         insertedCopy.setOptionalSimpleValueObject(
             MySimpleValueObject
                 .builder()
-                .setValue("New")
+                .value("New")
                 .build()
         );
 
@@ -212,16 +212,16 @@ public class OptionalAggregateRepository_ITest extends JdbcBasePersistence_ITest
         insertedCopy.setOptionalComplexValueObject(
             MyComplexValueObject
                 .builder()
-                .setMandatoryText("New")
-                .setOptionalSimpleValueObject(
+                .mandatoryText("New")
+                .optionalSimpleValueObject(
                     MySimpleValueObject
                         .builder()
-                        .setValue("New2")
+                        .value("New2")
                         .build())
-                .setMandatorySimpleValueObject(
+                .mandatorySimpleValueObject(
                     MySimpleValueObject
                         .builder()
-                        .setValue("New3")
+                        .value("New3")
                         .build()
                 )
                 .build()

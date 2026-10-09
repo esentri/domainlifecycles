@@ -3,7 +3,7 @@
 The DLC plugins provide several functions to integrate DLC in the build phase:
 - creating domain diagrams of the build domain classes within the bounded contexts
 - exporting a JSON domain model
-- uploading the domain model based on the current implementation to a DLC Domain Viewer instance (not available for now)
+- uploading the domain model based on the current implementation to a [DLC Diagram Viewer](https://github.com/esentri/diagram-viewer) instance
 
 ## General prerequisites
 To create class diagram images as SVG the plugins we use a Kroki Docker container, 
@@ -120,11 +120,11 @@ gradle serializeMirror
 ```
 
 ### Diagram-Viewer Integration 
-If you have an instance of the Diagram-Viewer app running, whether it be on your local machine or on a hosted platform,
+If you have an instance of the [Diagram-Viewer](https://github.com/esentri/diagram-viewer) app running, whether it be on your local machine or on a hosted platform,
 you are able to quickly create new or update existing projects, without the need to upload a packaged archive file of
 your project in the UI.
 
-ATTENTION: The diagram viewer is released soon! Not available for now!
+The Diagram-Viewer is open source and available on GitHub: [esentri/diagram-viewer](https://github.com/esentri/diagram-viewer).
 
 #### Configuration
 An example configuration in your project could look like the following:
@@ -316,11 +316,11 @@ mvn dlc:renderJson@renderJson
 ```
 
 ### Diagram-Viewer Integration
-If you have an instance of the Diagram-Viewer app running, whether it be on your local machine or on a hosted platform,
+If you have an instance of the [Diagram-Viewer](https://github.com/esentri/diagram-viewer) app running, whether it be on your local machine or on a hosted platform,
 you are able to quickly create new or update existing projects, without the need to upload a packaged archive file of
 your project in the UI.
 
-ATTENTION: The diagram viewer is released soon! Not available for now!
+The Diagram-Viewer is open source and available on GitHub: [esentri/diagram-viewer](https://github.com/esentri/diagram-viewer).
 
 #### Configuration
 An example configuration in your project could look like the following:

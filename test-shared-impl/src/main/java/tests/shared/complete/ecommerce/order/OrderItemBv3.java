@@ -48,7 +48,7 @@ public class OrderItemBv3 extends EntityBase<OrderItemIdBv3> {
     private int quantity;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public OrderItemBv3(OrderItemIdBv3 id,
                               long concurrencyVersion,
                               ArticleIdBv3 articleId,

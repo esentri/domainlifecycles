@@ -41,7 +41,7 @@ public class TestEntityManyToManyA extends EntityBase<TestEntityManyToManyAId> {
     private TestRootManyToMany testRootManyToMany;
     private List<TestEntityManyToManyJoin> testEntityManyToManyJoinList;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntityManyToManyA(TestEntityManyToManyAId id,
                                  TestRootManyToMany testRootManyToMany,
                                  List<TestEntityManyToManyJoin> testEntityManyToManyJoinList,

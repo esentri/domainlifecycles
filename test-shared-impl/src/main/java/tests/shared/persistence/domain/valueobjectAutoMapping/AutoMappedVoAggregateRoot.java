@@ -45,7 +45,7 @@ public class AutoMappedVoAggregateRoot extends AggregateRootBase<AutoMappedVoAgg
     private List<AutoMappedVoEntity> entities;
     private AutoMappedVoIdentityRef voIdentityRef;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public AutoMappedVoAggregateRoot(AutoMappedVoAggregateRootId id,
                                      long concurrencyVersion,
                                      String text,

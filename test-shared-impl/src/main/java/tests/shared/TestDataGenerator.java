@@ -187,54 +187,54 @@ public class TestDataGenerator {
     public static OrderBv3 buildOrderBv3() {
 
         return OrderBv3.builder()
-            .setId(new OrderIdBv3(1L))
-            .setCustomerNumber(new CustomerNumberBv3("777777"))
-            .setPriority(Byte.valueOf("1"))
-            .setDeliveryAddress(
+            .id(new OrderIdBv3(1L))
+            .customerNumber(new CustomerNumberBv3("777777"))
+            .priority(Byte.valueOf("1"))
+            .deliveryAddress(
                 DeliveryAddressBv3.builder()
-                    .setId(new DeliveryAddressIdBv3(1L))
-                    .setName("Thor")
-                    .setCity("Donnerberg")
-                    .setPostalCode("77777")
-                    .setStreet("Hammerallee 7")
+                    .id(new DeliveryAddressIdBv3(1L))
+                    .name("Thor")
+                    .city("Donnerberg")
+                    .postalCode("77777")
+                    .street("Hammerallee 7")
                     .build()
             )
-            .setOrderComments(newArrayListOf(
+            .orderComments(newArrayListOf(
                 OrderCommentBv3.builder()
-                    .setId(new OrderCommentIdBv3(1L))
-                    .setCommentedAt(LocalDateTime.of(2021, 1, 1, 12, 0))
-                    .setCommentText("Mach schnell sonst kommt der Hammer!")
+                    .id(new OrderCommentIdBv3(1L))
+                    .commentedAt(LocalDateTime.of(2021, 1, 1, 12, 0))
+                    .commentText("Mach schnell sonst kommt der Hammer!")
                     .build(),
                 OrderCommentBv3.builder()
-                    .setId(new OrderCommentIdBv3(2L))
-                    .setCommentedAt(LocalDateTime.of(2021, 1, 2, 12, 0))
-                    .setCommentText("Der Donnergott grüßt!")
+                    .id(new OrderCommentIdBv3(2L))
+                    .commentedAt(LocalDateTime.of(2021, 1, 2, 12, 0))
+                    .commentText("Der Donnergott grüßt!")
                     .build()
             ))
-            .setOrderStatus(
+            .orderStatus(
                 OrderStatusBv3.builder()
-                    .setStatusChangedAt(LocalDateTime.of(2021, 1, 1, 12, 1))
-                    .setStatusCode(OrderStatusCodeEnumBv3.INITIAL)
-                    .setId(new OrderStatusIdBv3(1L))
+                    .statusChangedAt(LocalDateTime.of(2021, 1, 1, 12, 1))
+                    .statusCode(OrderStatusCodeEnumBv3.INITIAL)
+                    .id(new OrderStatusIdBv3(1L))
                     .build()
-            ).setOrderItems(
+            ).orderItems(
                 newArrayListOf(
                     OrderItemBv3.builder()
-                        .setId(new OrderItemIdBv3(1L))
-                        .setArticleId(new ArticleIdBv3(1L))
-                        .setQuantity(100)
-                        .setUnitPrice(PriceBv3.builder()
-                            .setAmount(BigDecimal.ONE)
-                            .setCurrency(CurrencyEnumBv3.EUR)
+                        .id(new OrderItemIdBv3(1L))
+                        .articleId(new ArticleIdBv3(1L))
+                        .quantity(100)
+                        .unitPrice(PriceBv3.builder()
+                            .amount(BigDecimal.ONE)
+                            .currency(CurrencyEnumBv3.EUR)
                             .build())
                         .build(),
                     OrderItemBv3.builder()
-                        .setId(new OrderItemIdBv3(2L))
-                        .setArticleId(new ArticleIdBv3(2L))
-                        .setQuantity(10)
-                        .setUnitPrice(PriceBv3.builder()
-                            .setAmount(BigDecimal.TEN)
-                            .setCurrency(CurrencyEnumBv3.EUR)
+                        .id(new OrderItemIdBv3(2L))
+                        .articleId(new ArticleIdBv3(2L))
+                        .quantity(10)
+                        .unitPrice(PriceBv3.builder()
+                            .amount(BigDecimal.TEN)
+                            .currency(CurrencyEnumBv3.EUR)
                             .build())
                         .build()
                 )
@@ -246,61 +246,61 @@ public class TestDataGenerator {
         List<OrderBv3> orders = new ArrayList<>();
         for (long i = 1; i < 11; i++) {
             OrderBv3 b = OrderBv3.builder()
-                .setId(new OrderIdBv3(i))
-                .setCustomerNumber(new CustomerNumberBv3("" + 777777 + i))
-                .setPriority(Byte.valueOf("1"))
-                .setDeliveryAddress(
+                .id(new OrderIdBv3(i))
+                .customerNumber(new CustomerNumberBv3("" + 777777 + i))
+                .priority(Byte.valueOf("1"))
+                .deliveryAddress(
                     DeliveryAddressBv3.builder()
-                        .setId(new DeliveryAddressIdBv3(i))
-                        .setName("Thor" + i)
-                        .setCity("Donnerberg")
-                        .setPostalCode("77777")
-                        .setStreet("Hammerallee 7")
+                        .id(new DeliveryAddressIdBv3(i))
+                        .name("Thor" + i)
+                        .city("Donnerberg")
+                        .postalCode("77777")
+                        .street("Hammerallee 7")
                         .build()
                 )
-                .setOrderComments(newArrayListOf(
+                .orderComments(newArrayListOf(
                     OrderCommentBv3.builder()
-                        .setId(new OrderCommentIdBv3(i))
-                        .setCommentedAt(LocalDateTime.of(2021, 1, 1, 12, 0))
-                        .setCommentText("Mach schnell sonst kommt der Hammer!")
+                        .id(new OrderCommentIdBv3(i))
+                        .commentedAt(LocalDateTime.of(2021, 1, 1, 12, 0))
+                        .commentText("Mach schnell sonst kommt der Hammer!")
                         .build(),
                     OrderCommentBv3.builder()
-                        .setId(new OrderCommentIdBv3(i + 10))
-                        .setCommentedAt(LocalDateTime.of(2021, 1, 2, 12, 0))
-                        .setCommentText("Der Donnergott grüßt!")
+                        .id(new OrderCommentIdBv3(i + 10))
+                        .commentedAt(LocalDateTime.of(2021, 1, 2, 12, 0))
+                        .commentText("Der Donnergott grüßt!")
                         .build()
                 ))
-                .setOrderStatus(
+                .orderStatus(
                     OrderStatusBv3.builder()
-                        .setStatusChangedAt(LocalDateTime.of(2021, 1, 1, 12, 1))
-                        .setStatusCode(OrderStatusCodeEnumBv3.INITIAL)
-                        .setId(new OrderStatusIdBv3(i))
+                        .statusChangedAt(LocalDateTime.of(2021, 1, 1, 12, 1))
+                        .statusCode(OrderStatusCodeEnumBv3.INITIAL)
+                        .id(new OrderStatusIdBv3(i))
                         .build()
-                ).setOrderItems(
+                ).orderItems(
                     newArrayListOf(
                         OrderItemBv3.builder()
-                            .setId(new OrderItemIdBv3(i))
-                            .setArticleId(new ArticleIdBv3(1L))
-                            .setQuantity(100)
-                            .setUnitPrice(PriceBv3.builder()
-                                .setAmount(BigDecimal.ONE)
-                                .setCurrency(CurrencyEnumBv3.EUR)
+                            .id(new OrderItemIdBv3(i))
+                            .articleId(new ArticleIdBv3(1L))
+                            .quantity(100)
+                            .unitPrice(PriceBv3.builder()
+                                .amount(BigDecimal.ONE)
+                                .currency(CurrencyEnumBv3.EUR)
                                 .build())
                             .build(),
                         OrderItemBv3.builder()
-                            .setId(new OrderItemIdBv3(i + 10))
-                            .setArticleId(new ArticleIdBv3(2L))
-                            .setQuantity(10)
-                            .setUnitPrice(PriceBv3.builder()
-                                .setAmount(BigDecimal.TEN)
-                                .setCurrency(CurrencyEnumBv3.EUR)
+                            .id(new OrderItemIdBv3(i + 10))
+                            .articleId(new ArticleIdBv3(2L))
+                            .quantity(10)
+                            .unitPrice(PriceBv3.builder()
+                                .amount(BigDecimal.TEN)
+                                .currency(CurrencyEnumBv3.EUR)
                                 .build())
                             .build()
                     )
                 )
-                .setPromoCodes(newArrayListOf(
-                    PromoCodeBv3.builder().setValue("Code1").build(),
-                    PromoCodeBv3.builder().setValue("Code2").build()
+                .promoCodes(newArrayListOf(
+                    PromoCodeBv3.builder().value("Code1").build(),
+                    PromoCodeBv3.builder().value("Code2").build()
                 ))
                 .build();
             orders.add(b);
@@ -310,99 +310,99 @@ public class TestDataGenerator {
 
     public static TestRoot buildTestRootComplex() {
         TestEntity5 testEntity5_1 = TestEntity5.builder()
-            .setId(new TestEntity5Id(11L))
-            .setTestEntity4Id(new TestEntity4Id(9L))
-            .setTestEntity6(TestEntity6.builder()
-                .setId(new TestEntity6Id(1L))
-                .setName("Test6_1")
+            .id(new TestEntity5Id(11L))
+            .testEntity4Id(new TestEntity4Id(9L))
+            .testEntity6(TestEntity6.builder()
+                .id(new TestEntity6Id(1L))
+                .name("Test6_1")
                 .build())
-            .setTestRootId(new TestRootId(1L))
-            .setName("Test5_1")
+            .testRootId(new TestRootId(1L))
+            .name("Test5_1")
             .build();
 
         TestEntity5 testEntity5_2 = TestEntity5.builder()
-            .setId(new TestEntity5Id(12L))
-            .setTestEntity4Id(new TestEntity4Id(9L))
-            .setTestEntity6(TestEntity6.builder()
-                .setId(new TestEntity6Id(2L))
-                .setName("Test6_2")
+            .id(new TestEntity5Id(12L))
+            .testEntity4Id(new TestEntity4Id(9L))
+            .testEntity6(TestEntity6.builder()
+                .id(new TestEntity6Id(2L))
+                .name("Test6_2")
                 .build())
-            .setTestRootId(new TestRootId(1L))
-            .setName("Test5_2")
+            .testRootId(new TestRootId(1L))
+            .name("Test5_2")
             .build();
 
         TestEntity5 testEntity5_3 = TestEntity5.builder()
-            .setId(new TestEntity5Id(13L))
-            .setTestEntity4Id(new TestEntity4Id(9L))
-            .setTestEntity6(TestEntity6.builder()
-                .setId(new TestEntity6Id(3L))
-                .setName("Test6_3")
+            .id(new TestEntity5Id(13L))
+            .testEntity4Id(new TestEntity4Id(9L))
+            .testEntity6(TestEntity6.builder()
+                .id(new TestEntity6Id(3L))
+                .name("Test6_3")
                 .build())
-            .setTestRootId(new TestRootId(1L))
-            .setName("Test5_3")
+            .testRootId(new TestRootId(1L))
+            .name("Test5_3")
             .build();
 
         TestEntity4 testEntity4 = TestEntity4.builder()
-            .setId(new TestEntity4Id(9L))
-            .setName("TestEntity 4 1")
-            .setTestEntity5List(Arrays.asList(testEntity5_1, testEntity5_2, testEntity5_3))
-            .setTestEntity3Id(new TestEntity3Id(6L))
+            .id(new TestEntity4Id(9L))
+            .name("TestEntity 4 1")
+            .testEntity5List(Arrays.asList(testEntity5_1, testEntity5_2, testEntity5_3))
+            .testEntity3Id(new TestEntity3Id(6L))
             .build();
 
         TestEntity4 testEntity4_2 = TestEntity4.builder()
-            .setId(new TestEntity4Id(10L))
-            .setName("TestEntity 4 1")
-            .setTestEntity3Id(new TestEntity3Id(6L))
+            .id(new TestEntity4Id(10L))
+            .name("TestEntity 4 1")
+            .testEntity3Id(new TestEntity3Id(6L))
             .build();
 
 
         TestEntity3 t2A_3_1 = TestEntity3.builder()
-            .setId(new TestEntity3Id(5L))
-            .setName("Test2ATest3_1")
-            .setTestRootId(new TestRootId(1L))
-            .setTestEntity2Id(new TestEntity2Id(3L))
+            .id(new TestEntity3Id(5L))
+            .name("Test2ATest3_1")
+            .testRootId(new TestRootId(1L))
+            .testEntity2Id(new TestEntity2Id(3L))
             .build();
 
         TestEntity3 t2A_3_2 = TestEntity3.builder()
-            .setId(new TestEntity3Id(6L))
-            .setName("Test2ATest3_2")
-            .setTestEntity4List(newArrayListOf(testEntity4, testEntity4_2))
-            .setTestRootId(new TestRootId(1L))
-            .setTestEntity2Id(new TestEntity2Id(3L))
+            .id(new TestEntity3Id(6L))
+            .name("Test2ATest3_2")
+            .testEntity4List(newArrayListOf(testEntity4, testEntity4_2))
+            .testRootId(new TestRootId(1L))
+            .testEntity2Id(new TestEntity2Id(3L))
             .build();
 
         TestEntity3 t2B_3_1 = TestEntity3.builder()
-            .setId(new TestEntity3Id(7L))
-            .setName("Test2BTest3_1")
-            .setTestRootId(new TestRootId(1L))
-            .setTestEntity2Id(new TestEntity2Id(4L))
+            .id(new TestEntity3Id(7L))
+            .name("Test2BTest3_1")
+            .testRootId(new TestRootId(1L))
+            .testEntity2Id(new TestEntity2Id(4L))
             .build();
 
         TestEntity3 t2B_3_2 = TestEntity3.builder()
-            .setId(new TestEntity3Id(8L))
-            .setName("Test2BTest3_2")
-            .setTestRootId(new TestRootId(1L))
-            .setTestEntity2Id(new TestEntity2Id(4L))
+            .id(new TestEntity3Id(8L))
+            .name("Test2BTest3_2")
+            .testRootId(new TestRootId(1L))
+            .testEntity2Id(new TestEntity2Id(4L))
             .build();
 
         return TestRoot.builder()
-            .setId(new TestRootId(1L))
-            .setName("TestRoot")
-            .setTestEntity1(TestEntity1.builder()
-                .setId(new TestEntity1Id(2L))
-                .setName("TestEntity1")
-                .setTestRootId(new TestRootId(1L))
-                .setTestEntity2A(TestEntity2.builder()
-                    .setId(new TestEntity2Id(3L))
-                    .setName("TestEntity 2 A")
-                    .setTestRootId(new TestRootId(1L))
-                    .setTestEntity3List(newArrayListOf(t2A_3_1, t2A_3_2))
+            .id(new TestRootId(1L))
+            .name("TestRoot")
+            .testEntity1(TestEntity1.builder()
+                .id(new TestEntity1Id(2L))
+                .name("TestEntity1")
+                .testRootId(new TestRootId(1L))
+                .testEntity2A(TestEntity2.builder()
+                    .id(new TestEntity2Id(3L))
+                    .name("TestEntity 2 A")
+                    .testRootId(new TestRootId(1L))
+                    .testEntity3List(newArrayListOf(t2A_3_1, t2A_3_2))
                     .build())
-                .setTestEntity2B(TestEntity2.builder()
-                    .setId(new TestEntity2Id(4L))
-                    .setName("TestEntity 2 B")
-                    .setTestRootId(new TestRootId(1L))
-                    .setTestEntity3List(newArrayListOf(t2B_3_1, t2B_3_2))
+                .testEntity2B(TestEntity2.builder()
+                    .id(new TestEntity2Id(4L))
+                    .name("TestEntity 2 B")
+                    .testRootId(new TestRootId(1L))
+                    .testEntity3List(newArrayListOf(t2B_3_1, t2B_3_2))
                     .build())
                 .build())
             .build();
@@ -410,35 +410,35 @@ public class TestDataGenerator {
 
     public static TestRootHierarchical buildTestRootHierarchicalOnlyRoot() {
         return TestRootHierarchical.builder()
-            .setId(new TestRootHierarchicalId(1L))
-            .setName("TestRoot")
+            .id(new TestRootHierarchicalId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static TestRootHierarchical buildTestRootHierarchicalCompleteLevel1() {
         return TestRootHierarchical.builder()
-            .setId(new TestRootHierarchicalId(1L))
-            .setName("TestRoot")
-            .setChild(TestRootHierarchical.builder()
-                .setId(new TestRootHierarchicalId(2L))
-                .setParentId(new TestRootHierarchicalId(1L))
-                .setName("TestChild1")
+            .id(new TestRootHierarchicalId(1L))
+            .name("TestRoot")
+            .child(TestRootHierarchical.builder()
+                .id(new TestRootHierarchicalId(2L))
+                .parentId(new TestRootHierarchicalId(1L))
+                .name("TestChild1")
                 .build())
             .build();
     }
 
     public static TestRootHierarchical buildTestRootHierarchicalCompleteLevel2() {
         return TestRootHierarchical.builder()
-            .setId(new TestRootHierarchicalId(1L))
-            .setName("TestRoot")
-            .setChild(TestRootHierarchical.builder()
-                .setId(new TestRootHierarchicalId(2L))
-                .setParentId(new TestRootHierarchicalId(1L))
-                .setName("TestChild1")
-                .setChild(TestRootHierarchical.builder()
-                    .setId(new TestRootHierarchicalId(3L))
-                    .setParentId(new TestRootHierarchicalId(2L))
-                    .setName("TestChild2")
+            .id(new TestRootHierarchicalId(1L))
+            .name("TestRoot")
+            .child(TestRootHierarchical.builder()
+                .id(new TestRootHierarchicalId(2L))
+                .parentId(new TestRootHierarchicalId(1L))
+                .name("TestChild1")
+                .child(TestRootHierarchical.builder()
+                    .id(new TestRootHierarchicalId(3L))
+                    .parentId(new TestRootHierarchicalId(2L))
+                    .name("TestChild2")
                     .build())
                 .build())
             .build();
@@ -446,20 +446,20 @@ public class TestDataGenerator {
 
     public static TestRootHierarchical buildTestRootHierarchicalCompleteLevel3() {
         return TestRootHierarchical.builder()
-            .setId(new TestRootHierarchicalId(1L))
-            .setName("TestRoot")
-            .setChild(TestRootHierarchical.builder()
-                .setId(new TestRootHierarchicalId(2L))
-                .setParentId(new TestRootHierarchicalId(1L))
-                .setName("TestChild1")
-                .setChild(TestRootHierarchical.builder()
-                    .setId(new TestRootHierarchicalId(3L))
-                    .setParentId(new TestRootHierarchicalId(2L))
-                    .setName("TestChild2")
-                    .setChild(TestRootHierarchical.builder()
-                        .setId(new TestRootHierarchicalId(4L))
-                        .setParentId(new TestRootHierarchicalId(3L))
-                        .setName("TestChild3")
+            .id(new TestRootHierarchicalId(1L))
+            .name("TestRoot")
+            .child(TestRootHierarchical.builder()
+                .id(new TestRootHierarchicalId(2L))
+                .parentId(new TestRootHierarchicalId(1L))
+                .name("TestChild1")
+                .child(TestRootHierarchical.builder()
+                    .id(new TestRootHierarchicalId(3L))
+                    .parentId(new TestRootHierarchicalId(2L))
+                    .name("TestChild2")
+                    .child(TestRootHierarchical.builder()
+                        .id(new TestRootHierarchicalId(4L))
+                        .parentId(new TestRootHierarchicalId(3L))
+                        .name("TestChild3")
                         .build())
                     .build())
                 .build())
@@ -468,17 +468,17 @@ public class TestDataGenerator {
 
     public static TestRootHierarchicalBackref buildTestRootHierarchicalBackrefOnlyRoot() {
         return TestRootHierarchicalBackref.builder()
-            .setId(new TestRootHierarchicalBackrefId(1L))
-            .setName("TestRoot")
+            .id(new TestRootHierarchicalBackrefId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static TestRootHierarchicalBackref buildTestRootHierarchicalBackrefCompleteLevel1() {
         TestRootHierarchicalBackref tr = buildTestRootHierarchicalBackrefOnlyRoot();
         TestRootHierarchicalBackref child = TestRootHierarchicalBackref.builder()
-            .setId(new TestRootHierarchicalBackrefId(2L))
-            .setParent(tr)
-            .setName("TestChild1")
+            .id(new TestRootHierarchicalBackrefId(2L))
+            .parent(tr)
+            .name("TestChild1")
             .build();
         tr.setChild(child);
         return tr;
@@ -488,9 +488,9 @@ public class TestDataGenerator {
         TestRootHierarchicalBackref tr = buildTestRootHierarchicalBackrefCompleteLevel1();
 
         TestRootHierarchicalBackref child2 = TestRootHierarchicalBackref.builder()
-            .setId(new TestRootHierarchicalBackrefId(3L))
-            .setParent(tr.getChild())
-            .setName("TestChild2")
+            .id(new TestRootHierarchicalBackrefId(3L))
+            .parent(tr.getChild())
+            .name("TestChild2")
             .build();
         tr.getChild().setChild(child2);
         return tr;
@@ -500,9 +500,9 @@ public class TestDataGenerator {
         TestRootHierarchicalBackref tr = buildTestRootHierarchicalBackrefCompleteLevel2();
 
         TestRootHierarchicalBackref child3 = TestRootHierarchicalBackref.builder()
-            .setId(new TestRootHierarchicalBackrefId(4L))
-            .setParent(tr.getChild().getChild())
-            .setName("TestChild3")
+            .id(new TestRootHierarchicalBackrefId(4L))
+            .parent(tr.getChild().getChild())
+            .name("TestChild3")
             .build();
         tr.getChild().getChild().setChild(child3);
         return tr;
@@ -510,41 +510,41 @@ public class TestDataGenerator {
 
     public static TestRootManyToMany buildManyToManyOnlyRoot() {
         return TestRootManyToMany.builder()
-            .setId(new TestRootManyToManyId(1L))
-            .setName("TestRoot")
-            .setTestEntityManyToManyAList(new ArrayList<>())
+            .id(new TestRootManyToManyId(1L))
+            .name("TestRoot")
+            .testEntityManyToManyAList(new ArrayList<>())
             .build();
     }
 
     public static TestRootManyToMany buildManyToManyComplete() {
         TestRootManyToMany tr = TestRootManyToMany.builder()
-            .setId(new TestRootManyToManyId(1L))
-            .setName("TestRoot")
-            .setTestEntityManyToManyAList(new ArrayList<>())
+            .id(new TestRootManyToManyId(1L))
+            .name("TestRoot")
+            .testEntityManyToManyAList(new ArrayList<>())
             .build();
 
         TestEntityManyToManyA a1 = TestEntityManyToManyA.builder()
-            .setId(new TestEntityManyToManyAId(2L))
-            .setName("TestEntityA1")
-            .setTestRootManyToMany(tr)
-            .setTestEntityManyToManyJoinList(newArrayListOf(
+            .id(new TestEntityManyToManyAId(2L))
+            .name("TestEntityA1")
+            .testRootManyToMany(tr)
+            .testEntityManyToManyJoinList(newArrayListOf(
 
                 TestEntityManyToManyJoin.builder()
-                    .setId(new TestEntityManyToManyJoinId(5L))
-                    .setTestEntityManyToManyAId(new TestEntityManyToManyAId(2L))
-                    .setTestEntityManyToManyB(TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(6L))
-                        .setName("TestEntityB1")
+                    .id(new TestEntityManyToManyJoinId(5L))
+                    .testEntityManyToManyAId(new TestEntityManyToManyAId(2L))
+                    .testEntityManyToManyB(TestEntityManyToManyB.builder()
+                        .id(new TestEntityManyToManyBId(6L))
+                        .name("TestEntityB1")
                         .build()
                     )
                     .build(),
 
                 TestEntityManyToManyJoin.builder()
-                    .setId(new TestEntityManyToManyJoinId(7L))
-                    .setTestEntityManyToManyAId(new TestEntityManyToManyAId(2L))
-                    .setTestEntityManyToManyB(TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(8L))
-                        .setName("TestEntityB2")
+                    .id(new TestEntityManyToManyJoinId(7L))
+                    .testEntityManyToManyAId(new TestEntityManyToManyAId(2L))
+                    .testEntityManyToManyB(TestEntityManyToManyB.builder()
+                        .id(new TestEntityManyToManyBId(8L))
+                        .name("TestEntityB2")
                         .build()
                     )
                     .build()
@@ -552,26 +552,26 @@ public class TestDataGenerator {
             .build();
 
         TestEntityManyToManyA a2 = TestEntityManyToManyA.builder()
-            .setId(new TestEntityManyToManyAId(3L))
-            .setName("TestEntityA2")
-            .setTestRootManyToMany(tr)
-            .setTestEntityManyToManyJoinList(newArrayListOf(
+            .id(new TestEntityManyToManyAId(3L))
+            .name("TestEntityA2")
+            .testRootManyToMany(tr)
+            .testEntityManyToManyJoinList(newArrayListOf(
                 TestEntityManyToManyJoin.builder()
-                    .setId(new TestEntityManyToManyJoinId(9L))
-                    .setTestEntityManyToManyAId(new TestEntityManyToManyAId(3L))
-                    .setTestEntityManyToManyB(TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(10L))
-                        .setName("TestEntityB3")
+                    .id(new TestEntityManyToManyJoinId(9L))
+                    .testEntityManyToManyAId(new TestEntityManyToManyAId(3L))
+                    .testEntityManyToManyB(TestEntityManyToManyB.builder()
+                        .id(new TestEntityManyToManyBId(10L))
+                        .name("TestEntityB3")
                         .build()
                     )
                     .build(),
 
                 TestEntityManyToManyJoin.builder()
-                    .setId(new TestEntityManyToManyJoinId(11L))
-                    .setTestEntityManyToManyAId(new TestEntityManyToManyAId(3L))
-                    .setTestEntityManyToManyB(TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(8L))
-                        .setName("TestEntityB2")
+                    .id(new TestEntityManyToManyJoinId(11L))
+                    .testEntityManyToManyAId(new TestEntityManyToManyAId(3L))
+                    .testEntityManyToManyB(TestEntityManyToManyB.builder()
+                        .id(new TestEntityManyToManyBId(8L))
+                        .name("TestEntityB2")
                         .build()
                     )
                     .build()
@@ -583,39 +583,39 @@ public class TestDataGenerator {
 
     public static VoAggregateThreeLevel buildVoAggregateThreeLevelMax() {
         return VoAggregateThreeLevel.builder()
-            .setIdentificationNumber(new VoAggregateThreeLevelId(3L))
-            .setInfo("TestMax")
-            .setMyComplexVo(ComplexVo.builder()
-                .setValueA("myComplex_ValueA")
-                .setValueB(SimpleVo.builder().setValue("myComplex_ValueB").build())
+            .identificationNumber(new VoAggregateThreeLevelId(3L))
+            .info("TestMax")
+            .myComplexVo(ComplexVo.builder()
+                .valueA("myComplex_ValueA")
+                .valueB(SimpleVo.builder().value("myComplex_ValueB").build())
                 .build())
-            .setThreeLevelVo(
+            .threeLevelVo(
                 ThreeLevelVo.builder()
-                    .setLevelTwoA(
+                    .levelTwoA(
                         ThreeLevelVoLevelTwo.builder()
-                            .setLevelThreeA(ThreeLevelVoLevelThree.builder()
-                                .setText("2_A_3_A_test")
-                                .setAnother("2_A_3_A_another")
+                            .levelThreeA(ThreeLevelVoLevelThree.builder()
+                                .text("2_A_3_A_test")
+                                .another("2_A_3_A_another")
                                 .build())
-                            .setLevelThreeB(ThreeLevelVoLevelThree.builder()
-                                .setText("2_A_3_B_test")
-                                .setAnother("2_A_3_B_another")
+                            .levelThreeB(ThreeLevelVoLevelThree.builder()
+                                .text("2_A_3_B_test")
+                                .another("2_A_3_B_another")
                                 .build())
                             .build()
                     )
-                    .setLevelTwoB(
+                    .levelTwoB(
                         ThreeLevelVoLevelTwo.builder()
-                            .setLevelThreeA(ThreeLevelVoLevelThree.builder()
-                                .setText("2_B_3_A_test")
-                                .setAnother("2_B_3_A_another")
+                            .levelThreeA(ThreeLevelVoLevelThree.builder()
+                                .text("2_B_3_A_test")
+                                .another("2_B_3_A_another")
                                 .build())
-                            .setLevelThreeB(ThreeLevelVoLevelThree.builder()
-                                .setText("2_B_3_B_test")
-                                .setAnother("2_B_3_B_another")
+                            .levelThreeB(ThreeLevelVoLevelThree.builder()
+                                .text("2_B_3_B_test")
+                                .another("2_B_3_B_another")
                                 .build())
                             .build()
                     )
-                    .setOwnValue(5)
+                    .ownValue(5)
                     .build()
 
             )
@@ -624,19 +624,19 @@ public class TestDataGenerator {
 
     public static VoAggregateThreeLevel buildVoAggregateThreeLevelMiddle() {
         return VoAggregateThreeLevel.builder()
-            .setIdentificationNumber(new VoAggregateThreeLevelId(2L))
-            .setInfo("TestMiddle")
-            .setThreeLevelVo(
+            .identificationNumber(new VoAggregateThreeLevelId(2L))
+            .info("TestMiddle")
+            .threeLevelVo(
                 ThreeLevelVo.builder()
-                    .setLevelTwoA(
+                    .levelTwoA(
                         ThreeLevelVoLevelTwo.builder()
-                            .setLevelThreeA(ThreeLevelVoLevelThree.builder()
-                                .setText("2_A_3_A_test")
-                                .setAnother("2_A_3_A_another")
+                            .levelThreeA(ThreeLevelVoLevelThree.builder()
+                                .text("2_A_3_A_test")
+                                .another("2_A_3_A_another")
                                 .build())
                             .build()
                     )
-                    .setOwnValue(5)
+                    .ownValue(5)
                     .build()
             )
             .build();
@@ -644,32 +644,32 @@ public class TestDataGenerator {
 
     public static VoAggregateThreeLevel buildVoAggregateThreeLevelMin() {
         return VoAggregateThreeLevel.builder()
-            .setIdentificationNumber(new VoAggregateThreeLevelId(1L))
+            .identificationNumber(new VoAggregateThreeLevelId(1L))
             .build();
     }
 
     public static TestRootOneToMany buildOneToManyOnlyRoot() {
         return TestRootOneToMany.builder()
-            .setId(new TestRootOneToManyId(1L))
-            .setName("TestRoot")
-            .setTestEntityOneToManyList(new ArrayList<>())
+            .id(new TestRootOneToManyId(1L))
+            .name("TestRoot")
+            .testEntityOneToManyList(new ArrayList<>())
             .build();
     }
 
     public static TestRootOneToMany buildOneToManyComplete() {
         return TestRootOneToMany.builder()
-            .setId(new TestRootOneToManyId(1L))
-            .setName("TestRoot")
-            .setTestEntityOneToManyList(newArrayListOf(
+            .id(new TestRootOneToManyId(1L))
+            .name("TestRoot")
+            .testEntityOneToManyList(newArrayListOf(
                 TestEntityOneToMany.builder()
-                    .setId(new TestEntityOneToManyId(2L))
-                    .setName("TestEntity")
-                    .setTestRootId(new TestRootOneToManyId(1L))
+                    .id(new TestEntityOneToManyId(2L))
+                    .name("TestEntity")
+                    .testRootId(new TestRootOneToManyId(1L))
                     .build(),
                 TestEntityOneToMany.builder()
-                    .setId(new TestEntityOneToManyId(3L))
-                    .setName("TestEntity")
-                    .setTestRootId(new TestRootOneToManyId(1L))
+                    .id(new TestEntityOneToManyId(3L))
+                    .name("TestEntity")
+                    .testRootId(new TestRootOneToManyId(1L))
                     .build())
             )
             .build();
@@ -677,176 +677,176 @@ public class TestDataGenerator {
 
     public static TestRootOneToOneFollowing buildOneToOneFollowingOnlyRoot() {
         return TestRootOneToOneFollowing.builder()
-            .setId(new TestRootOneToOneFollowingId(1L))
-            .setName("TestRoot")
+            .id(new TestRootOneToOneFollowingId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static TestRootOneToOneFollowing buildOneToOneFollowingComplete() {
         return TestRootOneToOneFollowing.builder()
-            .setId(new TestRootOneToOneFollowingId(1L))
-            .setName("TestRoot")
-            .setTestEntityOneToOneFollowing(TestEntityOneToOneFollowing.builder()
-                .setId(new TestEntityOneToOneFollowingId(2L))
-                .setName("TestEntity")
-                .setTestRootId(new TestRootOneToOneFollowingId(1L))
+            .id(new TestRootOneToOneFollowingId(1L))
+            .name("TestRoot")
+            .testEntityOneToOneFollowing(TestEntityOneToOneFollowing.builder()
+                .id(new TestEntityOneToOneFollowingId(2L))
+                .name("TestEntity")
+                .testRootId(new TestRootOneToOneFollowingId(1L))
                 .build())
             .build();
     }
 
     public static TestRootOneToOneFollowingLeading buildOneToOneFollowingLeadingOnlyRoot() {
         return TestRootOneToOneFollowingLeading.builder()
-            .setId(new TestRootOneToOneFollowingLeadingId(1L))
-            .setName("TestRoot")
+            .id(new TestRootOneToOneFollowingLeadingId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static TestRootOneToOneFollowingLeading buildOneToOneFollowingLeadingComplete() {
         return TestRootOneToOneFollowingLeading.builder()
-            .setId(new TestRootOneToOneFollowingLeadingId(1L))
-            .setName("TestRoot")
-            .setTestEntityAOneToOneFollowingLeading(TestEntityAOneToOneFollowingLeading.builder()
-                .setId(new TestEntityAOneToOneFollowingLeadingId(2L))
-                .setName("TestEntityA")
-                .setTestRootId(new TestRootOneToOneFollowingLeadingId(1L))
+            .id(new TestRootOneToOneFollowingLeadingId(1L))
+            .name("TestRoot")
+            .testEntityAOneToOneFollowingLeading(TestEntityAOneToOneFollowingLeading.builder()
+                .id(new TestEntityAOneToOneFollowingLeadingId(2L))
+                .name("TestEntityA")
+                .testRootId(new TestRootOneToOneFollowingLeadingId(1L))
                 .build())
-            .setTestEntityBOneToOneFollowingLeading(TestEntityBOneToOneFollowingLeading.builder()
-                .setId(new TestEntityBOneToOneFollowingLeadingId(3L))
-                .setName("TestEntityB")
+            .testEntityBOneToOneFollowingLeading(TestEntityBOneToOneFollowingLeading.builder()
+                .id(new TestEntityBOneToOneFollowingLeadingId(3L))
+                .name("TestEntityB")
                 .build())
             .build();
     }
 
     public static TestRootOneToOneLeading buildOneToOneLeadingOnlyRoot() {
         return TestRootOneToOneLeading.builder()
-            .setId(new TestRootOneToOneLeadingId(1L))
-            .setName("TestRoot")
+            .id(new TestRootOneToOneLeadingId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static TestRootOneToOneLeading buildOneToOneLeadingComplete() {
         return TestRootOneToOneLeading.builder()
-            .setId(new TestRootOneToOneLeadingId(1L))
-            .setName("TestRoot")
-            .setTestEntityOneToOneLeading(TestEntityOneToOneLeading.builder()
-                .setId(new TestEntityOneToOneLeadingId(2L))
-                .setName("TestEntity")
+            .id(new TestRootOneToOneLeadingId(1L))
+            .name("TestRoot")
+            .testEntityOneToOneLeading(TestEntityOneToOneLeading.builder()
+                .id(new TestEntityOneToOneLeadingId(2L))
+                .name("TestEntity")
                 .build())
             .build();
     }
 
     public static TestRootSimple buildTestRootSimple() {
         return TestRootSimple.builder()
-            .setId(new TestRootSimpleId(1L))
-            .setName("TestRoot")
+            .id(new TestRootSimpleId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static TestRootSimpleIgnoring buildTestRootSimpleIgnoring() {
         return TestRootSimpleIgnoring.builder()
-            .setId(new TestRootSimpleIgnoringId(1L))
-            .setName("TestRoot")
+            .id(new TestRootSimpleIgnoringId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static TestRootSimpleUuid buildTestRootSimpleUUID() {
         UUID uuid = UUID.randomUUID();
         return TestRootSimpleUuid.builder()
-            .setId(new TestRootSimpleUuidId(uuid))
-            .setName("TestRoot")
+            .id(new TestRootSimpleUuidId(uuid))
+            .name("TestRoot")
             .build();
     }
 
     public static VoAggregateRoot buildVoAggregateMaxWithEntity() {
         return VoAggregateRoot.builder()
-            .setId(new VoAggregateRootId(4L))
-            .setText("Test")
-            .setMyComplexVo(ComplexVo.builder()
-                .setValueA("ValueA")
-                .setValueB(new SimpleVo("ValueB"))
+            .id(new VoAggregateRootId(4L))
+            .text("Test")
+            .myComplexVo(ComplexVo.builder()
+                .valueA("ValueA")
+                .valueB(new SimpleVo("ValueB"))
                 .build())
-            .setMySimpleVo(SimpleVo.builder()
-                .setValue("ValueSimpleOneToOe")
+            .mySimpleVo(SimpleVo.builder()
+                .value("ValueSimpleOneToOe")
                 .build())
-            .setValueObjectsOneToMany(newArrayListOf(
+            .valueObjectsOneToMany(newArrayListOf(
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany1")
+                    .value("OneToMany1")
                     .build(),
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany2")
+                    .value("OneToMany2")
                     .build(),
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany3")
+                    .value("OneToMany3")
                     .build()
             ))
-            .setValueObjectsOneToMany2(newArrayListOf(
+            .valueObjectsOneToMany2(newArrayListOf(
                 SimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_1")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_1")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         SimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_1")
+                            .value("OneToMany3_2_1")
                             .build()
                         ,
                         SimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_2")
+                            .value("OneToMany3_2_2")
                             .build()
                     )
                     ))
                     .build(),
                 SimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_2")
+                    .value("OneToMany2_2")
                     .build(),
                 SimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_3")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_3")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         SimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_3_1")
+                            .value("OneToMany3_3_1")
                             .build()
                     )
                     ))
                     .build()
             ))
-            .setEntities(
+            .entities(
                 newArrayListOf(
                     VoEntity.builder()
-                        .setId(new VoEntityId(1L))
-                        .setRootId(new VoAggregateRootId(4L))
-                        .setText("Entity1")
-                        .setValueObjectsOneToMany(
+                        .id(new VoEntityId(1L))
+                        .rootId(new VoAggregateRootId(4L))
+                        .text("Entity1")
+                        .valueObjectsOneToMany(
                             new HashSet<>(newArrayListOf(
-                                VoOneToManyEntity.builder().setValue("vo1")
-                                    .setOneToManySet(
+                                VoOneToManyEntity.builder().value("vo1")
+                                    .oneToManySet(
                                         new HashSet<>(newArrayListOf(
-                                            VoOneToManyEntity2.builder().setValue("innerVo1").build(),
-                                            VoOneToManyEntity2.builder().setValue("innerVo2").build()
+                                            VoOneToManyEntity2.builder().value("innerVo1").build(),
+                                            VoOneToManyEntity2.builder().value("innerVo2").build()
                                         ))).build(),
-                                VoOneToManyEntity.builder().setValue("vo2")
-                                    .setOneToManySet(
+                                VoOneToManyEntity.builder().value("vo2")
+                                    .oneToManySet(
                                         new HashSet<>(newArrayListOf(
-                                            VoOneToManyEntity2.builder().setValue("innerVo3").build(),
-                                            VoOneToManyEntity2.builder().setValue("innerVo4").build()
+                                            VoOneToManyEntity2.builder().value("innerVo3").build(),
+                                            VoOneToManyEntity2.builder().value("innerVo4").build()
                                         ))).build(),
-                                VoOneToManyEntity.builder().setValue("vo3").build()
+                                VoOneToManyEntity.builder().value("vo3").build()
                             )))
                         .build(),
                     VoEntity.builder()
-                        .setRootId(new VoAggregateRootId(4L))
-                        .setId(new VoEntityId(2L))
-                        .setText("Entity2")
-                        .setValueObjectsOneToMany(
+                        .rootId(new VoAggregateRootId(4L))
+                        .id(new VoEntityId(2L))
+                        .text("Entity2")
+                        .valueObjectsOneToMany(
                             new HashSet<>(newArrayListOf(
-                                VoOneToManyEntity.builder().setValue("vo1")
-                                    .setOneToManySet(
+                                VoOneToManyEntity.builder().value("vo1")
+                                    .oneToManySet(
                                         new HashSet<>(newArrayListOf(
-                                            VoOneToManyEntity2.builder().setValue("innerVo1").build(),
-                                            VoOneToManyEntity2.builder().setValue("innerVo2").build()
+                                            VoOneToManyEntity2.builder().value("innerVo1").build(),
+                                            VoOneToManyEntity2.builder().value("innerVo2").build()
                                         ))).build()
                             )))
                         .build(),
                     VoEntity.builder()
-                        .setId(new VoEntityId(3L))
-                        .setRootId(new VoAggregateRootId(4L))
-                        .setText("Entity3")
+                        .id(new VoEntityId(3L))
+                        .rootId(new VoAggregateRootId(4L))
+                        .text("Entity3")
                         .build()
                 )
             )
@@ -855,94 +855,94 @@ public class TestDataGenerator {
 
     public static AutoMappedVoAggregateRoot buildAutoMappedVoAggregateMaxWithEntity() {
         return AutoMappedVoAggregateRoot.builder()
-            .setId(new AutoMappedVoAggregateRootId(4L))
-            .setText("Test")
-            .setMyComplexVo(AutoMappedComplexVo.builder()
-                .setValueA("ValueA")
-                .setValueB(new AutoMappedSimpleVo("ValueB"))
+            .id(new AutoMappedVoAggregateRootId(4L))
+            .text("Test")
+            .myComplexVo(AutoMappedComplexVo.builder()
+                .valueA("ValueA")
+                .valueB(new AutoMappedSimpleVo("ValueB"))
                 .build())
-            .setMySimpleVo(AutoMappedSimpleVo.builder()
-                .setValue("ValueSimpleOneToOe")
+            .mySimpleVo(AutoMappedSimpleVo.builder()
+                .value("ValueSimpleOneToOe")
                 .build())
-            .setValueObjectsOneToMany(newArrayListOf(
+            .valueObjectsOneToMany(newArrayListOf(
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany1")
+                    .value("OneToMany1")
                     .build(),
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany2")
+                    .value("OneToMany2")
                     .build(),
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany3")
+                    .value("OneToMany3")
                     .build()
             ))
-            .setValueObjectsOneToMany2(newArrayListOf(
+            .valueObjectsOneToMany2(newArrayListOf(
                 AutoMappedSimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_1")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_1")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         AutoMappedSimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_1")
+                            .value("OneToMany3_2_1")
                             .build()
                         ,
                         AutoMappedSimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_2")
+                            .value("OneToMany3_2_2")
                             .build()
                     )
                     ))
                     .build(),
                 AutoMappedSimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_2")
+                    .value("OneToMany2_2")
                     .build(),
                 AutoMappedSimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_3")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_3")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         AutoMappedSimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_3_1")
+                            .value("OneToMany3_3_1")
                             .build()
                     )
                     ))
                     .build()
             ))
-            .setEntities(
+            .entities(
                 newArrayListOf(
                     AutoMappedVoEntity.builder()
-                        .setId(new AutoMappedVoEntityId(1L))
-                        .setRootId(new AutoMappedVoAggregateRootId(4L))
-                        .setText("Entity1")
-                        .setValueObjectsOneToMany(
+                        .id(new AutoMappedVoEntityId(1L))
+                        .rootId(new AutoMappedVoAggregateRootId(4L))
+                        .text("Entity1")
+                        .valueObjectsOneToMany(
                             new HashSet<>(newArrayListOf(
-                                AutoMappedVoOneToManyEntity.builder().setValue("vo1")
-                                    .setOneToManySet(
+                                AutoMappedVoOneToManyEntity.builder().value("vo1")
+                                    .oneToManySet(
                                         new HashSet<>(newArrayListOf(
-                                            AutoMappedVoOneToManyEntity2.builder().setValue("innerVo1").build(),
-                                            AutoMappedVoOneToManyEntity2.builder().setValue("innerVo2").build()
+                                            AutoMappedVoOneToManyEntity2.builder().value("innerVo1").build(),
+                                            AutoMappedVoOneToManyEntity2.builder().value("innerVo2").build()
                                         ))).build(),
-                                AutoMappedVoOneToManyEntity.builder().setValue("vo2")
-                                    .setOneToManySet(
+                                AutoMappedVoOneToManyEntity.builder().value("vo2")
+                                    .oneToManySet(
                                         new HashSet<>(newArrayListOf(
-                                            AutoMappedVoOneToManyEntity2.builder().setValue("innerVo3").build(),
-                                            AutoMappedVoOneToManyEntity2.builder().setValue("innerVo4").build()
+                                            AutoMappedVoOneToManyEntity2.builder().value("innerVo3").build(),
+                                            AutoMappedVoOneToManyEntity2.builder().value("innerVo4").build()
                                         ))).build(),
-                                AutoMappedVoOneToManyEntity.builder().setValue("vo3").build()
+                                AutoMappedVoOneToManyEntity.builder().value("vo3").build()
                             )))
                         .build(),
                     AutoMappedVoEntity.builder()
-                        .setRootId(new AutoMappedVoAggregateRootId(4L))
-                        .setId(new AutoMappedVoEntityId(2L))
-                        .setText("Entity2")
-                        .setValueObjectsOneToMany(
+                        .rootId(new AutoMappedVoAggregateRootId(4L))
+                        .id(new AutoMappedVoEntityId(2L))
+                        .text("Entity2")
+                        .valueObjectsOneToMany(
                             new HashSet<>(newArrayListOf(
-                                AutoMappedVoOneToManyEntity.builder().setValue("vo1")
-                                    .setOneToManySet(
+                                AutoMappedVoOneToManyEntity.builder().value("vo1")
+                                    .oneToManySet(
                                         new HashSet<>(newArrayListOf(
-                                            AutoMappedVoOneToManyEntity2.builder().setValue("innerVo1").build(),
-                                            AutoMappedVoOneToManyEntity2.builder().setValue("innerVo2").build()
+                                            AutoMappedVoOneToManyEntity2.builder().value("innerVo1").build(),
+                                            AutoMappedVoOneToManyEntity2.builder().value("innerVo2").build()
                                         ))).build()
                             )))
                         .build(),
                     AutoMappedVoEntity.builder()
-                        .setId(new AutoMappedVoEntityId(3L))
-                        .setRootId(new AutoMappedVoAggregateRootId(4L))
-                        .setText("Entity3")
+                        .id(new AutoMappedVoEntityId(3L))
+                        .rootId(new AutoMappedVoAggregateRootId(4L))
+                        .text("Entity3")
                         .build()
                 )
             )
@@ -951,179 +951,179 @@ public class TestDataGenerator {
 
     public static VoAggregateRoot buildVoAggregateMax() {
         return VoAggregateRoot.builder()
-            .setId(new VoAggregateRootId(3L))
-            .setText("Test")
-            .setMyComplexVo(ComplexVo.builder()
-                .setValueA("ValueA")
-                .setValueB(new SimpleVo("ValueB"))
+            .id(new VoAggregateRootId(3L))
+            .text("Test")
+            .myComplexVo(ComplexVo.builder()
+                .valueA("ValueA")
+                .valueB(new SimpleVo("ValueB"))
                 .build())
-            .setMySimpleVo(SimpleVo.builder()
-                .setValue("ValueSimpleOneToOe")
+            .mySimpleVo(SimpleVo.builder()
+                .value("ValueSimpleOneToOe")
                 .build())
-            .setValueObjectsOneToMany(newArrayListOf(
+            .valueObjectsOneToMany(newArrayListOf(
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany1")
+                    .value("OneToMany1")
                     .build(),
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany2")
+                    .value("OneToMany2")
                     .build(),
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany3")
+                    .value("OneToMany3")
                     .build()
             ))
-            .setValueObjectsOneToMany2(newArrayListOf(
+            .valueObjectsOneToMany2(newArrayListOf(
                 SimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_1")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_1")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         SimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_1")
+                            .value("OneToMany3_2_1")
                             .build()
                         ,
                         SimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_2")
+                            .value("OneToMany3_2_2")
                             .build()
                     )
                     ))
                     .build(),
                 SimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_2")
+                    .value("OneToMany2_2")
                     .build(),
                 SimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_3")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_3")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         SimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_3_1")
+                            .value("OneToMany3_3_1")
                             .build()
                     )
                     ))
                     .build()
             ))
-            .setVoIdentityRef(VoIdentityRef.builder()
-                .setValue("ID_REF_VALUE")
-                .setIdRef(new VoEntityId(18L))
+            .voIdentityRef(VoIdentityRef.builder()
+                .value("ID_REF_VALUE")
+                .idRef(new VoEntityId(18L))
                 .build())
             .build();
     }
 
     public static AutoMappedVoAggregateRoot buildAutoMappedVoAggregateMax() {
         return AutoMappedVoAggregateRoot.builder()
-            .setId(new AutoMappedVoAggregateRootId(3L))
-            .setText("Test")
-            .setMyComplexVo(AutoMappedComplexVo.builder()
-                .setValueA("ValueA")
-                .setValueB(new AutoMappedSimpleVo("ValueB"))
+            .id(new AutoMappedVoAggregateRootId(3L))
+            .text("Test")
+            .myComplexVo(AutoMappedComplexVo.builder()
+                .valueA("ValueA")
+                .valueB(new AutoMappedSimpleVo("ValueB"))
                 .build())
-            .setMySimpleVo(AutoMappedSimpleVo.builder()
-                .setValue("ValueSimpleOneToOe")
+            .mySimpleVo(AutoMappedSimpleVo.builder()
+                .value("ValueSimpleOneToOe")
                 .build())
-            .setValueObjectsOneToMany(newArrayListOf(
+            .valueObjectsOneToMany(newArrayListOf(
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany1")
+                    .value("OneToMany1")
                     .build(),
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany2")
+                    .value("OneToMany2")
                     .build(),
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany3")
+                    .value("OneToMany3")
                     .build()
             ))
-            .setValueObjectsOneToMany2(newArrayListOf(
+            .valueObjectsOneToMany2(newArrayListOf(
                 AutoMappedSimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_1")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_1")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         AutoMappedSimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_1")
+                            .value("OneToMany3_2_1")
                             .build()
                         ,
                         AutoMappedSimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_2_2")
+                            .value("OneToMany3_2_2")
                             .build()
                     )
                     ))
                     .build(),
                 AutoMappedSimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_2")
+                    .value("OneToMany2_2")
                     .build(),
                 AutoMappedSimpleVoOneToMany2.builder()
-                    .setValue("OneToMany2_3")
-                    .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                    .value("OneToMany2_3")
+                    .oneToMany3Set(new HashSet<>(newArrayListOf(
                         AutoMappedSimpleVoOneToMany3.builder()
-                            .setValue("OneToMany3_3_1")
+                            .value("OneToMany3_3_1")
                             .build()
                     )
                     ))
                     .build()
             ))
-            .setVoIdentityRef(AutoMappedVoIdentityRef.builder()
-                .setValue("ID_REF_VALUE")
-                .setIdRef(new AutoMappedVoEntityId(18L))
+            .voIdentityRef(AutoMappedVoIdentityRef.builder()
+                .value("ID_REF_VALUE")
+                .idRef(new AutoMappedVoEntityId(18L))
                 .build())
             .build();
     }
 
     public static VoAggregateRoot buildVoAggregateMiddle() {
         return VoAggregateRoot.builder()
-            .setId(new VoAggregateRootId(1L))
-            .setText("Test")
-            .setMyComplexVo(ComplexVo.builder()
-                .setValueA("ValueA")
-                .setValueB(new SimpleVo("ValueB"))
+            .id(new VoAggregateRootId(1L))
+            .text("Test")
+            .myComplexVo(ComplexVo.builder()
+                .valueA("ValueA")
+                .valueB(new SimpleVo("ValueB"))
                 .build())
-            .setMySimpleVo(SimpleVo.builder()
-                .setValue("ValueSimpleOneToOe")
+            .mySimpleVo(SimpleVo.builder()
+                .value("ValueSimpleOneToOe")
                 .build())
-            .setValueObjectsOneToMany(newArrayListOf(
+            .valueObjectsOneToMany(newArrayListOf(
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany1")
+                    .value("OneToMany1")
                     .build(),
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany2")
+                    .value("OneToMany2")
                     .build(),
                 SimpleVoOneToMany.builder()
-                    .setValue("OneToMany3")
+                    .value("OneToMany3")
                     .build()
             ))
-            .setVoIdentityRef(VoIdentityRef.builder()
-                .setValue("ID_REF_VALUE")
-                .setIdRef(new VoEntityId(18L))
+            .voIdentityRef(VoIdentityRef.builder()
+                .value("ID_REF_VALUE")
+                .idRef(new VoEntityId(18L))
                 .build())
             .build();
     }
 
     public static AutoMappedVoAggregateRoot buildAutoMappedVoAggregateMiddle() {
         return AutoMappedVoAggregateRoot.builder()
-            .setId(new AutoMappedVoAggregateRootId(1L))
-            .setText("Test")
-            .setMyComplexVo(AutoMappedComplexVo.builder()
-                .setValueA("ValueA")
-                .setValueB(new AutoMappedSimpleVo("ValueB"))
+            .id(new AutoMappedVoAggregateRootId(1L))
+            .text("Test")
+            .myComplexVo(AutoMappedComplexVo.builder()
+                .valueA("ValueA")
+                .valueB(new AutoMappedSimpleVo("ValueB"))
                 .build())
-            .setMySimpleVo(AutoMappedSimpleVo.builder()
-                .setValue("ValueSimpleOneToOe")
+            .mySimpleVo(AutoMappedSimpleVo.builder()
+                .value("ValueSimpleOneToOe")
                 .build())
-            .setValueObjectsOneToMany(newArrayListOf(
+            .valueObjectsOneToMany(newArrayListOf(
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany1")
+                    .value("OneToMany1")
                     .build(),
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany2")
+                    .value("OneToMany2")
                     .build(),
                 AutoMappedSimpleVoOneToMany.builder()
-                    .setValue("OneToMany3")
+                    .value("OneToMany3")
                     .build()
             ))
-            .setVoIdentityRef(AutoMappedVoIdentityRef.builder()
-                .setValue("ID_REF_VALUE")
-                .setIdRef(new AutoMappedVoEntityId(18L))
+            .voIdentityRef(AutoMappedVoIdentityRef.builder()
+                .value("ID_REF_VALUE")
+                .idRef(new AutoMappedVoEntityId(18L))
                 .build())
             .build();
     }
 
     public static VoAggregateRoot buildVoAggregateMin() {
         return VoAggregateRoot.builder()
-            .setId(new VoAggregateRootId(2L))
-            .setMySimpleVo(SimpleVo.builder()
-                .setValue("ValueSimpleOneToOe2")
+            .id(new VoAggregateRootId(2L))
+            .mySimpleVo(SimpleVo.builder()
+                .value("ValueSimpleOneToOe2")
                 .build()
             )
             .build();
@@ -1131,18 +1131,18 @@ public class TestDataGenerator {
 
     public static VoAggregateRoot buildVoAggregateDuplicates() {
         return VoAggregateRoot.builder()
-            .setId(new VoAggregateRootId(3L))
-            .setMySimpleVo(SimpleVo.builder()
-                .setValue("ValueSimpleOneToOe2")
+            .id(new VoAggregateRootId(3L))
+            .mySimpleVo(SimpleVo.builder()
+                .value("ValueSimpleOneToOe2")
                 .build()
             )
-            .setValueObjectsOneToMany(
+            .valueObjectsOneToMany(
                 newArrayListOf(
                     SimpleVoOneToMany.builder()
-                        .setValue("NEU")
+                        .value("NEU")
                         .build(),
                     SimpleVoOneToMany.builder()
-                        .setValue("NEU")
+                        .value("NEU")
                         .build()
                 )
             )
@@ -1151,40 +1151,40 @@ public class TestDataGenerator {
 
     public static VoAggregateRoot buildVoAggregateDuplicatesMultipleCollections() {
         return VoAggregateRoot.builder()
-            .setId(new VoAggregateRootId(4L))
-            .setMySimpleVo(SimpleVo.builder()
-                .setValue("ValueSimpleOneToOe2")
+            .id(new VoAggregateRootId(4L))
+            .mySimpleVo(SimpleVo.builder()
+                .value("ValueSimpleOneToOe2")
                 .build()
             )
-            .setValueObjectsOneToMany(
+            .valueObjectsOneToMany(
                 newArrayListOf(
                     SimpleVoOneToMany.builder()
-                        .setValue("NEU")
+                        .value("NEU")
                         .build(),
                     SimpleVoOneToMany.builder()
-                        .setValue("NEU")
+                        .value("NEU")
                         .build()
                 )
             )
-            .setValueObjectsOneToMany2(
+            .valueObjectsOneToMany2(
                 newArrayListOf(
                     SimpleVoOneToMany2.builder()
-                        .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                        .oneToMany3Set(new HashSet<>(newArrayListOf(
                             SimpleVoOneToMany3.builder()
-                                .setValue("Duplicate")
+                                .value("Duplicate")
                                 .build()
                             ))
                         )
-                        .setValue("NEU")
+                        .value("NEU")
                         .build(),
                     SimpleVoOneToMany2.builder()
-                        .setOneToMany3Set(new HashSet<>(newArrayListOf(
+                        .oneToMany3Set(new HashSet<>(newArrayListOf(
                                 SimpleVoOneToMany3.builder()
-                                    .setValue("Duplicate")
+                                    .value("Duplicate")
                                     .build()
                             ))
                         )
-                        .setValue("NEU")
+                        .value("NEU")
                         .build()
                 )
             )
@@ -1193,9 +1193,9 @@ public class TestDataGenerator {
 
     public static AutoMappedVoAggregateRoot buildAutoMappedVoAggregateMin() {
         return AutoMappedVoAggregateRoot.builder()
-            .setId(new AutoMappedVoAggregateRootId(2L))
-            .setMySimpleVo(AutoMappedSimpleVo.builder()
-                .setValue("ValueSimpleOneToOe2")
+            .id(new AutoMappedVoAggregateRootId(2L))
+            .mySimpleVo(AutoMappedSimpleVo.builder()
+                .value("ValueSimpleOneToOe2")
                 .build()
             )
             .build();
@@ -1203,21 +1203,21 @@ public class TestDataGenerator {
 
     public static List<TestRootOneToOneFollowing> buildManyOneToOneFollowingComplete() {
         TestRootOneToOneFollowing tr1 = TestRootOneToOneFollowing.builder()
-            .setId(new TestRootOneToOneFollowingId(1L))
-            .setName("TestRoot1")
-            .setTestEntityOneToOneFollowing(TestEntityOneToOneFollowing.builder()
-                .setId(new TestEntityOneToOneFollowingId(2L))
-                .setName("TestEntity1")
-                .setTestRootId(new TestRootOneToOneFollowingId(1L))
+            .id(new TestRootOneToOneFollowingId(1L))
+            .name("TestRoot1")
+            .testEntityOneToOneFollowing(TestEntityOneToOneFollowing.builder()
+                .id(new TestEntityOneToOneFollowingId(2L))
+                .name("TestEntity1")
+                .testRootId(new TestRootOneToOneFollowingId(1L))
                 .build())
             .build();
         TestRootOneToOneFollowing tr2 = TestRootOneToOneFollowing.builder()
-            .setId(new TestRootOneToOneFollowingId(3L))
-            .setName("TestRoot2")
-            .setTestEntityOneToOneFollowing(TestEntityOneToOneFollowing.builder()
-                .setId(new TestEntityOneToOneFollowingId(4L))
-                .setName("TestEntity2")
-                .setTestRootId(new TestRootOneToOneFollowingId(3L))
+            .id(new TestRootOneToOneFollowingId(3L))
+            .name("TestRoot2")
+            .testEntityOneToOneFollowing(TestEntityOneToOneFollowing.builder()
+                .id(new TestEntityOneToOneFollowingId(4L))
+                .name("TestEntity2")
+                .testRootId(new TestRootOneToOneFollowingId(3L))
                 .build())
             .build();
         return Arrays.asList(tr1, tr2);
@@ -1226,161 +1226,161 @@ public class TestDataGenerator {
 
     public static OptionalAggregate buildOptionalAggregateMin() {
         return OptionalAggregate.builder()
-            .setId(new OptionalAggregateId(1L))
-            .setMandatoryText("MandatoryText")
-            .setMandatorySimpleValueObject(
+            .id(new OptionalAggregateId(1L))
+            .mandatoryText("MandatoryText")
+            .mandatorySimpleValueObject(
                 MySimpleValueObject
                     .builder()
-                    .setValue("MandatorySimple")
+                    .value("MandatorySimple")
                     .build())
-            .setMandatoryComplexValueObject(
+            .mandatoryComplexValueObject(
                 MyComplexValueObject
                     .builder()
-                    .setMandatoryText("ComplMandatoryText")
-                    .setMandatorySimpleValueObject(
+                    .mandatoryText("ComplMandatoryText")
+                    .mandatorySimpleValueObject(
                         MySimpleValueObject
                             .builder()
-                            .setValue("ComSimMandatoryText")
+                            .value("ComSimMandatoryText")
                             .build())
                     .build())
-            .setRefValueObject(RefValueObject
+            .refValueObject(RefValueObject
                 .builder()
-                .setMandatoryText("TextMandat")
+                .mandatoryText("TextMandat")
                 .build())
             .build();
     }
 
     public static OptionalAggregate buildOptionalAggregateMax() {
         return OptionalAggregate.builder()
-            .setId(new OptionalAggregateId(1L))
-            .setMandatoryText("MandatoryText")
-            .setMandatorySimpleValueObject(
+            .id(new OptionalAggregateId(1L))
+            .mandatoryText("MandatoryText")
+            .mandatorySimpleValueObject(
                 MySimpleValueObject
                     .builder()
-                    .setValue("MandatorySimple")
+                    .value("MandatorySimple")
                     .build())
-            .setMandatoryComplexValueObject(
+            .mandatoryComplexValueObject(
                 MyComplexValueObject
                     .builder()
-                    .setMandatoryText("ComplMandatoryText")
-                    .setMandatorySimpleValueObject(
+                    .mandatoryText("ComplMandatoryText")
+                    .mandatorySimpleValueObject(
                         MySimpleValueObject
                             .builder()
-                            .setValue("ComSimMandatoryText")
+                            .value("ComSimMandatoryText")
                             .build())
                     .build())
-            .setOptionalText("OptionalText")
-            .setOptionalLong(5L)
-            .setOptionalSimpleValueObject(
+            .optionalText("OptionalText")
+            .optionalLong(5L)
+            .optionalSimpleValueObject(
                 MySimpleValueObject
                     .builder()
-                    .setValue("OptionalSimple")
+                    .value("OptionalSimple")
                     .build()
             )
-            .setOptionalComplexValueObject(
+            .optionalComplexValueObject(
                 MyComplexValueObject
                     .builder()
-                    .setMandatoryText("OComplMandatoryText")
-                    .setOptionalText("OComOptionalText")
-                    .setOptionalLong(6L)
-                    .setMandatorySimpleValueObject(
+                    .mandatoryText("OComplMandatoryText")
+                    .optionalText("OComOptionalText")
+                    .optionalLong(6L)
+                    .mandatorySimpleValueObject(
                         MySimpleValueObject
                             .builder()
-                            .setValue("OComSimMandatoryText")
+                            .value("OComSimMandatoryText")
                             .build())
-                    .setOptionalSimpleValueObject(MySimpleValueObject
+                    .optionalSimpleValueObject(MySimpleValueObject
                         .builder()
-                        .setValue("OComSimOptionalText")
+                        .value("OComSimOptionalText")
                         .build()
                     )
                     .build()
             )
-            .setOptionalEntity(
+            .optionalEntity(
                 OptionalEntity
                     .builder()
-                    .setId(new OptionalEntityId(2L))
-                    .setOptionalText("E2OptionalText")
-                    .setMandatoryText("E2MandatoryText")
-                    .setMandatorySimpleValueObject(
+                    .id(new OptionalEntityId(2L))
+                    .optionalText("E2OptionalText")
+                    .mandatoryText("E2MandatoryText")
+                    .mandatorySimpleValueObject(
                         MySimpleValueObject
                             .builder()
-                            .setValue("E2SimMandatoryText")
+                            .value("E2SimMandatoryText")
                             .build())
-                    .setOptionalSimpleValueObject(MySimpleValueObject
+                    .optionalSimpleValueObject(MySimpleValueObject
                         .builder()
-                        .setValue("E2SimOptionalText")
+                        .value("E2SimOptionalText")
                         .build())
-                    .setMandatoryComplexValueObject(
+                    .mandatoryComplexValueObject(
                         MyComplexValueObject
                             .builder()
-                            .setMandatoryText("E2ComplMandatoryText")
-                            .setOptionalText("E2ComplMandatOT")
-                            .setMandatorySimpleValueObject(
+                            .mandatoryText("E2ComplMandatoryText")
+                            .optionalText("E2ComplMandatOT")
+                            .mandatorySimpleValueObject(
                                 MySimpleValueObject
                                     .builder()
-                                    .setValue("E2ComSimMandatText")
+                                    .value("E2ComSimMandatText")
                                     .build())
                             .build()
                     )
-                    .setOptionalComplexValueObject(
+                    .optionalComplexValueObject(
                         MyComplexValueObject
                             .builder()
-                            .setMandatoryText("E2OComplMandatText")
-                            .setOptionalText("E2OComplOptText")
-                            .setMandatorySimpleValueObject(
+                            .mandatoryText("E2OComplMandatText")
+                            .optionalText("E2OComplOptText")
+                            .mandatorySimpleValueObject(
                                 MySimpleValueObject
                                     .builder()
-                                    .setValue("E2OComSimMandatText")
+                                    .value("E2OComSimMandatText")
                                     .build())
-                            .setOptionalSimpleValueObject(MySimpleValueObject
+                            .optionalSimpleValueObject(MySimpleValueObject
                                 .builder()
-                                .setValue("E2OComSimOptText")
+                                .value("E2OComSimOptText")
                                 .build())
                             .build()
                     )
-                    .setComplexValueObjectList(newArrayListOf(
+                    .complexValueObjectList(newArrayListOf(
                         MyComplexValueObject
                             .builder()
-                            .setMandatoryText("EComplListText1")
-                            .setOptionalText("EComplListText1")
-                            .setMandatorySimpleValueObject(
+                            .mandatoryText("EComplListText1")
+                            .optionalText("EComplListText1")
+                            .mandatorySimpleValueObject(
                                 MySimpleValueObject
                                     .builder()
-                                    .setValue("EComListText1")
+                                    .value("EComListText1")
                                     .build())
-                            .setOptionalSimpleValueObject(MySimpleValueObject
+                            .optionalSimpleValueObject(MySimpleValueObject
                                 .builder()
-                                .setValue("EComListSimText1")
+                                .value("EComListSimText1")
                                 .build())
-                            .setOptionalLong(88L)
+                            .optionalLong(88L)
                             .build(),
                         MyComplexValueObject
                             .builder()
-                            .setMandatoryText("EComplListText2")
-                            .setOptionalText("EComplListText2")
-                            .setMandatorySimpleValueObject(
+                            .mandatoryText("EComplListText2")
+                            .optionalText("EComplListText2")
+                            .mandatorySimpleValueObject(
                                 MySimpleValueObject
                                     .builder()
-                                    .setValue("EComListText2")
+                                    .value("EComListText2")
                                     .build())
                             .build()))
                     .build()
             )
-            .setRefValueObject(RefValueObject
+            .refValueObject(RefValueObject
                 .builder()
-                .setOptionalRef(new RefAggId(1L))
-                .setMandatoryText("mandatVoText")
+                .optionalRef(new RefAggId(1L))
+                .mandatoryText("mandatVoText")
                 .build())
-            .setOptionalRefId(new RefAggId(1L))
-            .setRefValueObjectList(newArrayListOf(
+            .optionalRefId(new RefAggId(1L))
+            .refValueObjectList(newArrayListOf(
                 RefValueObject
                     .builder()
-                    .setMandatoryText("Ref1")
-                    .setOptionalRef(new RefAggId(1L))
+                    .mandatoryText("Ref1")
+                    .optionalRef(new RefAggId(1L))
                     .build(),
                 RefValueObject
                     .builder()
-                    .setMandatoryText("Ref2")
+                    .mandatoryText("Ref2")
                     .build()
             ))
             .build();
@@ -1389,25 +1389,25 @@ public class TestDataGenerator {
     public static RecordTest buildRecordTest() {
         RecordTest recordTest = RecordTest
             .builder()
-            .setId(new RecordTestId(1l))
-            .setMyValue("Vlue")
-            .setMyVo(
+            .id(new RecordTestId(1l))
+            .myValue("Vlue")
+            .myVo(
                 RecordVo
                     .builder()
-                    .setValue1("v1")
-                    .setValue2(22l)
+                    .value1("v1")
+                    .value2(22l)
                     .build()
             )
-            .setMyVoList(newArrayListOf(
+            .myVoList(newArrayListOf(
                 RecordVo
                     .builder()
-                    .setValue1("v1_1")
-                    .setValue2(23l)
+                    .value1("v1_1")
+                    .value2(23l)
                     .build(),
                 RecordVo
                     .builder()
-                    .setValue1("v1_2")
-                    .setValue2(24l)
+                    .value1("v1_2")
+                    .value2(24l)
                     .build()
 
             ))
@@ -1418,9 +1418,9 @@ public class TestDataGenerator {
     public static RefAgg buildRefAgg() {
         return RefAgg
             .builder()
-            .setId(new RefAggId(1L))
-            .setMandatoryText("mandat")
-            .setOptionalText("opt")
+            .id(new RefAggId(1L))
+            .mandatoryText("mandat")
+            .optionalText("opt")
             .build();
     }
 
@@ -1431,37 +1431,37 @@ public class TestDataGenerator {
     public static TestRootTemporal buildTestRootTemporal(OffsetDateTime now) {
         TestRootTemporal t = TestRootTemporal.
             builder()
-            .setId(new TestRootTemporalId(1l))
-            .setLocalDate(now.toLocalDate())
-            .setLocalDateTime(now.toLocalDateTime())
-            .setLocalTime(now.toLocalTime())
-            .setMonthDay(MonthDay.from(now))
-            .setMyCalendar(GregorianCalendar.from(now.toZonedDateTime()))
-            .setMyDate(Date.from(now.toInstant()))
-            .setOffsetDateTime(now)
-            .setMyInstant(now.toInstant())
-            .setOffsetTime(now.toOffsetTime())
-            .setMyYear(Year.from(now))
-            .setYearMonth(YearMonth.from(now))
-            .setZonedDateTime(now.toZonedDateTime())
+            .id(new TestRootTemporalId(1l))
+            .localDate(now.toLocalDate())
+            .localDateTime(now.toLocalDateTime())
+            .localTime(now.toLocalTime())
+            .monthDay(MonthDay.from(now))
+            .myCalendar(GregorianCalendar.from(now.toZonedDateTime()))
+            .myDate(Date.from(now.toInstant()))
+            .offsetDateTime(now)
+            .myInstant(now.toInstant())
+            .offsetTime(now.toOffsetTime())
+            .myYear(Year.from(now))
+            .yearMonth(YearMonth.from(now))
+            .zonedDateTime(now.toZonedDateTime())
             .build();
         return t;
     }
 
     public static TreeRoot buildTreeOnlyRoot() {
         return TreeRoot.builder()
-            .setId(new TreeRootId(1L))
+            .id(new TreeRootId(1L))
             .build();
     }
 
     public static TreeRoot buildTreeLevel1() {
         return TreeRoot.builder()
-            .setId(new TreeRootId(1L))
-            .setDirectChildNodes(newArrayListOf(
+            .id(new TreeRootId(1L))
+            .directChildNodes(newArrayListOf(
                 TreeNode.builder()
-                    .setId(new TreeNodeId(2L))
-                    .setRootId(new TreeRootId(1L))
-                    .setNodeName("TopLevelChild1")
+                    .id(new TreeNodeId(2L))
+                    .rootId(new TreeRootId(1L))
+                    .nodeName("TopLevelChild1")
                     .build())
             )
             .build();
@@ -1469,22 +1469,22 @@ public class TestDataGenerator {
 
     public static TreeRoot buildTreeLevel2() {
         return TreeRoot.builder()
-            .setId(new TreeRootId(1L))
-            .setDirectChildNodes(newArrayListOf(
+            .id(new TreeRootId(1L))
+            .directChildNodes(newArrayListOf(
                 TreeNode.builder()
-                    .setId(new TreeNodeId(2L))
-                    .setRootId(new TreeRootId(1L))
-                    .setNodeName("TopLevelChild1")
+                    .id(new TreeNodeId(2L))
+                    .rootId(new TreeRootId(1L))
+                    .nodeName("TopLevelChild1")
                     .build(),
                 TreeNode.builder()
-                    .setId(new TreeNodeId(3L))
-                    .setRootId(new TreeRootId(1L))
-                    .setNodeName("TopLevelChild2")
-                    .setChildNodes(newArrayListOf(
+                    .id(new TreeNodeId(3L))
+                    .rootId(new TreeRootId(1L))
+                    .nodeName("TopLevelChild2")
+                    .childNodes(newArrayListOf(
                         TreeNode.builder()
-                            .setId(new TreeNodeId(4L))
-                            .setParentNodeId(new TreeNodeId(3L))
-                            .setNodeName("TestChildLevel2_2_2")
+                            .id(new TreeNodeId(4L))
+                            .parentNodeId(new TreeNodeId(3L))
+                            .nodeName("TestChildLevel2_2_2")
                             .build())
                     )
                     .build())
@@ -1495,39 +1495,39 @@ public class TestDataGenerator {
 
     public static TreeRoot buildTreeLevel3() {
         return TreeRoot.builder()
-            .setId(new TreeRootId(1L))
-            .setDirectChildNodes(
+            .id(new TreeRootId(1L))
+            .directChildNodes(
                 newArrayListOf(
                     TreeNode.builder()
-                        .setId(new TreeNodeId(2L))
-                        .setRootId(new TreeRootId(1L))
-                        .setNodeName("TopLevelChild1")
-                        .setChildNodes(
+                        .id(new TreeNodeId(2L))
+                        .rootId(new TreeRootId(1L))
+                        .nodeName("TopLevelChild1")
+                        .childNodes(
                             newArrayListOf(
                                 TreeNode.builder()
-                                    .setId(new TreeNodeId(5L))
-                                    .setParentNodeId(new TreeNodeId(2L))
-                                    .setNodeName("TestChildLevel2_1_1")
+                                    .id(new TreeNodeId(5L))
+                                    .parentNodeId(new TreeNodeId(2L))
+                                    .nodeName("TestChildLevel2_1_1")
                                     .build()
                             )
                         )
                         .build(),
                     TreeNode.builder()
-                        .setId(new TreeNodeId(3L))
-                        .setRootId(new TreeRootId(1L))
-                        .setNodeName("TopLevelChild2")
-                        .setChildNodes(
+                        .id(new TreeNodeId(3L))
+                        .rootId(new TreeRootId(1L))
+                        .nodeName("TopLevelChild2")
+                        .childNodes(
                             newArrayListOf(
                                 TreeNode.builder()
-                                    .setId(new TreeNodeId(7L))
-                                    .setParentNodeId(new TreeNodeId(3L))
-                                    .setNodeName("TestChildLevel2_2_2")
-                                    .setChildNodes(
+                                    .id(new TreeNodeId(7L))
+                                    .parentNodeId(new TreeNodeId(3L))
+                                    .nodeName("TestChildLevel2_2_2")
+                                    .childNodes(
                                         newArrayListOf(
                                             TreeNode.builder()
-                                                .setId(new TreeNodeId(8L))
-                                                .setParentNodeId(new TreeNodeId(7L))
-                                                .setNodeName("TestChildLevel3_2_2_2_1")
+                                                .id(new TreeNodeId(8L))
+                                                .parentNodeId(new TreeNodeId(7L))
+                                                .nodeName("TestChildLevel3_2_2_2_1")
                                                 .build()
                                         )
                                     )
@@ -1542,18 +1542,18 @@ public class TestDataGenerator {
 
     public static TestRootOneToOneVoDedicated buildOneToOneVoDedicatedOnlyRoot() {
         return TestRootOneToOneVoDedicated.builder()
-            .setId(new TestRootOneToOneVoDedicatedId(1L))
-            .setName("TestRoot")
+            .id(new TestRootOneToOneVoDedicatedId(1L))
+            .name("TestRoot")
             .build();
     }
 
     public static VoAggregateTwoLevel buildVoAggregateTwoLevel() {
         return VoAggregateTwoLevel.builder()
-            .setId(new VoAggregateTwoLevelId(1L))
-            .setLevelOne(VoLevelOne.builder()
-                .setFirst(VoLevelTwoA.builder().setText("FIRST").build())
-                .setSecond(VoLevelTwoA.builder().setText("SECOND").build())
-                .setThird(VoLevelTwoB.builder().setBool(true).build())
+            .id(new VoAggregateTwoLevelId(1L))
+            .levelOne(VoLevelOne.builder()
+                .first(VoLevelTwoA.builder().text("FIRST").build())
+                .second(VoLevelTwoA.builder().text("SECOND").build())
+                .third(VoLevelTwoB.builder().bool(true).build())
                 .build()
             )
             .build();
@@ -1561,73 +1561,73 @@ public class TestDataGenerator {
 
     public static TestRootOneToOneVoDedicated buildOneToOneVoDedicatedComplete() {
         return TestRootOneToOneVoDedicated.builder()
-            .setId(new TestRootOneToOneVoDedicatedId(1L))
-            .setName("TestRoot")
-            .setVo(VoDedicated.builder()
-                .setName("TestVo")
+            .id(new TestRootOneToOneVoDedicatedId(1L))
+            .name("TestRoot")
+            .vo(VoDedicated.builder()
+                .name("TestVo")
                 .build())
             .build();
     }
 
     public static VoAggregatePrimitive buildVoPrimitiveEmpty() {
         return VoAggregatePrimitive.builder()
-            .setId(new VoAggregatePrimitiveId(1l))
+            .id(new VoAggregatePrimitiveId(1l))
             .build();
     }
 
     public static VoAggregatePrimitive buildVoPrimitiveComplete() {
         return VoAggregatePrimitive.builder()
-            .setId(new VoAggregatePrimitiveId(2l))
-            .setSimple(SimpleVoPrimitive.builder().setVal(11l).build())
-            .setComplex(ComplexVoPrimitive.builder()
-                .setNum(1l)
-                .setVal(11l)
+            .id(new VoAggregatePrimitiveId(2l))
+            .simple(SimpleVoPrimitive.builder().val(11l).build())
+            .complex(ComplexVoPrimitive.builder()
+                .num(1l)
+                .val(11l)
                 .build())
-            .setNested(NestedVoPrimitive
+            .nested(NestedVoPrimitive
                 .builder()
-                .setSimple(SimpleVoPrimitive.builder()
-                    .setVal(11l)
+                .simple(SimpleVoPrimitive.builder()
+                    .val(11l)
                     .build())
-                .setComplex(ComplexVoPrimitive
+                .complex(ComplexVoPrimitive
                     .builder()
-                    .setVal(11l)
-                    .setNum(2l)
+                    .val(11l)
+                    .num(2l)
                     .build())
                 .build())
-            .setRecordMappedSimple(
-                SimpleVoPrimitive.builder().setVal(11l).build()
+            .recordMappedSimple(
+                SimpleVoPrimitive.builder().val(11l).build()
             )
-            .setRecordMappedComplex(ComplexVoPrimitive.builder()
-                .setNum(3l)
-                .setVal(11l)
+            .recordMappedComplex(ComplexVoPrimitive.builder()
+                .num(3l)
+                .val(11l)
                 .build()
             )
-            .setRecordMappedNested(NestedVoPrimitive
+            .recordMappedNested(NestedVoPrimitive
                 .builder()
-                .setSimple(SimpleVoPrimitive.builder()
-                    .setVal(11l)
+                .simple(SimpleVoPrimitive.builder()
+                    .val(11l)
                     .build())
-                .setComplex(ComplexVoPrimitive
+                .complex(ComplexVoPrimitive
                     .builder()
-                    .setVal(11l)
-                    .setNum(4l)
+                    .val(11l)
+                    .num(4l)
                     .build())
                 .build())
-            .setOptionalSimple(SimpleVoPrimitive.builder().setVal(7).build())
-            .setOptionalComplex(ComplexVoPrimitive
+            .optionalSimple(SimpleVoPrimitive.builder().val(7).build())
+            .optionalComplex(ComplexVoPrimitive
                 .builder()
-                .setVal(111l)
-                .setNum(44l)
+                .val(111l)
+                .num(44l)
                 .build())
-            .setOptionalNested(NestedVoPrimitive
+            .optionalNested(NestedVoPrimitive
                 .builder()
-                .setSimple(SimpleVoPrimitive.builder()
-                    .setVal(88l)
+                .simple(SimpleVoPrimitive.builder()
+                    .val(88l)
                     .build())
-                .setComplex(ComplexVoPrimitive
+                .complex(ComplexVoPrimitive
                     .builder()
-                    .setVal(99l)
-                    .setNum(111l)
+                    .val(99l)
+                    .num(111l)
                     .build())
                 .build())
             .build();
@@ -1635,21 +1635,21 @@ public class TestDataGenerator {
 
     public static VoAggregateNested buildVoNestedEmpty() {
         return VoAggregateNested.builder()
-            .setId(new VoAggregateNestedId(1l))
+            .id(new VoAggregateNestedId(1l))
             .build();
     }
 
     public static VoAggregateNested buildVoNestedComplete() {
         return VoAggregateNested.builder()
-            .setId(new VoAggregateNestedId(2l))
-            .setNestedEnumSingleValued(NestedEnumSingleValued.builder().setEnumValue(MyEnum.A).build())
-            .setNestedSimpleVo(NestedSimpleVo.builder().setNested(
-                tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().setVal(9l).build()).build())
-            .setNestedId(NestedId.builder().setIdRef(new VoAggregateNestedId(55l)).build())
-            .setNestedEnumSingleValuedList(List.of(NestedEnumSingleValued.builder().setEnumValue(MyEnum.B).build()))
-            .setNestedSimpleVoList(List.of(NestedSimpleVo.builder().setNested(
-                tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().setVal(90l).build()).build()))
-            .setNestedIdList(List.of(NestedId.builder().setIdRef(new VoAggregateNestedId(550l)).build()))
+            .id(new VoAggregateNestedId(2l))
+            .nestedEnumSingleValued(NestedEnumSingleValued.builder().enumValue(MyEnum.A).build())
+            .nestedSimpleVo(NestedSimpleVo.builder().nested(
+                tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().val(9l).build()).build())
+            .nestedId(NestedId.builder().idRef(new VoAggregateNestedId(55l)).build())
+            .nestedEnumSingleValuedList(List.of(NestedEnumSingleValued.builder().enumValue(MyEnum.B).build()))
+            .nestedSimpleVoList(List.of(NestedSimpleVo.builder().nested(
+                tests.shared.persistence.domain.valueobjectsNested.SimpleVo.builder().val(90l).build()).build()))
+            .nestedIdList(List.of(NestedId.builder().idRef(new VoAggregateNestedId(550l)).build()))
             .build();
     }
 
@@ -1671,8 +1671,8 @@ public class TestDataGenerator {
     public static RootIdEnumList buildRootIdEnumListOnlyRoot(){
         var r = RootIdEnumList
             .builder()
-            .setId(new RootIdEnumListId(1l))
-            .setName("OnlyRoot")
+            .id(new RootIdEnumListId(1l))
+            .name("OnlyRoot")
             .build();
         return r;
     }
@@ -1680,9 +1680,9 @@ public class TestDataGenerator {
     public static RootIdEnumList buildRootIdEnumListWithEntity(){
         var r = RootIdEnumList
             .builder()
-            .setId(new RootIdEnumListId(1l))
-            .setName("WithEntity")
-            .setEntity(
+            .id(new RootIdEnumListId(1l))
+            .name("WithEntity")
+            .entity(
                 new EntityIdEnumList(
                     new EntityIdEnumList.EntityIdEnumListId(1l),
                     1l,
@@ -1698,12 +1698,12 @@ public class TestDataGenerator {
     public static RootIdEnumList buildRootIdEnumListComplete(){
         var r = RootIdEnumList
             .builder()
-            .setId(new RootIdEnumListId(1l))
-            .setName("Complete")
-            .setEnumList(newArrayListOf(tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.ONE,
+            .id(new RootIdEnumListId(1l))
+            .name("Complete")
+            .enumList(newArrayListOf(tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.ONE,
                 tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.TWO))
-            .setIdList(newArrayListOf(new MyId(1l), new MyId(2l)))
-            .setEntity(
+            .idList(newArrayListOf(new MyId(1l), new MyId(2l)))
+            .entity(
                 new EntityIdEnumList(
                     new EntityIdEnumList.EntityIdEnumListId(1l),
                     1l,
@@ -1719,13 +1719,13 @@ public class TestDataGenerator {
     public static RootIdEnumList buildRootIdEnumListWithDuplicates(){
         var r = RootIdEnumList
             .builder()
-            .setId(new RootIdEnumListId(1l))
-            .setName("Duplicates")
-            .setEnumList(newArrayListOf(
+            .id(new RootIdEnumListId(1l))
+            .name("Duplicates")
+            .enumList(newArrayListOf(
                 tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.ONE,
                 tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.ONE,
                 tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.TWO))
-            .setIdList(newArrayListOf(new MyId(7l), new MyId(7l), new MyId(9l)))
+            .idList(newArrayListOf(new MyId(7l), new MyId(7l), new MyId(9l)))
             .build();
         return r;
     }
@@ -1733,9 +1733,9 @@ public class TestDataGenerator {
     public static RootIdEnumList buildRootIdEnumListWithUuidIds(){
         var r = RootIdEnumList
             .builder()
-            .setId(new RootIdEnumListId(1l))
-            .setName("UuidIds")
-            .setUuidIdList(newArrayListOf(
+            .id(new RootIdEnumListId(1l))
+            .name("UuidIds")
+            .uuidIdList(newArrayListOf(
                 new tests.shared.persistence.domain.oneToManyIdentityEnum.MyUuidId(
                     UUID.fromString("11111111-1111-1111-1111-111111111111")),
                 new tests.shared.persistence.domain.oneToManyIdentityEnum.MyUuidId(
@@ -1748,9 +1748,9 @@ public class TestDataGenerator {
     public static RootIdEnumList buildRootIdEnumListWithValueWithListsList(){
         var r = RootIdEnumList
             .builder()
-            .setId(new RootIdEnumListId(1l))
-            .setName("ValueWithListsList")
-            .setValueWithListsList(newArrayListOf(
+            .id(new RootIdEnumListId(1l))
+            .name("ValueWithListsList")
+            .valueWithListsList(newArrayListOf(
                 new ValueWithLists(
                     newArrayListOf(tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.ONE),
                     newArrayListOf(new MyId(10l))),

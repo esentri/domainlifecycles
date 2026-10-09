@@ -30,6 +30,6 @@ import io.domainlifecycles.domain.types.ValueObject;
 import lombok.Builder;
 
 
-@Builder(setterPrefix = "set")
+@Builder
 public record VoLevelTwoB(boolean bool) implements ValueObject {
 }

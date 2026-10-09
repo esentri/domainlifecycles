@@ -34,7 +34,7 @@ public class MySimpleValueObject extends ValueObjectBase {
 
     private final String value;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public MySimpleValueObject(String value
     ) {
         this.value = value;

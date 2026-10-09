@@ -41,7 +41,7 @@ public class BikeWithComponents extends VehicleExtended {
     @Setter
     private List<BikeComponent> bikeComponents = new ArrayList<>();
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public BikeWithComponents(VehicleExtendedId id, long concurrencyVersion, Integer lengthCm, int gears,
                               List<BikeComponent> bikeComponents) {
         super(id, concurrencyVersion, lengthCm);

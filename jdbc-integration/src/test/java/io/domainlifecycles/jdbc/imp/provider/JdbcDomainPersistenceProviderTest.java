@@ -81,9 +81,9 @@ class JdbcDomainPersistenceProviderTest {
     void mapsDomainObjectToRecordAndBack() {
         var mirror = provider.persistenceMirror.getEntityRecordMirror(TestRootSimple.class.getName());
         var root = TestRootSimple.builder()
-            .setId(new TestRootSimpleId(42L))
-            .setConcurrencyVersion(0L)
-            .setName("Alice")
+            .id(new TestRootSimpleId(42L))
+            .concurrencyVersion(0L)
+            .name("Alice")
             .build();
 
         var mapper = (AbstractRecordMapper<JdbcRecord, TestRootSimple, TestRootSimple>) mirror.recordMapper();

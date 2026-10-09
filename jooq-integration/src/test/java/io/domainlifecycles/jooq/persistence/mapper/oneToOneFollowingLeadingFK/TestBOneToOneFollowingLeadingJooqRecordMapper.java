@@ -23,9 +23,9 @@ public class TestBOneToOneFollowingLeadingJooqRecordMapper extends AbstractRecor
         TestEntityBOneToOneFollowingLeadingRecord testEntityBOneToOneFollowingLeadingRecord = record.into(
             Tables.TEST_ENTITY_B_ONE_TO_ONE_FOLLOWING_LEADING);
         return new InnerClassDomainObjectBuilder<>(TestEntityBOneToOneFollowingLeading.builder()
-            .setId(new TestEntityBOneToOneFollowingLeadingId(testEntityBOneToOneFollowingLeadingRecord.getId()))
-            .setName(testEntityBOneToOneFollowingLeadingRecord.getName())
-            .setConcurrencyVersion(testEntityBOneToOneFollowingLeadingRecord.getConcurrencyVersion()));
+            .id(new TestEntityBOneToOneFollowingLeadingId(testEntityBOneToOneFollowingLeadingRecord.getId()))
+            .name(testEntityBOneToOneFollowingLeadingRecord.getName())
+            .concurrencyVersion(testEntityBOneToOneFollowingLeadingRecord.getConcurrencyVersion()));
     }
 
     @Override

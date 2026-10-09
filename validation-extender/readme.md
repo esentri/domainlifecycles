@@ -214,7 +214,7 @@ public class Order extends AggregateRootBase<OrderNumber> {
   @NotNull
   private DeliveryAddress deliveryAddress;
 
-  @Builder(setterPrefix = "set")
+  @Builder
   public Order(OrderNumber orderNumber,
                List<OrderPosition> positions,
                DeliveryAddress deliveryAddress,
@@ -260,8 +260,8 @@ public class Order extends AggregateRootBase<OrderNumber> {
             .get();
     return price
             .builder()
-            .setAmount(sum)
-            .setCurrency(positions.get(0).getUnitPrice().getCurrency())
+            .amount(sum)
+            .currency(positions.get(0).getUnitPrice().getCurrency())
             .build();
   }
 
@@ -361,7 +361,7 @@ public class Order extends AggregateRootBase<OrderNumber> {
     @NotNull
     private DeliveryAddress deliveryAddress;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public Order(OrderNumber orderNumber,
                  List<OrderPosition> positions,
                  DeliveryAddress deliveryAddress,
@@ -407,8 +407,8 @@ public class Order extends AggregateRootBase<OrderNumber> {
             .get();
         return price
             .builder()
-            .setAmount(sum)
-            .setCurrency(positions.get(0).getUnitPrice().getCurrency())
+            .amount(sum)
+            .currency(positions.get(0).getUnitPrice().getCurrency())
             .build();
     }
 

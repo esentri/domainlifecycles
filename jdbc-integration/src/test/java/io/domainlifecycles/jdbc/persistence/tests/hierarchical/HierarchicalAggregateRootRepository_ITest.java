@@ -167,9 +167,9 @@ public class HierarchicalAggregateRootRepository_ITest extends JdbcBasePersisten
         TestRootHierarchical insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestRootHierarchical testAdded = TestRootHierarchical.builder()
-            .setName("TestAdded")
-            .setId(new TestRootHierarchicalId(3l))
-            .setParentId(inserted.getId())
+            .name("TestAdded")
+            .id(new TestRootHierarchicalId(3l))
+            .parentId(inserted.getId())
             .build();
 
         insertedCopy.setChild(testAdded);

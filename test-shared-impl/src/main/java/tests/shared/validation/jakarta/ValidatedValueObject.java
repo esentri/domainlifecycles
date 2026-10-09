@@ -38,7 +38,7 @@ public class ValidatedValueObject extends ValueObjectBase {
     @NotEmpty
     private final String text;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ValidatedValueObject(String text) {
         this.text = text;
     }

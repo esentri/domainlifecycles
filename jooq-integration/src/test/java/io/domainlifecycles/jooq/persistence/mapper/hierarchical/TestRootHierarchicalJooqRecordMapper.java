@@ -21,11 +21,11 @@ public class TestRootHierarchicalJooqRecordMapper extends AbstractRecordMapper<T
         }
         TestRootHierarchicalRecord testRootHierarchicalRecord = record.into(Tables.TEST_ROOT_HIERARCHICAL);
         return new InnerClassDomainObjectBuilder<>(TestRootHierarchical.builder()
-            .setId(new TestRootHierarchicalId(testRootHierarchicalRecord.getId()))
-            .setName(testRootHierarchicalRecord.getName())
-            .setParentId(testRootHierarchicalRecord.getParentId() == null ?
+            .id(new TestRootHierarchicalId(testRootHierarchicalRecord.getId()))
+            .name(testRootHierarchicalRecord.getName())
+            .parentId(testRootHierarchicalRecord.getParentId() == null ?
                 null : new TestRootHierarchicalId(testRootHierarchicalRecord.getParentId()))
-            .setConcurrencyVersion(testRootHierarchicalRecord.getConcurrencyVersion()));
+            .concurrencyVersion(testRootHierarchicalRecord.getConcurrencyVersion()));
     }
 
     @Override

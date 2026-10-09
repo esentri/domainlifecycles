@@ -63,8 +63,8 @@ class JdbcPersistenceAndBuilderAutoConfigTest {
         );
 
         TestRootSimple trs = TestRootSimple.builder()
-            .setId(new TestRootSimpleId(2L))
-            .setName("TestRootJdbc")
+            .id(new TestRootSimpleId(2L))
+            .name("TestRootJdbc")
             .build();
         persistenceEventTestHelper.resetEventsCaught();
 
@@ -110,7 +110,7 @@ class JdbcPersistenceAndBuilderAutoConfigTest {
         repository.deleteById(id);
 
         //when: every operation gets a connection of its own from the pool
-        repository.insert(TestRootSimple.builder().setId(id).setName("WithoutTransaction").build());
+        repository.insert(TestRootSimple.builder().id(id).name("WithoutTransaction").build());
         TestRootSimple found = repository.findById(id).orElseThrow();
         found.setName("WithoutTransactionUpdated");
         repository.update(found);
@@ -131,7 +131,7 @@ class JdbcPersistenceAndBuilderAutoConfigTest {
         );
         TestRootSimpleId id = new TestRootSimpleId(4713L);
         repository.deleteById(id);
-        repository.insert(TestRootSimple.builder().setId(id).setName("BeforeTransaction").build());
+        repository.insert(TestRootSimple.builder().id(id).name("BeforeTransaction").build());
         TransactionTemplate transaction = new TransactionTemplate(transactionManager);
         TransactionCacheProvider<?> cacheProvider =
             applicationContext.getBean("dlcJdbcTransactionCacheProvider", TransactionCacheProvider.class);

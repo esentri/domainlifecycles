@@ -45,10 +45,10 @@ public class TestController {
         log.debug("OrderId = {},  simpleVo = {}, orderItemId = {}, customerNumbers = {}", orderId.value(),
             simpleVo.getValue(), orderItemId.value(), customerNumbers);
         return AutoMappedComplexVo.builder()
-            .setValueA(
+            .valueA(
                 orderId.value().toString() + " " + orderItemId.value().toString() + " " + customerNumbers.stream().map(
                     k -> k.value()).collect(Collectors.joining(" ")))
-            .setValueB(simpleVo)
+            .valueB(simpleVo)
             .build();
     }
 

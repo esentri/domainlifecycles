@@ -30,6 +30,6 @@ import io.domainlifecycles.domain.types.Identity;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 
-@Builder(setterPrefix = "set")
+@Builder
 public record ArticleIdBv3(@NotNull Long value) implements Identity<Long> {
 }

@@ -128,7 +128,7 @@ class JooqTransactionCacheBoundaries_ITest {
 
     private TestRootSimpleId insertedRoot(DSLContext dslContext, JooqDomainPersistenceProvider provider) {
         var id = (TestRootSimpleId) new JooqEntityIdentityProvider(dslContext).provideFor(TestRootSimple.class.getName());
-        repository(dslContext, provider).insert(TestRootSimple.builder().setId(id).setName("Original").build());
+        repository(dslContext, provider).insert(TestRootSimple.builder().id(id).name("Original").build());
         return id;
     }
 
@@ -138,18 +138,18 @@ class JooqTransactionCacheBoundaries_ITest {
     private TestRootOneToManyId insertedAggregate(DSLContext dslContext, JooqDomainPersistenceProvider provider) {
         var id = new TestRootOneToManyId(newId());
         aggregates(dslContext, provider).insert(TestRootOneToMany.builder()
-            .setId(id)
-            .setName("Original")
-            .setTestEntityOneToManyList(new ArrayList<>(List.of(child(id, KEPT), child(id, REMOVED))))
+            .id(id)
+            .name("Original")
+            .testEntityOneToManyList(new ArrayList<>(List.of(child(id, KEPT), child(id, REMOVED))))
             .build());
         return id;
     }
 
     private static TestEntityOneToMany child(TestRootOneToManyId rootId, String name) {
         return TestEntityOneToMany.builder()
-            .setId(new TestEntityOneToManyId(newId()))
-            .setName(name)
-            .setTestRootId(rootId)
+            .id(new TestEntityOneToManyId(newId()))
+            .name(name)
+            .testRootId(rootId)
             .build();
     }
 

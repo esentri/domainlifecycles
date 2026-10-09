@@ -100,7 +100,7 @@ class JdbcConnectionRelease_ITest {
     private static TestRootSimple newRoot(JdbcDomainPersistenceProvider provider) {
         var id = (TestRootSimpleId) new JdbcEntityIdentityProvider(provider.connectionProvider, provider.dialect)
             .provideFor(TestRootSimple.class.getName());
-        return TestRootSimple.builder().setId(id).setName("ConnectionRelease").build();
+        return TestRootSimple.builder().id(id).name("ConnectionRelease").build();
     }
 
     /**

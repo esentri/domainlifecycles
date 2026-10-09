@@ -47,7 +47,7 @@ public class ValidatedAggregateRoot extends AggregateRootBase<ValidatedAggregate
     private Optional<@Size(max = 10) String> optionalText;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ValidatedAggregateRoot(ValidatedAggregateRootId id, String text, String optionalText,
                                   long concurrencyVersion) {
         super(concurrencyVersion);

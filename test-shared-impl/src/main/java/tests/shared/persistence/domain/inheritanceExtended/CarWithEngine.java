@@ -37,7 +37,7 @@ public class CarWithEngine extends VehicleExtended {
     private Engine engine;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public CarWithEngine(VehicleExtendedId id, long concurrencyVersion, Integer lengthCm, Brand brand, Engine engine) {
         super(id, concurrencyVersion, lengthCm);
         this.brand = brand;

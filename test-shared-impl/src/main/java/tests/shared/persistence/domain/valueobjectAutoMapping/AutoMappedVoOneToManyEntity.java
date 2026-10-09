@@ -41,7 +41,7 @@ public class AutoMappedVoOneToManyEntity extends ValueObjectBase {
     private final String value;
     private final Set<AutoMappedVoOneToManyEntity2> oneToManySet;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public AutoMappedVoOneToManyEntity(String value,
                                        Set<AutoMappedVoOneToManyEntity2> oneToManySet
     ) {

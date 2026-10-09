@@ -38,8 +38,8 @@ public class InnerBuilderTest {
         var innerBuilder = new InnerClassDomainObjectBuilder<>(recordTestBuilder);
         innerBuilder.addValueToCollection(RecordVo
             .builder()
-            .setValue1("v1_3")
-            .setValue2(25L)
+            .value1("v1_3")
+            .value2(25L)
             .build(), "myVoList");
         RecordTest built = (RecordTest) innerBuilder.build();
         assertThat(built.getMyVoList()).hasSize(3);
@@ -48,13 +48,13 @@ public class InnerBuilderTest {
     @Test
     public void testAddToCollectionOkNull() {
         var recordTestBuilder = preInitializedLombokBuilderAggregateRoot();
-        recordTestBuilder.setMyVoList(null);
+        recordTestBuilder.myVoList(null);
         var innerBuilder = new InnerClassDomainObjectBuilder<>(recordTestBuilder);
 
         innerBuilder.addValueToCollection(RecordVo
             .builder()
-            .setValue1("v1_3")
-            .setValue2(25L)
+            .value1("v1_3")
+            .value2(25L)
             .build(), "myVoList");
         RecordTest built = (RecordTest) innerBuilder.build();
         assertThat(built.getMyVoList()).hasSize(1);
@@ -68,8 +68,8 @@ public class InnerBuilderTest {
         assertThatThrownBy(() ->
             innerBuilder.addValueToCollection(RecordVo
                 .builder()
-                .setValue1("v1_3")
-                .setValue2(25L)
+                .value1("v1_3")
+                .value2(25L)
                 .build(), "myValue"))
             .isInstanceOf(DLCBuilderException.class);
     }
@@ -173,25 +173,25 @@ public class InnerBuilderTest {
     private RecordTest.RecordTestBuilder preInitializedLombokBuilderAggregateRoot() {
         return RecordTest
             .builder()
-            .setId(new RecordTestId(5L))
-            .setMyValue("Vlue")
-            .setMyVo(
+            .id(new RecordTestId(5L))
+            .myValue("Vlue")
+            .myVo(
                 RecordVo
                     .builder()
-                    .setValue1("v1")
-                    .setValue2(22L)
+                    .value1("v1")
+                    .value2(22L)
                     .build()
             )
-            .setMyVoList(TestDataGenerator.newArrayListOf(
+            .myVoList(TestDataGenerator.newArrayListOf(
                 RecordVo
                     .builder()
-                    .setValue1("v1_1")
-                    .setValue2(23L)
+                    .value1("v1_1")
+                    .value2(23L)
                     .build(),
                 RecordVo
                     .builder()
-                    .setValue1("v1_2")
-                    .setValue2(24L)
+                    .value1("v1_2")
+                    .value2(24L)
                     .build()
             ));
     }
@@ -199,7 +199,7 @@ public class InnerBuilderTest {
     private RecordVo.RecordVoBuilder preInitializedLombokBuilderRecordValueObject() {
         return RecordVo
             .builder()
-            .setValue1("1")
-            .setValue2(1L);
+            .value1("1")
+            .value2(1L);
     }
 }

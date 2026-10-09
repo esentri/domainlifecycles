@@ -36,7 +36,7 @@ public class AnotherConfiguration extends AggregateRootBase<AnotherConfiguration
     private final AnotherConfigurationId id;
     private final TangibleConfigurationTableEntry classA;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public AnotherConfiguration(AnotherConfigurationId id, long concurrencyVersion,
                                 TangibleConfigurationTableEntry classA) {
         super(concurrencyVersion);
