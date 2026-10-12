@@ -29,7 +29,7 @@ package io.domainlifecycles.plugin.extensions;
 import org.gradle.api.provider.Property;
 
 /**
- * Represents the Gradle plugin extension for configuring diagram and JSON model generation tasks.
+ * Represents the Gradle plugin extension for configuring diagram, JSON model generation and upload tasks.
  *
  * This class serves as the main entry point for defining configuration properties for
  * the diagram and JSON model output generation during the build process.
@@ -51,18 +51,6 @@ public abstract class DlcGradlePluginExtension {
      *         which contains the settings related to diagram generation tasks.
      */
     public abstract Property<DiagramTaskConfigurationExtension> getDiagram();
-
-    /**
-     * Retrieves the configuration for JSON model generation tasks.
-     *
-     * This method provides access to the configuration properties specific
-     * to the generation of JSON models, such as the output directory and
-     * serialization configurations for the JSON files.
-     *
-     * @return a {@code Property} encapsulating the {@code JsonTaskConfigurationExtension},
-     *         which contains the settings related to JSON model generation tasks.
-     */
-    public abstract Property<MirrorSerializerTaskConfigurationExtension> getJsonModel();
 
     /**
      * Retrieves the configuration for Domain model upload tasks.

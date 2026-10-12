@@ -26,6 +26,7 @@
 
 package io.domainlifecycles.plugin.mirror;
 
+import io.domainlifecycles.exception.DLCMavenPluginException;
 import io.domainlifecycles.plugins.mirror.MirrorSerializer;
 import io.domainlifecycles.plugins.mirror.MirrorSerializerImpl;
 import io.domainlifecycles.utils.ClassLoaderUtils;
@@ -33,7 +34,6 @@ import io.domainlifecycles.plugins.util.FileIOUtils;
 
 import java.net.URL;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
@@ -50,8 +50,12 @@ import org.slf4j.LoggerFactory;
  * which is then saved to the specified output directory.
  *
  * Annotations:
- * - `@Mojo` specifies the Maven goal name ("renderJson"), the required dependency resolution scope, and the default
- *   Maven lifecycle phase it is bound to (INITIALIZE).
+ * - `@Mojo` specifies the Maven goal name ("serializeMirror"), the required dependency resolution scope, and the default
+ *   Maven lifecycle phase it is bound to (PROCESS_CLASSES). That phase follows the compilation and precedes the tests
+ *   and the packaging, so by default the JSON files are written into {@code target/classes/META-INF/dlc} and packaged
+ *   with the project's artifact.
+ * - The goal is not an aggregator: it covers the project it is executed in, i.e. its classes and its classpath
+ *   (including the reactor modules it depends on). Configure it in the module whose artifact should contain the mirror.
  *
  * Key responsibilities:
  * - Reading and processing Maven project-specific configurations needed for JSON serialization.
@@ -61,7 +65,9 @@ import org.slf4j.LoggerFactory;
  *
  * Configuration parameters:
  * - `project`: The Maven project associated with the execution of this plugin goal.
- * - `fileOutputDir`: Path to the directory where the generated JSON files will be saved.
+ * - `fileOutputDir`: Path to the directory where the generated JSON files will be saved. Relative paths are resolved
+ *   against the project's base directory.
+ * - `skip`: Skips the execution, e.g. with {@code -Ddlc.serializeMirror.skip}.
  * - `serializations`: List of configurations defining the context packages and file name for each JSON output.
  *
  * Logging:
@@ -81,18 +87,20 @@ import org.slf4j.LoggerFactory;
  */
 @Mojo(
     name = "serializeMirror",
-    requiresDependencyResolution = ResolutionScope.COMPILE,
-    aggregator = true,
-    defaultPhase = LifecyclePhase.VERIFY)
+    requiresDependencyResolution = ResolutionScope.COMPILE_PLUS_RUNTIME,
+    defaultPhase = LifecyclePhase.PROCESS_CLASSES)
 public class MirrorSerializerGoal extends AbstractMojo {
 
     private final static Logger LOGGER = LoggerFactory.getLogger(MirrorSerializerGoal.class);
 
-    @Parameter(defaultValue = "${reactorProjects}", readonly = true, required = true)
-    private List<MavenProject> reactorProjects;
+    @Parameter(defaultValue = "${project}", readonly = true, required = true)
+    private MavenProject project;
 
-    @Parameter(property = "fileOutputDir", defaultValue = "src/main/resources/META-INF/dlc/")
+    @Parameter(property = "fileOutputDir", defaultValue = "${project.build.outputDirectory}/META-INF/dlc")
     private String fileOutputDir;
+
+    @Parameter(property = "dlc.serializeMirror.skip", defaultValue = "false")
+    private boolean skip;
 
     @Parameter(property = "serializations")
     private List<PluginSerializationConfiguration> serializations;
@@ -117,21 +125,28 @@ public class MirrorSerializerGoal extends AbstractMojo {
      */
     @Override
     public void execute() {
+        if (skip) {
+            LOGGER.info("Skipping Serialize Mirror Goal.");
+            return;
+        }
+        if (serializations == null || serializations.isEmpty()) {
+            throw DLCMavenPluginException.fail(
+                "No serializations configured. Define at least one <serialization> within <serializations>.");
+        }
         LOGGER.info("Running Serialize Mirror Goal...");
         serializations.forEach(this::renderAndSaveModelAsJson);
     }
 
     private void renderAndSaveModelAsJson(final PluginSerializationConfiguration pluginSerializationConfiguration) {
-        var classPath = new ArrayList<URL>();
-        for (var project : reactorProjects) {
-            classPath.addAll(ClassLoaderUtils.getParentClasspathFiles(project));
-        }
+        List<URL> classPath = ClassLoaderUtils.getParentClasspathFiles(project);
 
         mirrorSerializer = new MirrorSerializerImpl(true,
             pluginSerializationConfiguration.getNonDomainExcludedSupertypePackages(),
             pluginSerializationConfiguration.getNonDomainExcludedPackages());
         String jsonContent = mirrorSerializer.serialize(classPath, pluginSerializationConfiguration.getDomainModelPackages());
-        Path filePath = Path.of(fileOutputDir, pluginSerializationConfiguration.getFileName());
+        Path filePath = project.getBasedir().toPath()
+            .resolve(fileOutputDir)
+            .resolve(pluginSerializationConfiguration.getFileName());
 
         LOGGER.info("Saving JSON model to {}", filePath);
         FileIOUtils.writeFileTo(filePath, jsonContent);

@@ -269,7 +269,7 @@ Here's an overview of the most important external dependencies:
 | Spring Boot 4.x dependencies                                        | Spring Boot 4                                                                                  | tested with 4.1.1                  |      
 | Spring Boot 3.x dependencies                                        | Spring Boot 3                                                                                  | tested with 3.5.16                 |      
 
-Run `./gradle dependencies` on the main project or any of the submodules to get a complete overview of the dependencies
+Run `./gradlew dependencies` on the main project or any of the submodules to get a complete overview of the dependencies
 that must be provided on the target applications runtime classpath.
 
 Newer or even older versions which are not tested might still work! Just try it.
@@ -287,7 +287,7 @@ and run `./gradlew bootRun` to start the application.
 ### Gradle and Maven Plugins
 
 DLC provides Gradle (`dlc-gradle-plugin`) and Maven (`dlc-maven-plugin`) build plugins that generate visual domain
-diagrams (SVG, PNG or plain Nomnoml) directly from your compiled domain model, without depending on any DLC library
+diagrams (SVG or plain Nomnoml) directly from your compiled domain model, without depending on any DLC library
 at runtime. Diagrams can be restricted to structural filters (packages, blacklists, connection filters) or to the
 classes taking part in a concrete call flow, forward (`includeFlowsFrom`, "what does this lead to") or backward
 (`includeFlowsTo`, "what leads into this"), and can optionally render non-domain classes (e.g. controllers) that

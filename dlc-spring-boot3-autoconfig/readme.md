@@ -109,10 +109,25 @@ Optionally use Spring application properties for configuration:
 ```properties
 dlc.features.mirror.base-packages=com.example.domain,com.example.shared
 ```
-Providing either the 'dlcDomainBasePackages' attribute or defining it as a property is optional.
-It is possible to create the mirror at compile time using the [DLC build plugins](../dlc-plugins/readme.md).
-The AutoConfig will automatically detect the generated mirror JSON file in `META-INF/dlc/mirror.json` and use it 
-to load the domain mirror without reflection at runtime.
+**Where the mirror comes from:**
+The Domain Mirror is either built by reflection at application start or read from a JSON file serialized at build
+time by the [DLC build plugins](../dlc-plugins/readme.md#serialize-mirror) (`META-INF/dlc/mirror.json` on the
+classpath), which saves the reflection at runtime:
+
+| base packages configured (`dlcMirrorBasePackages` or `dlc.features.mirror.base-packages`) | `META-INF/dlc/mirror.json` on the classpath | Domain Mirror                                    |
+|-------------------------------------------------------------------------------------------|---------------------------------------------|--------------------------------------------------|
+| yes                                                                                       | doesn't matter                              | built by reflection, a JSON file is ignored      |
+| no                                                                                        | yes                                         | read from the JSON file, no reflection           |
+| no                                                                                        | no                                          | the application fails to start                   |
+
+So the base packages take precedence: to use the serialized mirror, don't configure them. This also allows to
+override a serialized mirror by setting the property, without rebuilding the application.
+The build plugins only serialize the mirror if it is configured explicitly; without such a configuration, the base
+packages are required. If several `META-INF/dlc/mirror.json` files are found on the classpath, the first one is used,
+and a warning is logged.
+
+Without base packages, the [ServiceKind Autoconfig](#6-servicekind-autoconfig-dlcservicekindautoconfiguration)
+registers the `ServiceKind` classes contained in the serialized mirror.
 
 **Provided Beans:**
 - `DomainMirror` with the bean name `initializedDomain`
@@ -319,6 +334,12 @@ Annotation-based excludes have priority over property toggles.
 
 - If enabled, automatic bean instantiation is configured for all classes implementing `ServiceKind` being defined
   in the domain base packages ``dlc.features.mirror.base-packages``.
+- Without any packages configured, the concrete `ServiceKind` classes contained in the mirror serialized at build time
+  (`META-INF/dlc/mirror.json`, see [Domain Autoconfig](#1-domain-autoconfig-dlcdomainautoconfiguration)) are registered,
+  so no classpath scan is needed. These are the classes a scan of the mirror's domain model packages would find.
+  Without base packages and without a serialized mirror, no `ServiceKind` beans are registered automatically.
+  The first of these sources configured is used: ``dlc.features.servicekinds.packages``, the base packages, the
+  serialized mirror.
 - Specific packages can be defined for automatic bean instantiation
   - Use application property, e.g. ``dlc.features.servicekinds.packages=abc,com.acme`` 
   - multiple packages are supported
@@ -460,7 +481,8 @@ dlc.features.persistence.sql-dialect=POSTGRES
 
 ### Important Note
 With the `@EnableDlc` annotation, manual initialization of the Domain Mirror is **no longer required**.
-The autoconfiguration handles this automatically based on the configured `dlcDomainBasePackages`.
+The autoconfiguration handles this automatically based on the configured `dlcMirrorBasePackages` or on the
+mirror serialized at build time (see [Domain Autoconfig](#1-domain-autoconfig-dlcdomainautoconfiguration)).
 
 ### Custom Beans
 You can still override any of the provided beans by the DLC autoconfig. Make sure you put your bean definitions

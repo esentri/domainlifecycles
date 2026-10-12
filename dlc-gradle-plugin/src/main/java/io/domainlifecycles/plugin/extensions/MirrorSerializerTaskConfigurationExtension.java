@@ -44,19 +44,29 @@ import javax.inject.Inject;
  */
 public abstract class MirrorSerializerTaskConfigurationExtension {
 
-    private static final String DEFAULT_META_INF_DLC_MIRROR_FILE_PATH = "src/main/resources/META-INF/dlc";
+    /**
+     * The directory, relative to the build directory, holding the generated mirror resources. It is added to the
+     * output of the main source set, so its content is packaged like regular resources.
+     */
+    public static final String GENERATED_RESOURCES_DIR = "generated/dlc/mirror";
+
+    /**
+     * The default output directory for generated JSON files, relative to the build directory.
+     */
+    public static final String DEFAULT_FILE_OUTPUT_DIR = GENERATED_RESOURCES_DIR + "/META-INF/dlc";
 
     /**
      * Creates a new instance of the `MirrorSerializerTaskConfigurationExtension` class.
      *
      * This constructor initializes the default output directory for generated JSON files.
-     * The default directory is set to `src/main/resources/META-INF/dlc` relative to the project's root directory.
+     * The default directory is set to `build/generated/dlc/mirror/META-INF/dlc`. Within this default directory,
+     * the generated files are packaged as {@code META-INF/dlc/<fileName>} together with the project's resources.
      *
      * @param project The Gradle project to which this configuration is applied.
      *                Used to determine the project directory and configure the default output directory.
      */
     public MirrorSerializerTaskConfigurationExtension(Project project) {
-        getFileOutputDir().convention(project.getLayout().getProjectDirectory().dir(DEFAULT_META_INF_DLC_MIRROR_FILE_PATH));
+        getFileOutputDir().convention(project.getLayout().getBuildDirectory().dir(DEFAULT_FILE_OUTPUT_DIR));
     }
 
     /**

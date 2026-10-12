@@ -47,7 +47,7 @@ import java.lang.annotation.Target;
  * <pre>
  * {@code
  * @EnableDlc(
- *     dlcDomainBasePackages = "com.example.domain",
+ *     dlcMirrorBasePackages = "com.example.domain",
  *     jooqRecordPackage = "com.example.jooq.tables.records",
  *     jooqSqlDialect = "POSTGRES",
  *     transactionCacheEnabled = true
@@ -81,7 +81,10 @@ public @interface EnableDlc {
      * **/
     String jooqSqlDialect() default "";
 
-    /** DLC always requires all packages, which contain all mirrored Domain classes used within the application
+    /** The packages containing all Domain classes used within the application, from which the Domain Mirror is
+     * built by reflection at application start - the same as {@code dlc.features.mirror.base-packages}.
+     * If neither is set, the Domain Mirror is read from {@code META-INF/dlc/mirror.json}, serialized at build time
+     * by the DLC build plugins; if that file is missing too, the application fails to start.
      * @return mirror base packages
      * **/
     String[] dlcMirrorBasePackages() default {};

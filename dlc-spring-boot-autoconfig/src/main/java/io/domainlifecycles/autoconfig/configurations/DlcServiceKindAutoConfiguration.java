@@ -34,6 +34,9 @@ import io.domainlifecycles.domain.types.OutboundService;
 import io.domainlifecycles.domain.types.QueryHandler;
 import io.domainlifecycles.domain.types.Repository;
 import io.domainlifecycles.domain.types.ServiceKind;
+import io.domainlifecycles.mirror.api.Domain;
+import io.domainlifecycles.mirror.api.DomainMirror;
+import io.domainlifecycles.mirror.api.ServiceKindMirror;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.springframework.beans.BeansException;
@@ -80,6 +83,11 @@ public class DlcServiceKindAutoConfiguration {
     static final class ServiceKindTwoPassPostProcessor
         implements BeanDefinitionRegistryPostProcessor, EnvironmentAware, PriorityOrdered {
 
+        /**
+         * The name of the Domain Mirror bean defined by {@link DlcDomainAutoConfiguration}.
+         */
+        private static final String DOMAIN_MIRROR_BEAN_NAME = "initializedDomain";
+
         private Environment environment;
 
         /**
@@ -118,7 +126,9 @@ public class DlcServiceKindAutoConfiguration {
          * Processes the BeanDefinitionRegistry to scan for candidate components that implement or extend
          * the {@link ServiceKind} interface. Identifies and registers class names of valid implementation
          * classes (non-abstract, non-interface) to be further processed or managed within the application
-         * context.
+         * context. The packages scanned are {@code dlc.features.servicekinds.packages}, or else the base packages
+         * {@code dlc.features.mirror.base-packages}. Without any packages, the candidates are taken from the mirror
+         * serialized at build time instead, if there is one.
          *
          * @param registry the BeanDefinitionRegistry used to register or modify bean definitions during
          *                 application context initialization. Must not be null.
@@ -134,7 +144,10 @@ public class DlcServiceKindAutoConfiguration {
                     .bind("dlc.features.mirror.base-packages", Bindable.listOf(String.class))
                     .orElse(List.of()));
 
-            if (packages.isEmpty()) return;
+            if (packages.isEmpty()) {
+                candidateClassNames.addAll(serviceKindClassNamesFromSerializedMirror());
+                return;
+            }
 
             var scanner = new ClassPathScanningCandidateComponentProvider(false);
             scanner.addIncludeFilter(new AssignableTypeFilter(ServiceKind.class));
@@ -157,6 +170,51 @@ public class DlcServiceKindAutoConfiguration {
                     candidateClassNames.add(implClass.getName());
                 }
             }
+        }
+
+        /**
+         * Without packages to scan, the ServiceKind classes are taken from the mirror serialized at build time
+         * ({@code META-INF/dlc/mirror.json}), which is the Domain Mirror in this case: all concrete ServiceKind
+         * classes it contains within its domain model packages (its bounded contexts) are candidates, the same
+         * classes a scan of these packages would find.
+         *
+         * @return the names of the candidate classes, empty if there is no serialized mirror
+         */
+        private Set<String> serviceKindClassNamesFromSerializedMirror() {
+            ClassLoader cl = ClassUtils.getDefaultClassLoader();
+            String mirrorSerialized = DlcDomainAutoConfiguration.readSerializedMirror(cl);
+            if (mirrorSerialized == null) return Set.of();
+
+            DomainMirror domainMirror;
+            if (Domain.isInitialized()) {
+                domainMirror = Domain.getDomainMirror();
+            } else if (registry.containsBeanDefinition(DOMAIN_MIRROR_BEAN_NAME)) {
+                // DlcDomainAutoConfiguration initializes the Domain from the same file, so it is deserialized once only
+                DlcDomainAutoConfiguration.initializeFromSerializedMirror(mirrorSerialized);
+                domainMirror = Domain.getDomainMirror();
+            } else {
+                domainMirror = DlcDomainAutoConfiguration.deserializeSerializedMirror(mirrorSerialized);
+            }
+
+            // the mirror also contains types referenced from outside its domain model packages, e.g. DLC's own
+            // repository base classes, which a scan of the packages would not find
+            List<String> packagePrefixes = domainMirror.getAllBoundedContextMirrors().stream()
+                .map(boundedContextMirror -> boundedContextMirror.getPackageName() + ".")
+                .toList();
+
+            Set<String> classNames = new LinkedHashSet<>();
+            for (ServiceKindMirror serviceKindMirror : domainMirror.getAllServiceKindMirrors()) {
+                String className = serviceKindMirror.getTypeName();
+                if (serviceKindMirror.isAbstract()) continue;
+                if (packagePrefixes.stream().noneMatch(className::startsWith)) continue;
+                if (!ClassUtils.isPresent(className, cl)) {
+                    log.warn("Skipping ServiceKind {} of the serialized mirror, as it is not on the classpath", className);
+                    continue;
+                }
+                classNames.add(className);
+            }
+            log.debug("Taking {} ServiceKind classes from the serialized mirror", classNames.size());
+            return classNames;
         }
 
         /**

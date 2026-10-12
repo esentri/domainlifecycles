@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+- The mirror serialization of the [Gradle and Maven plugin](./dlc-plugins/readme.md) (`serializeMirror`) behaves the
+  same in both build tools now: it runs after the compilation, writes `META-INF/dlc/mirror.json` into the build output
+  (Gradle: `build/generated/dlc/mirror`, added to the main source set's output; Maven: `target/classes`, phase
+  `process-classes`) and so is always packaged up to date with the project's artifact. Before, Maven ran the goal
+  after the packaging by default (phase `verify`), so the generated file only got into the artifact with the next
+  build. It is part of the build only if configured (Gradle: at least one serialization; Maven: an execution), and
+  can be skipped with the property `dlc.serializeMirror.skip`. Breaking: the default output directory is no longer
+  `src/main/resources/META-INF/dlc` (set `fileOutputDir` to keep it, then it is not part of the Gradle build and should
+  be unbound from the Maven lifecycle), and the mirror no longer aggregates all modules: it covers the module the
+  plugin is applied to/executed in, including its classpath - typically the application module
+- The Spring Boot autoconfigurations only read `META-INF/dlc/mirror.json` (before, any file in `META-INF/dlc` was
+  detected, but only `mirror.json` read), and log a warning if the classpath contains several of them
+- The ServiceKind autoconfiguration also works with a mirror serialized at build time: without
+  `dlc.features.servicekinds.packages` and without base packages, it registers the concrete `ServiceKind` classes
+  contained in `META-INF/dlc/mirror.json` instead of registering none. The mirror file is deserialized once only for
+  both autoconfigurations
+
 ## [3.5.0] - 2026-10-07
 - Extended the [mirror](./mirror) module to optionally also mirror classes in the scanned domain
   model packages that implement no domain marker interface, as `NonDomainTypeMirror`/
