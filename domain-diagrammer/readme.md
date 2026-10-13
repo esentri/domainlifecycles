@@ -366,6 +366,10 @@ A field holding a value object shown inline in turn counts as one field, while a
 containing one that is not shown inline is not shown inline itself - so no field ever disappears from
 the diagram. A value object on the classes blacklist is always shown inline.
 
+A collection of value objects (e.g. `List<Money> discounts`) is never shown inline, whatever the number of
+fields: the value object is shown as class of its own, connected by a composition with the multiplicity of
+the collection (`discounts 0..*`), while a single field of the same type (`price:<VO> Money`) stays inline.
+
 ## Abstract types and inheritance structures
 
 Whether abstract types (interfaces and abstract classes) are shown depends on the inheritance

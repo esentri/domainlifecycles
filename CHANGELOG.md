@@ -29,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `DLCPersistenceException`, only recognizable by its message, and jOOQ persistence let jOOQ's
   `DataChangedException` through unchanged. Breaking for jOOQ: code catching `org.jooq.exception.DataChangedException`
   needs to catch `DLCOptimisticLockingException` instead (the jOOQ exception is still available as its cause)
+- The [domain diagrammer](./domain-diagrammer) no longer shows a collection of value objects inline (e.g.
+  `discounts:<VO> List<Money>`), even if the value object has no more than `maxInlinedValueObjectFields` fields: the
+  value object is shown as class of its own, connected by a composition with the multiplicity of the collection
+  (`discounts 0..*`), so its fields and the 1:n relationship are visible. A single field of the same type stays
+  inline. A value object containing a collection of value objects is not shown inline itself
 
 ## [3.5.0] - 2026-10-07
 - Extended the [mirror](./mirror) module to optionally also mirror classes in the scanned domain

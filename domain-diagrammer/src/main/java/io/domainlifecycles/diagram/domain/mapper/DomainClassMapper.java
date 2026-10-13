@@ -56,6 +56,7 @@ import io.domainlifecycles.mirror.api.ReadModelMirror;
 import io.domainlifecycles.mirror.api.RepositoryMirror;
 import io.domainlifecycles.mirror.api.ServiceKindMirror;
 import io.domainlifecycles.mirror.api.ValueObjectMirror;
+import io.domainlifecycles.mirror.api.ValueReferenceMirror;
 import io.domainlifecycles.mirror.model.AssertionType;
 import io.domainlifecycles.mirror.visitor.ContextDomainObjectVisitor;
 
@@ -279,6 +280,18 @@ public class DomainClassMapper {
                             aggregateMirrors.add(domainTypeMirror);
                         }
                     }
+                }
+            }
+
+            @Override
+            public void visitValueReference(ValueReferenceMirror valueReferenceMirror) {
+                // a value object shown inline elsewhere still needs its class, if a collection of it is referenced
+                if (valueReferenceMirror.getValue() instanceof ValueObjectMirror voMirror
+                    && valueReferenceMirror.getType().hasCollectionContainer()
+                    && DomainMapperUtils.isShownInline(voMirror, domainDiagramConfig)
+                    && !aggregateMirrors.contains(voMirror)
+                    && !domainDiagramConfig.getDiagramTrimSettings().getClassesBlacklist().contains(voMirror.getTypeName())) {
+                    aggregateMirrors.add(voMirror);
                 }
             }
         };

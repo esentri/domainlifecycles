@@ -164,7 +164,7 @@ public class DomainMapperUtils {
                     return true;
                 } else {
                     var valueObjectMirror = (ValueObjectMirror) valueRef.getValue();
-                    return isShownInline(valueObjectMirror, domainDiagramConfig) || domainDiagramConfig.getDiagramTrimSettings().getClassesBlacklist().contains(valueObjectMirror.getTypeName());
+                    return isShownInline(valueRef, domainDiagramConfig) || domainDiagramConfig.getDiagramTrimSettings().getClassesBlacklist().contains(valueObjectMirror.getTypeName());
                 }
             }
             return true;
@@ -335,7 +335,9 @@ public class DomainMapperUtils {
      * Whether a value object is shown inline - as field of the class referencing it - instead of as class of its own,
      * connected by a composition: if it has at most {@code maxInlinedValueObjectFields} fields (see
      * {@link io.domainlifecycles.diagram.domain.config.GeneralVisualSettings#getMaxInlinedValueObjectFields()}), and
-     * each of them is a basic value, an enum, an identity or a value object shown inline in turn.
+     * each of them is a basic value, an enum, an identity or a single value object shown inline in turn. A field
+     * holding a collection of such a value object still shows it as class of its own, see
+     * {@link #isShownInline(ValueReferenceMirror, DomainDiagramConfig)}.
      *
      * @param valueObjectMirror   mirrored value object
      * @param domainDiagramConfig diagram configuration
@@ -344,6 +346,21 @@ public class DomainMapperUtils {
     public static boolean isShownInline(ValueObjectMirror valueObjectMirror, DomainDiagramConfig domainDiagramConfig) {
         return isInlinable(valueObjectMirror,
             domainDiagramConfig.getGeneralVisualSettings().getMaxInlinedValueObjectFields(), new HashSet<>());
+    }
+
+    /**
+     * Whether a field referencing a value object shows it inline: never for a collection of value objects - it is
+     * shown as class of its own, connected by a composition with its multiplicity -, otherwise as decided by
+     * {@link #isShownInline(ValueObjectMirror, DomainDiagramConfig)}.
+     *
+     * @param valueReferenceMirror mirrored field referencing a value object
+     * @param domainDiagramConfig  diagram configuration
+     * @return true if the referenced value object is shown inline in this field
+     */
+    public static boolean isShownInline(ValueReferenceMirror valueReferenceMirror, DomainDiagramConfig domainDiagramConfig) {
+        return !valueReferenceMirror.getType().hasCollectionContainer()
+            && valueReferenceMirror.getValue() instanceof ValueObjectMirror valueObjectMirror
+            && isShownInline(valueObjectMirror, domainDiagramConfig);
     }
 
     private static boolean isInlinable(ValueObjectMirror valueObjectMirror, int maxFields, Set<String> enclosing) {
@@ -367,7 +384,9 @@ public class DomainMapperUtils {
                     if (value.isEnum() || value.isIdentity()) {
                         continue;
                     }
-                    if (!(value instanceof ValueObjectMirror nested) || !isInlinable(nested, maxFields, enclosing)) {
+                    if (!(value instanceof ValueObjectMirror nested)
+                        || valueReference.getType().hasCollectionContainer()
+                        || !isInlinable(nested, maxFields, enclosing)) {
                         return false;
                     }
                 }

@@ -573,7 +573,7 @@ Supported Diagram configuration options are
 - showNonDomainClasses: boolean, default true (classes not implementing any domain marker interface are drawn too, but only when they have a relationship - in either direction - to a service kind)
 - showNonDomainClassFields: boolean, default false
 - showNonDomainClassMethods: boolean, default true
-- maxInlinedValueObjectFields: int, default 2 (value objects with at most this many fields are shown inline, as field of the class referencing them, instead of as class of their own connected by a composition; a field holding a value object shown inline counts as one field, 0 inlines none)
+- maxInlinedValueObjectFields: int, default 2 (value objects with at most this many fields are shown inline, as field of the class referencing them, instead of as class of their own connected by a composition; a field holding a value object shown inline counts as one field, a collection of value objects is never shown inline, 0 inlines none)
 - callApplicationServiceDriver: boolean, default false
 - fieldBlacklist: field names to be excluded in field list, default "concurrencyVersion"  
 - methodBlacklist: method names to be excluded in field list, default "builder", "validate", "concurrencyVersion", "id", "findResultById", "publish", "increaseVersion", "equals", "hashCode", "toString"
