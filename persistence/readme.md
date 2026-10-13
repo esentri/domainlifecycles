@@ -415,6 +415,21 @@ The jOOQ configuration must enable optimistic locking. See the following Java/Sp
     }
 ```
 
+A conflict - the row of an Entity or AggregateRoot to be updated or deleted was modified or deleted concurrently
+- is signalled by `DLCOptimisticLockingException`, a subtype of `DLCPersistenceException`. Both persistence
+implementations, [jOOQ](../jooq-integration) and [JDBC](../jdbc-integration), throw it the same way, so a conflict
+can be told apart from any other persistence failure by its type, e.g. to retry the operation or to answer an HTTP
+request with `409 Conflict`. It names the table (`getTableName()`) and the primary key (`getPrimaryKey()`) of the
+conflicting row. With jOOQ, jOOQ's own `DataChangedException` is kept as its cause.
+
+```Java
+try {
+    orderRepository.update(order);
+} catch (DLCOptimisticLockingException e) {
+    // the order was changed concurrently: reload and retry, or report the conflict
+}
+```
+
 <a name="change-tracking"></a>
 
 #### Change Tracking with Persistence Actions

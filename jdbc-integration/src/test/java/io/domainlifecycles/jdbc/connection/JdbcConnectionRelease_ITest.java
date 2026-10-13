@@ -36,6 +36,7 @@ import io.domainlifecycles.jdbc.util.JdbcRecordMapper;
 import io.domainlifecycles.persistence.cache.AggregateCacheSupport;
 import io.domainlifecycles.persistence.cache.ThreadBoundTransactionCacheProvider;
 import io.domainlifecycles.persistence.cache.TransactionCacheProvider;
+import io.domainlifecycles.persistence.exception.DLCOptimisticLockingException;
 import io.domainlifecycles.persistence.exception.DLCPersistenceException;
 import io.domainlifecycles.persistence.spring.cache.SpringTransactionCacheProvider;
 import org.junit.jupiter.api.Nested;
@@ -466,7 +467,7 @@ class JdbcConnectionRelease_ITest {
 
                 outerRoot.setName("Outer");
                 repository(provider).update(outerRoot);
-            })).as("optimistic locking conflict").isInstanceOf(RuntimeException.class);
+            })).as("optimistic locking conflict").isInstanceOf(DLCOptimisticLockingException.class);
 
             assertThat(nameOf(provider, id)).isEqualTo("CommittedInner");
             assertThat(dataSource.openConnections()).isZero();

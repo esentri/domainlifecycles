@@ -22,6 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `dlc.features.servicekinds.packages` and without base packages, it registers the concrete `ServiceKind` classes
   contained in `META-INF/dlc/mirror.json` instead of registering none. The mirror file is deserialized once only for
   both autoconfigurations
+- An optimistic locking conflict is now signalled by the new `DLCOptimisticLockingException` (a subtype of
+  `DLCPersistenceException`, carrying the table name and primary key of the conflicting row), the same way by
+  [jOOQ](./jooq-integration) and [JDBC](./jdbc-integration) persistence, so a conflict can be detected by its type
+  ([docs](./persistence/readme.md#optimistic-locking)). Before, JDBC persistence threw a plain
+  `DLCPersistenceException`, only recognizable by its message, and jOOQ persistence let jOOQ's
+  `DataChangedException` through unchanged. Breaking for jOOQ: code catching `org.jooq.exception.DataChangedException`
+  needs to catch `DLCOptimisticLockingException` instead (the jOOQ exception is still available as its cause)
 
 ## [3.5.0] - 2026-10-07
 - Extended the [mirror](./mirror) module to optionally also mirror classes in the scanned domain

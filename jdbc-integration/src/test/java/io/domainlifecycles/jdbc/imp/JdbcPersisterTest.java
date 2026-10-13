@@ -10,6 +10,7 @@ import io.domainlifecycles.jdbc.records.JdbcRecord;
 import io.domainlifecycles.jdbc.schema.JdbcSchemaMetadata;
 import io.domainlifecycles.mirror.api.Domain;
 import io.domainlifecycles.mirror.reflect.ReflectiveDomainMirrorFactory;
+import io.domainlifecycles.persistence.exception.DLCOptimisticLockingException;
 import io.domainlifecycles.persistence.exception.DLCPersistenceException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -125,7 +126,10 @@ class JdbcPersisterTest {
         record.set("CONCURRENCY_VERSION", 0L);
 
         assertThatThrownBy(() -> persister.doUpdate(record))
-            .isInstanceOf(DLCPersistenceException.class)
+            .isInstanceOfSatisfying(DLCOptimisticLockingException.class, e -> {
+                assertThat(e.getTableName()).isEqualTo("WIDGET");
+                assertThat(e.getPrimaryKey()).isEqualTo(1L);
+            })
             .hasMessageContaining("Optimistic locking conflict");
 
         try (var stmt = connection.createStatement();
@@ -164,7 +168,7 @@ class JdbcPersisterTest {
         record.set("CONCURRENCY_VERSION", 0L);
 
         assertThatThrownBy(() -> persister.doDelete(record))
-            .isInstanceOf(DLCPersistenceException.class)
+            .isInstanceOf(DLCOptimisticLockingException.class)
             .hasMessageContaining("Optimistic locking conflict");
 
         try (var stmt = connection.createStatement();

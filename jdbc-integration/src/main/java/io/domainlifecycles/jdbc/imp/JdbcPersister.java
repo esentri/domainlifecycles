@@ -33,6 +33,7 @@ import io.domainlifecycles.jdbc.records.JdbcRecord;
 import io.domainlifecycles.jdbc.schema.ColumnMetadata;
 import io.domainlifecycles.jdbc.schema.JdbcSchemaMetadata;
 import io.domainlifecycles.jdbc.schema.TableMetadata;
+import io.domainlifecycles.persistence.exception.DLCOptimisticLockingException;
 import io.domainlifecycles.persistence.exception.DLCPersistenceException;
 import io.domainlifecycles.persistence.repository.persister.BasePersister;
 import io.domainlifecycles.persistence.repository.persister.Persister;
@@ -57,8 +58,8 @@ import java.util.Objects;
  * <the value the record was mapped with>} to their {@code WHERE} clause, and a successful update also bumps
  * that column to {@code +1} in the {@code SET} clause (and in the in-memory record afterward, so that {@link
  * BasePersister#adaptChangesFromRecordToEntity} picks up the new value). Zero affected rows is reported as an
- * optimistic locking conflict via {@link DLCPersistenceException}, mirroring what jOOQ's own {@code
- * DataChangedException} signals at the same point.
+ * optimistic locking conflict via {@link DLCOptimisticLockingException}, the same exception {@code JooqPersister}
+ * throws for jOOQ's own {@code DataChangedException} at the same point.
  *
  * @author Mario Herb
  */
@@ -241,10 +242,7 @@ public class JdbcPersister extends BasePersister<JdbcRecord> implements Persiste
         return table.column(pkName);
     }
 
-    private DLCPersistenceException optimisticLockConflict(String tableName, Object primaryKeyValue) {
-        return DLCPersistenceException.fail(
-            "Optimistic locking conflict: row with primary key '%s' in table '%s' was not found or its "
-                + "concurrency version no longer matched (it was concurrently modified or deleted).",
-            primaryKeyValue, tableName);
+    private DLCOptimisticLockingException optimisticLockConflict(String tableName, Object primaryKeyValue) {
+        return new DLCOptimisticLockingException(tableName, primaryKeyValue);
     }
 }
