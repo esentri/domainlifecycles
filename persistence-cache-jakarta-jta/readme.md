@@ -32,7 +32,7 @@ No connection decorator is needed, and the connections are obtained and released
 
 ```groovy
 dependencies {
-    implementation 'io.domainlifecycles:persistence-cache-jakarta-jta:3.5.0'
+    implementation 'io.domainlifecycles:persistence-cache-jakarta-jta:3.5.1'
 }
 ```
 

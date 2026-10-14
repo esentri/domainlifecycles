@@ -15,7 +15,7 @@ Add the DLC Spring Boot Autoconfig dependency to your `build.gradle` or `pom.xml
 **Gradle:**
 ```groovy
 dependencies {
-    implementation 'io.domainlifecycles:dlc-spring-boot3-autoconfig:3.5.0'
+    implementation 'io.domainlifecycles:dlc-spring-boot3-autoconfig:3.5.1'
 }
 ```
 
@@ -24,7 +24,7 @@ dependencies {
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>dlc-spring-boot3-autoconfig</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 
@@ -34,7 +34,7 @@ includes all needed dependencies:
 **Gradle:**
 ```groovy
 dependencies {
-  implementation 'io.domainlifecycles:spring-boot3-starter:3.5.0'
+  implementation 'io.domainlifecycles:spring-boot3-starter:3.5.1'
   // Autoconfig is already included
 }
 ```
@@ -44,7 +44,7 @@ dependencies {
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>spring-boot3-starter</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 

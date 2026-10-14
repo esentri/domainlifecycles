@@ -57,7 +57,7 @@ on the classpath at once.
 
 ```Groovy
 dependencies {
-    implementation 'io.domainlifecycles:jooq-integration:3.5.0'
+    implementation 'io.domainlifecycles:jooq-integration:3.5.1'
 }
 ```
 
@@ -65,7 +65,7 @@ dependencies {
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>jooq-integration</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 

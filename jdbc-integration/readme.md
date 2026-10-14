@@ -115,7 +115,7 @@ connection provider and dialect) per database.
 
 ```Groovy
 dependencies {
-    implementation 'io.domainlifecycles:jdbc-integration:3.5.0'
+    implementation 'io.domainlifecycles:jdbc-integration:3.5.1'
 }
 ```
 
@@ -123,7 +123,7 @@ dependencies {
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>jdbc-integration</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 

@@ -21,7 +21,7 @@ at `io.domainlifecycles.diagram.domain.config.DomainDiagramConfig`.
 
 ```Groovy
 dependencies{
-    testImplementation 'io.domainlifecycles:domain-diagrammer:3.5.0'
+    testImplementation 'io.domainlifecycles:domain-diagrammer:3.5.1'
 }
 ```
 
@@ -31,7 +31,7 @@ Maven setup:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>domain-diagrammer</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -132,7 +132,7 @@ Gradle setup:
 
 ```Groovy
 dependencies{
-    testImplementation 'io.domainlifecycles:static-analysis-sootup:3.5.0'
+    testImplementation 'io.domainlifecycles:static-analysis-sootup:3.5.1'
 }
 ```
 
@@ -142,7 +142,7 @@ Maven setup:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>static-analysis-sootup</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -413,8 +413,8 @@ Those dependencies are provided like:
 
 ```Groovy
 dependencies{
-    implementation 'io.domainlifecycles:mirror:3.5.0'
-    implementation 'io.domainlifecycles:types:3.5.0'
+    implementation 'io.domainlifecycles:mirror:3.5.1'
+    implementation 'io.domainlifecycles:types:3.5.1'
 }
 ```
 
@@ -424,12 +424,12 @@ Maven setup:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>mirror</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>types</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 ## Rendering domain diagrams via Maven or Gradle

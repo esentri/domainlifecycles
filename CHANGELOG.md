@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.5.1] - 2026-10-13
 - The mirror serialization of the [Gradle and Maven plugin](./dlc-plugins/readme.md) (`serializeMirror`) behaves the
   same in both build tools now: it runs after the compilation, writes `META-INF/dlc/mirror.json` into the build output
   (Gradle: `build/generated/dlc/mirror`, added to the main source set's output; Maven: `target/classes`, phase

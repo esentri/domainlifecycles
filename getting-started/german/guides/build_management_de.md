@@ -63,7 +63,7 @@ dependencies {
         <dependency>
             <groupId>io.domainlifecycles</groupId>
             <artifactId>spring-boot-starter</artifactId>
-            <version>3.5.0</version>
+            <version>3.5.1</version>
         </dependency>
     </dependencies>
 
@@ -91,7 +91,7 @@ welches die wichtigsten DLC-Funktionen bündelt:
 
 ```groovy
 dependencies {
-    implementation 'io.domainlifecycles:spring-boot-starter:3.5.0'
+    implementation 'io.domainlifecycles:spring-boot-starter:3.5.1'
 }
 ```
 </details>
@@ -104,7 +104,7 @@ dependencies {
     <dependency>
         <groupId>io.domainlifecycles</groupId>
         <artifactId>spring-boot-starter</artifactId>
-        <version>3.5.0</version>
+        <version>3.5.1</version>
     </dependency>
 </dependencies>
 ```
