@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.5.1] - 2026-10-13
+## [3.5.1] - 2026-10-14
 - The mirror serialization of the [Gradle and Maven plugin](./dlc-plugins/readme.md) (`serializeMirror`) behaves the
   same in both build tools now: it runs after the compilation, writes `META-INF/dlc/mirror.json` into the build output
   (Gradle: `build/generated/dlc/mirror`, added to the main source set's output; Maven: `target/classes`, phase
@@ -34,6 +34,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   value object is shown as class of its own, connected by a composition with the multiplicity of the collection
   (`discounts 0..*`), so its fields and the 1:n relationship are visible. A single field of the same type stays
   inline. A value object containing a collection of value objects is not shown inline itself
+- Fixed `JooqEntityIdentityProvider` and `JdbcEntityIdentityProvider` resolving a nonsensical sequence name for an
+  `Identity` declared as an inner class: the mirror reports the binary name (`Order$OrderId`), and the `$` ended up in
+  the name (`ORDER$_ORDER_ID_SEQ`), so no sequence was ever found. An inner identity's sequence is now prefixed with
+  its enclosing class(es) - `Order.Id` &rarr; `ORDER_ID_SEQ`, `Order.OrderId` &rarr; `ORDER_ORDER_ID_SEQ` - which keeps
+  the commonly used inner `Id` class unique per entity. Top-level identities are unchanged (`OrderId` &rarr;
+  `ORDER_ID_SEQ`).
 
 ## [3.5.0] - 2026-10-07
 - Extended the [mirror](./mirror) module to optionally also mirror classes in the scanned domain
