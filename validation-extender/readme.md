@@ -33,7 +33,7 @@ invariants, pre or post conditions) in imperative form.
 is given in DLC by `DomainAssertions`.
 
 The following possibilities are provided by
-`io.domainlifecycles.domain.types.assertion.DomainAssertions`:
+`io.domainlifecycles.assertion.DomainAssertions` (module `assertions`):
 
 | DomainAssertion      | description                                                                                                                                        | available for                                                                                                                                                                                                                                                                                                                         | 
 |----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -185,8 +185,8 @@ The following places are extended:
   method name starts with `get...` (boolean `is...`), without parameters, but with a return value): `validate()` (
   and `BeanValidations.validate(this);`) is inserted at the end of the affected methods,
   before returning a potential return value
-- Any method being annotated with either `io.domainlifecycles.core.validation.Query`
-  or with `io.domainlifecycles.core.validation.ExcludeValidation` will be
+- Any method being annotated with either `io.domainlifecycles.validation.extend.Query`
+  or with `io.domainlifecycles.validation.extend.ExcludeValidation` will be
   excluded from the ByteCode extension
 
 Example of a class with ByteCode extension enabled. The places where the
@@ -309,13 +309,16 @@ ATTENTION:
 The byte code extension is activated by Java call and should be done as soon as
 possible after application start. It is deactivated by default:
 
-- The activation is done via `ValidationDomainClassExtender.extend(...);`
-- As parameter a list of packages is to be passed, in which the classes
-  which are to be extended.
+- The activation is done via `ValidationDomainClassExtender.extend(String... basePackages);`
+- As parameters one or more base packages are passed, which contain the classes
+  to be extended - usually the same packages as the Domain Mirror base packages
+  (`dlcMirrorBasePackages`). A package matches if its name starts with one of the given
+  strings, so sub-packages are included (and also packages like `io.domainlifecycles.demo2`
+  for `io.domainlifecycles.demo`). Only concrete classes implementing `Validatable` are extended.
 
 Example: Activation in a Spring application
 
-```
+```java
 @SpringBootApplication
 @Slf4j
 public class DemoApplication {
@@ -326,10 +329,57 @@ public class DemoApplication {
 
     @PostConstruct
     public void postConstruct(){
-        ValidationDomainClassExtender.extend(List.of("io.domainlifecycles.demo"));
+        ValidationDomainClassExtender.extend("io.domainlifecycles.demo");
     }
 }
 ```
+
+ATTENTION:
+
+- Classes that are already loaded at activation time are extended by retransformation; classes
+  loaded later are extended when they are loaded. The log output `<class> extended validate call!`
+  lists only the classes already loaded at activation time.
+- Up to version 3.5.0, a domain class could stay unextended silently if it was loaded for the first
+  time *during* the activation (e.g. a value object only referenced by an already loaded command).
+  With these versions, activate the extension before any domain class is loaded: as first statement
+  in `main` (before `SpringApplication.run`) and in tests as described below.
+- The activation is effective only once per JVM. Further calls are ignored
+  (log: `DLCDomainExtensions already processed!`), also if they pass other packages.
+- `validate()` is called **before** the Bean Validation (`BeanValidations.validate(this)`).
+  Cross-field checks in `validate()` must therefore be null-safe for fields annotated with
+  `@NotNull` - otherwise a missing value ends in a `NullPointerException` instead of the
+  `DomainAssertionException` of the Bean Validation.
+
+#### Activation in tests
+
+Plain unit tests have no Spring context, so the `@PostConstruct` activation does not run there -
+whether the validation is active would depend on whether a Spring test ran before in the same JVM.
+Activate the extension once per test JVM, before any test is executed, with a JUnit Platform
+`LauncherSessionListener`:
+
+```java
+public class ValidationExtenderLauncherSessionListener implements LauncherSessionListener {
+
+    @Override
+    public void launcherSessionOpened(LauncherSession session) {
+        ValidationDomainClassExtender.extend("io.domainlifecycles.demo");
+    }
+}
+```
+
+Register it in `src/test/resources/META-INF/services/org.junit.platform.launcher.LauncherSessionListener`:
+
+```
+io.domainlifecycles.demo.ValidationExtenderLauncherSessionListener
+```
+
+- `org.junit.platform:junit-platform-launcher` is needed on the test compile classpath
+  (Gradle `testImplementation`).
+- The additional call via `@PostConstruct` in Spring tests is ignored (see above).
+- Calling `extend(...)` in `@BeforeAll` of single test classes is not sufficient: only the first call
+  per JVM is effective, so the result depends on which test classes run.
+- Byte Buddy attaches an agent at runtime. On JDK 21+ the JVM option `-XX:+EnableDynamicAgentLoading`
+  suppresses the corresponding warning.
 
 ### Validations without byte code extension
 

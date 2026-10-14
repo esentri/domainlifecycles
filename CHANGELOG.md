@@ -40,6 +40,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its enclosing class(es) - `Order.Id` &rarr; `ORDER_ID_SEQ`, `Order.OrderId` &rarr; `ORDER_ORDER_ID_SEQ` - which keeps
   the commonly used inner `Id` class unique per entity. Top-level identities are unchanged (`OrderId` &rarr;
   `ORDER_ID_SEQ`).
+- Fixed the [validation extender](./validation-extender/readme.md) silently leaving domain classes unextended: when
+  `ValidationDomainClassExtender.extend(...)` retransformed already loaded classes, Byte Buddy described them via
+  reflection, which loaded the types of their fields and methods - and classes loaded during a transformation are
+  skipped. Typical case in Spring Boot: a command record is loaded while the beans are created, its value object only
+  during the activation in `@PostConstruct`, and invalid value objects were accepted. Types are now described from
+  their class files (`DescriptionStrategy.POOL_FIRST`). The documentation shows the varargs signature of `extend` and
+  the activation in tests
 
 ## [3.5.0] - 2026-10-07
 - Extended the [mirror](./mirror) module to optionally also mirror classes in the scanned domain
