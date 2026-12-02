@@ -218,6 +218,9 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
         private final Map<ClassType, Collection<MethodSignature>> methodsWithInherited =
             new HashMap<>();
 
+        /** Memoizes the supertypes of a type taken from the bytecode, see {@link #superTypeNamesOf}. */
+        private final Map<String, Set<String>> superTypeNames = new HashMap<>();
+
         private final Set<Diagnostic> diagnostics = new LinkedHashSet<>();
 
         /** How often a body scan was requested, to tell the cache hit ratio. */
@@ -252,6 +255,35 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
 
         private void report(Diagnostic diagnostic) {
             diagnostics.add(diagnostic);
+        }
+
+        /**
+         * The fully qualified names of all superclasses and interfaces of a type, transitively, taken from the
+         * bytecode. Each type is looked up by name, which is not limited to the analyzed packages, so DLC base types
+         * such as {@code AggregateRootBase} are walked as well. Types not on the classpath end the walk on their
+         * branch.
+         */
+        private Set<String> superTypeNamesOf(String typeName) {
+            return superTypeNames.computeIfAbsent(typeName, name -> {
+                Set<String> collected = new LinkedHashSet<>();
+                Deque<ClassType> worklist = new ArrayDeque<>();
+                worklist.add(idf.getClassType(name));
+                while (!worklist.isEmpty()) {
+                    view.getClass(worklist.poll()).ifPresent(cls -> {
+                        cls.getSuperclass().ifPresent(superclass -> {
+                            if (collected.add(superclass.getFullyQualifiedName())) {
+                                worklist.add(superclass);
+                            }
+                        });
+                        cls.getInterfaces().forEach(interfaceType -> {
+                            if (collected.add(interfaceType.getFullyQualifiedName())) {
+                                worklist.add(interfaceType);
+                            }
+                        });
+                    });
+                }
+                return collected;
+            });
         }
     }
 
@@ -366,7 +398,7 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
                 List<DomainCalls.CallSite> callSites = new ArrayList<>();
                 for (ResolvedTarget target : targets) {
                     Optional<DomainMethod> called = mapToOwner(
-                        domainMirror, target.signature(), target.concreteOwnerTypeName());
+                        ctx, domainMirror, target.signature(), target.concreteOwnerTypeName());
                     if (called.isEmpty()) {
                         if (!isCompilerGenerated(target.signature())) {
                             ctx.report(Diagnostic.targetNotInMirror(target.signature().toString(),
@@ -384,7 +416,7 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
                 // Always mapped to the concrete calling class, not the declaring class.
                 // Merging, not replacing: several signatures (e.g. a generic method and its
                 // bridge) can map onto the same caller node.
-                Optional<DomainMethod> caller = mapToOwner(domainMirror, method, ownerTypeName);
+                Optional<DomainMethod> caller = mapToOwner(ctx, domainMirror, method, ownerTypeName);
                 if (caller.isEmpty()) {
                     if (!isCompilerGenerated(method)) {
                         ctx.report(Diagnostic.callerNotInMirror(method.toString(), ownerTypeName));
@@ -1130,7 +1162,7 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
      * such method, so that overloads are never confused.
      */
     private Optional<DomainMethod> mapToOwner(
-        DomainMirror domainMirror, MethodSignature methodSignature, String ownerTypeName) {
+        AnalysisContext ctx, DomainMirror domainMirror, MethodSignature methodSignature, String ownerTypeName) {
 
         return domainMirror.getDomainTypeMirror(ownerTypeName)
             .flatMap(domainTypeMirror -> {
@@ -1142,7 +1174,7 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
                 }
                 List<MethodMirror> erasureMatches = domainTypeMirror.getMethods().stream()
                     .filter(m -> m.getName().equals(methodSignature.getName()))
-                    .filter(m -> parametersMatchErasure(domainMirror, methodSignature, m))
+                    .filter(m -> parametersMatchErasure(ctx, domainMirror, methodSignature, m))
                     .toList();
                 return erasureMatches.size() == 1
                     ? Optional.of(new DomainMethod(domainTypeMirror.getTypeName(), erasureMatches.get(0)))
@@ -1175,7 +1207,7 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
      * it - the erasure of a type variable is its bound, {@code Object} if unbounded.
      */
     private static boolean parametersMatchErasure(
-        DomainMirror domainMirror, MethodSignature sootSignature, MethodMirror dlcMirror) {
+        AnalysisContext ctx, DomainMirror domainMirror, MethodSignature sootSignature, MethodMirror dlcMirror) {
         List<Type> sootParams = sootSignature.getParameterTypes();
         List<ParamMirror> dlcParams = dlcMirror.getParameters();
         if (sootParams.size() != dlcParams.size()) {
@@ -1184,20 +1216,31 @@ public class SootupStaticAnalyzer implements StaticAnalyzer {
         for (int i = 0; i < sootParams.size(); i++) {
             String erasedType = sootParams.get(i).toString();
             String dlcParamType = bytecodeTypeName(dlcParams.get(i).getType());
-            if (!erasedType.equals(dlcParamType) && !isSubtypeOf(domainMirror, dlcParamType, erasedType)) {
+            if (!erasedType.equals(dlcParamType) && !isSubtypeOf(ctx, domainMirror, dlcParamType, erasedType)) {
                 return false;
             }
         }
         return true;
     }
 
-    private static boolean isSubtypeOf(DomainMirror domainMirror, String typeName, String supertypeName) {
+    /**
+     * Whether a type is a subtype of another one. The mirror is asked first, but it only names the interfaces a type
+     * implements directly: {@code Order extends AggregateRootBase<OrderId>} implements {@code AggregateRoot} through
+     * its superclass, which the mirror does not show - the erasure of {@code Repository#insert(A)}. If the mirror does
+     * not confirm the relation, it is taken from the bytecode, walking up the superclasses and interfaces.
+     */
+    private static boolean isSubtypeOf(
+        AnalysisContext ctx, DomainMirror domainMirror, String typeName, String supertypeName) {
         if (OBJECT_TYPE_NAME.equals(supertypeName)) {
             return !PRIMITIVE_TYPE_NAMES.contains(typeName);
         }
-        return domainMirror.<DomainTypeMirror>getDomainTypeMirror(typeName)
+        if (PRIMITIVE_TYPE_NAMES.contains(typeName)) {
+            return false;
+        }
+        boolean mirrored = domainMirror.<DomainTypeMirror>getDomainTypeMirror(typeName)
             .map(type -> type.implementsInterface(supertypeName) || type.isSubClassOf(supertypeName))
             .orElse(false);
+        return mirrored || ctx.superTypeNamesOf(typeName).contains(supertypeName);
     }
 
     private static boolean parametersMatch(MethodSignature sootSignature, MethodMirror dlcMirror) {

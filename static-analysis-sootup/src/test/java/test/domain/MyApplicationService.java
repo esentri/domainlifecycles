@@ -15,6 +15,13 @@ public class MyApplicationService implements ApplicationService {
         this.baseService = baseService;
     }
 
+    // Case R: inherited generic repository methods whose parameter is the aggregate type A. The
+    // mirror resolves A to MyAggregateRoot, the bytecode invokes insert(AggregateRoot) - and
+    // MyAggregateRoot implements AggregateRoot only through its superclass AggregateRootBase.
+    public void doInsert(MyAggregateRoot aggregateRoot) {
+        repository.insert(aggregateRoot);
+    }
+
     // Case Q: the static type at the call site is a CONCRETE class that is nevertheless
     // overridden. Both MyConcreteBaseService.execute and MyExtendingService.execute can run.
     public void doCallOnConcreteBase(MyDomainCommand command) {

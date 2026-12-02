@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+- Fixed the SootUp based [static analysis](./static-analysis) still dropping calls of `insert` and `update` of a
+  repository extending DLC's `Repository<ID, A>`. The bytecode invokes the erased `insert(AggregateRoot)`, the mirror
+  resolves it to `insert(Order)`, and the subtype check matching the two only asked the mirror - which names the
+  interfaces a type implements directly, not those it inherits: an aggregate root extending `AggregateRootBase`
+  implements `AggregateRoot` only through its superclass. The subtype relation is now also taken from the bytecode
+  (superclasses and interfaces, transitively). Flows and flow diagrams therefore reach the repositories saving an
+  aggregate, not only those loading it
+
 ## [3.5.0] - 2026-10-07
 - Extended the [mirror](./mirror) module to optionally also mirror classes in the scanned domain
   model packages that implement no domain marker interface, as `NonDomainTypeMirror`/
