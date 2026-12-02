@@ -21,7 +21,7 @@ at `io.domainlifecycles.diagram.domain.config.DomainDiagramConfig`.
 
 ```Groovy
 dependencies{
-    testImplementation 'io.domainlifecycles:domain-diagrammer:3.5.0'
+    testImplementation 'io.domainlifecycles:domain-diagrammer:3.5.1'
 }
 ```
 
@@ -31,7 +31,7 @@ Maven setup:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>domain-diagrammer</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -132,7 +132,7 @@ Gradle setup:
 
 ```Groovy
 dependencies{
-    testImplementation 'io.domainlifecycles:static-analysis-sootup:3.5.0'
+    testImplementation 'io.domainlifecycles:static-analysis-sootup:3.5.1'
 }
 ```
 
@@ -142,7 +142,7 @@ Maven setup:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>static-analysis-sootup</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -366,6 +366,10 @@ A field holding a value object shown inline in turn counts as one field, while a
 containing one that is not shown inline is not shown inline itself - so no field ever disappears from
 the diagram. A value object on the classes blacklist is always shown inline.
 
+A collection of value objects (e.g. `List<Money> discounts`) is never shown inline, whatever the number of
+fields: the value object is shown as class of its own, connected by a composition with the multiplicity of
+the collection (`discounts 0..*`), while a single field of the same type (`price:<VO> Money`) stays inline.
+
 ## Abstract types and inheritance structures
 
 Whether abstract types (interfaces and abstract classes) are shown depends on the inheritance
@@ -409,8 +413,8 @@ Those dependencies are provided like:
 
 ```Groovy
 dependencies{
-    implementation 'io.domainlifecycles:mirror:3.5.0'
-    implementation 'io.domainlifecycles:types:3.5.0'
+    implementation 'io.domainlifecycles:mirror:3.5.1'
+    implementation 'io.domainlifecycles:types:3.5.1'
 }
 ```
 
@@ -420,12 +424,12 @@ Maven setup:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>mirror</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>types</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 ## Rendering domain diagrams via Maven or Gradle

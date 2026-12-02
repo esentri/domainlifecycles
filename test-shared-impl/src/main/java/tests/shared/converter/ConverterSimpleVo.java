@@ -36,7 +36,7 @@ public class ConverterSimpleVo extends ValueObjectBase {
 
     private final String value;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ConverterSimpleVo(String value) {
         this.value = value;
     }

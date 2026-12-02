@@ -25,10 +25,10 @@ public class Test1JdbcRecordMapper extends AbstractRecordMapper<JdbcRecord, Test
             return null;
         }
         return new InnerClassDomainObjectBuilder<>(TestEntity1.builder()
-            .setId(new TestEntity1Id((Long) record.get(PhysicalNames.name("ID"))))
-            .setTestRootId(new TestRootId((Long) record.get(PhysicalNames.name("TEST_ROOT_ID"))))
-            .setName((String) record.get(PhysicalNames.name("NAME")))
-            .setConcurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
+            .id(new TestEntity1Id((Long) record.get(PhysicalNames.name("ID"))))
+            .testRootId(new TestRootId((Long) record.get(PhysicalNames.name("TEST_ROOT_ID"))))
+            .name((String) record.get(PhysicalNames.name("NAME")))
+            .concurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
     }
 
     @Override

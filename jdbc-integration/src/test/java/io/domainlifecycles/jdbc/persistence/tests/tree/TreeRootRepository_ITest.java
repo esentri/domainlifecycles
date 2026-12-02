@@ -172,9 +172,9 @@ public class TreeRootRepository_ITest extends JdbcBasePersistence_ITest {
         TreeRoot insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TreeNode testAdded = TreeNode.builder()
-            .setNodeName("TestAdded")
-            .setId(new TreeNodeId(10l))
-            .setRootId(inserted.getId())
+            .nodeName("TestAdded")
+            .id(new TreeNodeId(10l))
+            .rootId(inserted.getId())
             .build();
 
         insertedCopy.getDirectChildNodes().add(testAdded);
@@ -198,9 +198,9 @@ public class TreeRootRepository_ITest extends JdbcBasePersistence_ITest {
         TreeRoot insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TreeNode testAdded = TreeNode.builder()
-            .setNodeName("TestAdded")
-            .setId(new TreeNodeId(10l))
-            .setParentNodeId(insertedCopy.getDirectChildNodes().get(0).getId())
+            .nodeName("TestAdded")
+            .id(new TreeNodeId(10l))
+            .parentNodeId(insertedCopy.getDirectChildNodes().get(0).getId())
             .build();
 
         insertedCopy.getDirectChildNodes().get(0).getChildNodes().add(testAdded);
@@ -318,16 +318,16 @@ public class TreeRootRepository_ITest extends JdbcBasePersistence_ITest {
         insertedCopy.getDirectChildNodes().get(0).getChildNodes().get(0).getChildNodes().add(
             TreeNode
                 .builder()
-                .setId(new TreeNodeId(11l))
-                .setNodeName("NEW")
-                .setParentNodeId(inserted.getDirectChildNodes().get(0).getChildNodes().get(0).getId())
+                .id(new TreeNodeId(11l))
+                .nodeName("NEW")
+                .parentNodeId(inserted.getDirectChildNodes().get(0).getChildNodes().get(0).getId())
                 .build());
         insertedCopy.getDirectChildNodes().get(0).getChildNodes().get(0).getChildNodes().add(
             TreeNode
                 .builder()
-                .setId(new TreeNodeId(12l))
-                .setNodeName("NEW2")
-                .setParentNodeId(inserted.getDirectChildNodes().get(0).getChildNodes().get(0).getId())
+                .id(new TreeNodeId(12l))
+                .nodeName("NEW2")
+                .parentNodeId(inserted.getDirectChildNodes().get(0).getChildNodes().get(0).getId())
                 .build());
         insertedCopy.getDirectChildNodes().get(1).getChildNodes().remove(0);
 

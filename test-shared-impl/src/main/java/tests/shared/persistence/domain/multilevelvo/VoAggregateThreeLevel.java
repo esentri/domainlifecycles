@@ -40,7 +40,7 @@ public class VoAggregateThreeLevel extends AggregateRootBase<VoAggregateThreeLev
     private ThreeLevelVo threeLevelVo;
     private ComplexVo myComplexVo;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public VoAggregateThreeLevel(VoAggregateThreeLevelId identificationNumber,
                                  long concurrencyVersion,
                                  String info,

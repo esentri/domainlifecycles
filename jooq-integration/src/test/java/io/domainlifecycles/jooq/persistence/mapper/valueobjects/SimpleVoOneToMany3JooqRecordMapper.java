@@ -21,7 +21,7 @@ public class SimpleVoOneToMany3JooqRecordMapper extends AbstractRecordMapper<Sim
         }
         SimpleVoOneToMany_3Record simpleVoOneToManyRecord = record.into(Tables.SIMPLE_VO_ONE_TO_MANY_3);
         return new InnerClassDomainObjectBuilder<>(SimpleVoOneToMany3.builder()
-            .setValue(simpleVoOneToManyRecord.getValue()));
+            .value(simpleVoOneToManyRecord.getValue()));
     }
 
     @Override

@@ -170,6 +170,11 @@ public class ValidationDomainClassExtender {
                                 DomainBuilderConfiguration domainBuilderConfiguration) {
         var agentBuilder = new AgentBuilder.Default()
             .disableClassFormatChanges()
+            // Describe types from their class files where possible. With the default (HYBRID) strategy, already loaded
+            // classes are described via reflection during retransformation, which loads the types of their fields and
+            // method signatures. Classes loaded that way (on the transforming thread) are skipped by the transformer
+            // and stay unextended - e.g. a value object whose containing record was loaded before extend() was called.
+            .with(AgentBuilder.DescriptionStrategy.Default.POOL_FIRST)
             .with(AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)
             .with(new AgentBuilder.RedefinitionStrategy.Listener.Adapter() {
                 @Override

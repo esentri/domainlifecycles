@@ -132,7 +132,7 @@ DLC provides following core features:
     * The SootUp based analysis implementation is a module of its own
       (`io.domainlifecycles:static-analysis-sootup`), so reading a result does not require it
     * JSON (de)serialization of an analysis result, so it can be produced once and consumed
-      elsewhere, e.g. by an external diagram viewer tool:
+      elsewhere, e.g. by the [DLC Diagram Viewer](https://github.com/esentri/diagram-viewer):
       [`static-analysis-serialization-jackson3`](static-analysis-serialization-jackson3/readme.md)
         * Optional Jackson 2 legacy support:
           [`static-analysis-serialization-jackson2`](static-analysis-serialization-jackson2/readme.md)
@@ -201,7 +201,7 @@ database persistence management, we provide a Spring Boot 4 starter:
 Gradle setup for a Spring Boot 4.x app:
 ```Groovy
 dependencies{
-    implementation 'io.domainlifecycles:spring-boot-starter:3.5.0'
+    implementation 'io.domainlifecycles:spring-boot-starter:3.5.1'
 }
 ```
 
@@ -210,7 +210,7 @@ Maven setup for a Spring Boot 4 app:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>spring-boot-starter</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 
@@ -222,7 +222,7 @@ We also support Spring Boot 3.x:
 Gradle setup for a Spring Boot 3.x app:
 ```Groovy
 dependencies{
-    implementation 'io.domainlifecycles:spring-boot3-starter:3.5.0'
+    implementation 'io.domainlifecycles:spring-boot3-starter:3.5.1'
 }
 ```
 
@@ -231,7 +231,7 @@ Maven setup for a Spring Boot 3.x app:
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>spring-boot3-starter</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 
@@ -269,7 +269,7 @@ Here's an overview of the most important external dependencies:
 | Spring Boot 4.x dependencies                                        | Spring Boot 4                                                                                  | tested with 4.1.1                  |      
 | Spring Boot 3.x dependencies                                        | Spring Boot 3                                                                                  | tested with 3.5.16                 |      
 
-Run `./gradle dependencies` on the main project or any of the submodules to get a complete overview of the dependencies
+Run `./gradlew dependencies` on the main project or any of the submodules to get a complete overview of the dependencies
 that must be provided on the target applications runtime classpath.
 
 Newer or even older versions which are not tested might still work! Just try it.
@@ -287,12 +287,12 @@ and run `./gradlew bootRun` to start the application.
 ### Gradle and Maven Plugins
 
 DLC provides Gradle (`dlc-gradle-plugin`) and Maven (`dlc-maven-plugin`) build plugins that generate visual domain
-diagrams (SVG, PNG or plain Nomnoml) directly from your compiled domain model, without depending on any DLC library
+diagrams (SVG or plain Nomnoml) directly from your compiled domain model, without depending on any DLC library
 at runtime. Diagrams can be restricted to structural filters (packages, blacklists, connection filters) or to the
 classes taking part in a concrete call flow, forward (`includeFlowsFrom`, "what does this lead to") or backward
 (`includeFlowsTo`, "what leads into this"), and can optionally render non-domain classes (e.g. controllers) that
 reference or are referenced by a service kind. The plugins also support exporting the domain model as JSON and
-uploading it to an external diagram viewer. See [dlc-plugins/readme.md](./dlc-plugins/readme.md) for full
+uploading it to the [DLC Diagram Viewer](https://github.com/esentri/diagram-viewer). See [dlc-plugins/readme.md](./dlc-plugins/readme.md) for full
 configuration options and Gradle/Maven examples.
 
 The DLC plugin is configured to generate domain model diagrams. 

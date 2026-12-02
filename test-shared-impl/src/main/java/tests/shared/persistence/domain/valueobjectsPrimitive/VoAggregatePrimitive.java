@@ -67,7 +67,7 @@ public class VoAggregatePrimitive extends AggregateRootBase<VoAggregatePrimitive
     private NestedVoPrimitive recordMappedNested;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public VoAggregatePrimitive(VoAggregatePrimitiveId id,
                                 long concurrencyVersion,
                                 SimpleVoPrimitive simple,

@@ -35,7 +35,7 @@ public class ConverterBigDecimalVo extends ValueObjectBase {
 
     private final BigDecimal value;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ConverterBigDecimalVo(BigDecimal value) {
         this.value = value;
     }

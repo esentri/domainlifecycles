@@ -5,6 +5,56 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.1] - 2026-12-02
+- The mirror serialization of the [Gradle and Maven plugin](./dlc-plugins/readme.md) (`serializeMirror`) behaves the
+  same in both build tools now: it runs after the compilation, writes `META-INF/dlc/mirror.json` into the build output
+  (Gradle: `build/generated/dlc/mirror`, added to the main source set's output; Maven: `target/classes`, phase
+  `process-classes`) and so is always packaged up to date with the project's artifact. Before, Maven ran the goal
+  after the packaging by default (phase `verify`), so the generated file only got into the artifact with the next
+  build. It is part of the build only if configured (Gradle: at least one serialization; Maven: an execution), and
+  can be skipped with the property `dlc.serializeMirror.skip`. Breaking: the default output directory is no longer
+  `src/main/resources/META-INF/dlc` (set `fileOutputDir` to keep it, then it is not part of the Gradle build and should
+  be unbound from the Maven lifecycle), and the mirror no longer aggregates all modules: it covers the module the
+  plugin is applied to/executed in, including its classpath - typically the application module
+- The Spring Boot autoconfigurations only read `META-INF/dlc/mirror.json` (before, any file in `META-INF/dlc` was
+  detected, but only `mirror.json` read), and log a warning if the classpath contains several of them
+- The ServiceKind autoconfiguration also works with a mirror serialized at build time: without
+  `dlc.features.servicekinds.packages` and without base packages, it registers the concrete `ServiceKind` classes
+  contained in `META-INF/dlc/mirror.json` instead of registering none. The mirror file is deserialized once only for
+  both autoconfigurations
+- An optimistic locking conflict is now signalled by the new `DLCOptimisticLockingException` (a subtype of
+  `DLCPersistenceException`, carrying the table name and primary key of the conflicting row), the same way by
+  [jOOQ](./jooq-integration) and [JDBC](./jdbc-integration) persistence, so a conflict can be detected by its type
+  ([docs](./persistence/readme.md#optimistic-locking)). Before, JDBC persistence threw a plain
+  `DLCPersistenceException`, only recognizable by its message, and jOOQ persistence let jOOQ's
+  `DataChangedException` through unchanged. Breaking for jOOQ: code catching `org.jooq.exception.DataChangedException`
+  needs to catch `DLCOptimisticLockingException` instead (the jOOQ exception is still available as its cause)
+- The [domain diagrammer](./domain-diagrammer) no longer shows a collection of value objects inline (e.g.
+  `discounts:<VO> List<Money>`), even if the value object has no more than `maxInlinedValueObjectFields` fields: the
+  value object is shown as class of its own, connected by a composition with the multiplicity of the collection
+  (`discounts 0..*`), so its fields and the 1:n relationship are visible. A single field of the same type stays
+  inline. A value object containing a collection of value objects is not shown inline itself
+- Fixed `JooqEntityIdentityProvider` and `JdbcEntityIdentityProvider` resolving a nonsensical sequence name for an
+  `Identity` declared as an inner class: the mirror reports the binary name (`Order$OrderId`), and the `$` ended up in
+  the name (`ORDER$_ORDER_ID_SEQ`), so no sequence was ever found. An inner identity's sequence is now prefixed with
+  its enclosing class(es) - `Order.Id` &rarr; `ORDER_ID_SEQ`, `Order.OrderId` &rarr; `ORDER_ORDER_ID_SEQ` - which keeps
+  the commonly used inner `Id` class unique per entity. Top-level identities are unchanged (`OrderId` &rarr;
+  `ORDER_ID_SEQ`).
+- Fixed the [validation extender](./validation-extender/readme.md) silently leaving domain classes unextended: when
+  `ValidationDomainClassExtender.extend(...)` retransformed already loaded classes, Byte Buddy described them via
+  reflection, which loaded the types of their fields and methods - and classes loaded during a transformation are
+  skipped. Typical case in Spring Boot: a command record is loaded while the beans are created, its value object only
+  during the activation in `@PostConstruct`, and invalid value objects were accepted. Types are now described from
+  their class files (`DescriptionStrategy.POOL_FIRST`). The documentation shows the varargs signature of `extend` and
+  the activation in tests
+- Fixed the SootUp based [static analysis](./static-analysis) still dropping calls of `insert` and `update` of a
+  repository extending DLC's `Repository<ID, A>`. The bytecode invokes the erased `insert(AggregateRoot)`, the mirror
+  resolves it to `insert(Order)`, and the subtype check matching the two only asked the mirror - which names the
+  interfaces a type implements directly, not those it inherits: an aggregate root extending `AggregateRootBase`
+  implements `AggregateRoot` only through its superclass. The subtype relation is now also taken from the bytecode
+  (superclasses and interfaces, transitively). Flows and flow diagrams therefore reach the repositories saving an
+  aggregate, not only those loading it
+
 ## [3.5.0] - 2026-10-07
 - Extended the [mirror](./mirror) module to optionally also mirror classes in the scanned domain
   model packages that implement no domain marker interface, as `NonDomainTypeMirror`/

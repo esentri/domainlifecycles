@@ -21,9 +21,9 @@ public class TestRootManyToManyJooqRecordMapper extends AbstractRecordMapper<Tes
         }
         TestRootManyToManyRecord testRootManyToManyRecord = record.into(Tables.TEST_ROOT_MANY_TO_MANY);
         return new InnerClassDomainObjectBuilder<>(TestRootManyToMany.builder()
-            .setId(new TestRootManyToManyId(testRootManyToManyRecord.getId()))
-            .setName(testRootManyToManyRecord.getName())
-            .setConcurrencyVersion(testRootManyToManyRecord.getConcurrencyVersion()));
+            .id(new TestRootManyToManyId(testRootManyToManyRecord.getId()))
+            .name(testRootManyToManyRecord.getName())
+            .concurrencyVersion(testRootManyToManyRecord.getConcurrencyVersion()));
     }
 
     @Override

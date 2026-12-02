@@ -38,7 +38,7 @@ public class TestRootOneToOneFollowing extends AggregateRootBase<TestRootOneToOn
     private String name;
     private TestEntityOneToOneFollowing testEntityOneToOneFollowing;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootOneToOneFollowing(TestRootOneToOneFollowingId id,
                                      long concurrencyVersion,
                                      String name,

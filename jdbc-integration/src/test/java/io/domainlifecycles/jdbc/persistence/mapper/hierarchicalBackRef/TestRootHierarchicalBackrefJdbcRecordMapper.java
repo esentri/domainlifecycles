@@ -24,9 +24,9 @@ public class TestRootHierarchicalBackrefJdbcRecordMapper extends AbstractRecordM
             return null;
         }
         return new InnerClassDomainObjectBuilder<>(TestRootHierarchicalBackref.builder()
-            .setId(new TestRootHierarchicalBackrefId((Long) record.get(PhysicalNames.name("ID"))))
-            .setName((String) record.get(PhysicalNames.name("NAME")))
-            .setConcurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
+            .id(new TestRootHierarchicalBackrefId((Long) record.get(PhysicalNames.name("ID"))))
+            .name((String) record.get(PhysicalNames.name("NAME")))
+            .concurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
     }
 
     @Override

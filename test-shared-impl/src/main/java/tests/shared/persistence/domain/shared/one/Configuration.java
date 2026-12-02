@@ -37,7 +37,7 @@ public class Configuration extends AggregateRootBase<ConfigurationId> {
     private final GlobalConfigurationTableEntry classA;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public Configuration(ConfigurationId id, long concurrencyVersion, GlobalConfigurationTableEntry classA) {
         super(concurrencyVersion);
         this.id = id;

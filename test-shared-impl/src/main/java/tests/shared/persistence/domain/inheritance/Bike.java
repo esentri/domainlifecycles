@@ -34,7 +34,7 @@ public class Bike extends Vehicle {
 
     private int gears;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public Bike(VehicleId id, long concurrencyVersion, Integer lengthCm, int gears) {
         super(id, concurrencyVersion, lengthCm);
         this.gears = gears;

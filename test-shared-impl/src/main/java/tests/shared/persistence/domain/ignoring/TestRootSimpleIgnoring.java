@@ -38,7 +38,7 @@ public class TestRootSimpleIgnoring extends AggregateRootBase<TestRootSimpleIgno
     private String name;
     private String ignoredField;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootSimpleIgnoring(TestRootSimpleIgnoringId id,
                                   long concurrencyVersion,
                                   String name

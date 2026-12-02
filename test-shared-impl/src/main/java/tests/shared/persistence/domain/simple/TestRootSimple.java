@@ -37,7 +37,7 @@ public class TestRootSimple extends AggregateRootBase<TestRootSimpleId> {
     private TestRootSimpleId id;
     private String name;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootSimple(TestRootSimpleId id,
                           long concurrencyVersion,
                           String name

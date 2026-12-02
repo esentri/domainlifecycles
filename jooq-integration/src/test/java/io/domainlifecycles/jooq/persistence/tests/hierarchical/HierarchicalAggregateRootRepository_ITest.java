@@ -169,9 +169,9 @@ public class HierarchicalAggregateRootRepository_ITest extends BasePersistence_I
         TestRootHierarchical insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestRootHierarchical testAdded = TestRootHierarchical.builder()
-            .setName("TestAdded")
-            .setId(new TestRootHierarchicalId(3l))
-            .setParentId(new TestRootHierarchicalId(1l))
+            .name("TestAdded")
+            .id(new TestRootHierarchicalId(3l))
+            .parentId(new TestRootHierarchicalId(1l))
             .build();
 
         insertedCopy.setChild(testAdded);

@@ -409,7 +409,7 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         AutoMappedVoAggregateRoot inserted = voAggregateRootRepository.insert(r);
         AutoMappedVoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         copy.getValueObjectsOneToMany().add(AutoMappedSimpleVoOneToMany.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build());
         persistenceEventTestHelper.resetEventsCaught();
 
@@ -440,7 +440,7 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         AutoMappedVoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         copy.getValueObjectsOneToMany2().get(0).getOneToMany3Set().add(
             AutoMappedSimpleVoOneToMany3.builder()
-                .setValue("NEU3")
+                .value("NEU3")
                 .build()
         );
         persistenceEventTestHelper.resetEventsCaught();
@@ -548,15 +548,15 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         persistenceEventTestHelper.resetEventsCaught();
 
         copy.getEntities().add(AutoMappedVoEntity.builder()
-            .setId(new AutoMappedVoEntityId(15l))
-            .setText("Neu Entity")
-            .setRootId(new AutoMappedVoAggregateRootId(4l))
-            .setMyComplexVo(AutoMappedComplexVo.builder()
-                .setValueA("NeuA")
-                .setValueB(AutoMappedSimpleVo.builder().setValue("NeuB").build())
+            .id(new AutoMappedVoEntityId(15l))
+            .text("Neu Entity")
+            .rootId(new AutoMappedVoAggregateRootId(4l))
+            .myComplexVo(AutoMappedComplexVo.builder()
+                .valueA("NeuA")
+                .valueB(AutoMappedSimpleVo.builder().value("NeuB").build())
                 .build())
-            .setValueObjectsOneToMany(new HashSet<>(
-                TestDataGenerator.newArrayListOf(AutoMappedVoOneToManyEntity.builder().setValue("Neu VO").build())))
+            .valueObjectsOneToMany(new HashSet<>(
+                TestDataGenerator.newArrayListOf(AutoMappedVoOneToManyEntity.builder().value("Neu VO").build())))
             .build()
         );
 
@@ -599,7 +599,7 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         AutoMappedVoAggregateRoot inserted = voAggregateRootRepository.insert(r);
         AutoMappedVoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         copy.getValueObjectsOneToMany().add(AutoMappedSimpleVoOneToMany.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build());
         copy.getValueObjectsOneToMany().remove(0);
 
@@ -636,7 +636,7 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
             i -> new AutoMappedVoOneToManyEntity[i])[0];
         updatedEntity.getValueObjectsOneToMany().remove(toRemove);
         AutoMappedVoOneToManyEntity added = AutoMappedVoOneToManyEntity.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build();
         updatedEntity.getValueObjectsOneToMany().add(added);
 
@@ -735,10 +735,10 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         AutoMappedVoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         persistenceEventTestHelper.resetEventsCaught();
 
-        AutoMappedVoOneToManyEntity2 newInnerVo = AutoMappedVoOneToManyEntity2.builder().setValue("NEUNEU").build();
+        AutoMappedVoOneToManyEntity2 newInnerVo = AutoMappedVoOneToManyEntity2.builder().value("NEUNEU").build();
         AutoMappedVoOneToManyEntity newOuterVo = AutoMappedVoOneToManyEntity.builder()
-            .setValue("NEU")
-            .setOneToManySet(new HashSet<>(TestDataGenerator.newArrayListOf(newInnerVo)))
+            .value("NEU")
+            .oneToManySet(new HashSet<>(TestDataGenerator.newArrayListOf(newInnerVo)))
             .build();
         copy.getEntities().get(0).getValueObjectsOneToMany().add(newOuterVo);
         AutoMappedVoEntity updatedEntity = copy.getEntities().get(0);
@@ -807,7 +807,7 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         //when
 
         copy.getValueObjectsOneToMany().add(AutoMappedSimpleVoOneToMany.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build());
         copy.getValueObjectsOneToMany().remove(0);
         copy.setText("Neu1111");
@@ -838,7 +838,7 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         AutoMappedVoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         persistenceEventTestHelper.resetEventsCaught();
         //when
-        copy.setSimpleVo(AutoMappedSimpleVo.builder().setValue("NEW").build());
+        copy.setSimpleVo(AutoMappedSimpleVo.builder().value("NEW").build());
         AutoMappedVoAggregateRoot updated = voAggregateRootRepository.update(copy);
 
         //then
@@ -861,11 +861,11 @@ public class AutoMappedVoAggregateRootRepository_ITest extends BasePersistence_I
         persistenceEventTestHelper.resetEventsCaught();
         //when
         copy.setComplexVo(AutoMappedComplexVo.builder()
-            .setValueA("newA")
-            .setValueB(
+            .valueA("newA")
+            .valueB(
                 AutoMappedSimpleVo
                     .builder()
-                    .setValue("newB")
+                    .value("newB")
                     .build()
             )
             .build());

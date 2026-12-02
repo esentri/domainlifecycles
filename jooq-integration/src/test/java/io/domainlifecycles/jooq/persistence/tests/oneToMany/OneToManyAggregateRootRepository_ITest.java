@@ -128,9 +128,9 @@ public class OneToManyAggregateRootRepository_ITest extends BasePersistence_ITes
         TestRootOneToMany insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityOneToMany testEntityOneToMany = TestEntityOneToMany.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityOneToManyId(3l))
-            .setTestRootId(insertedCopy.getId())
+            .name("TestEntityAdded")
+            .id(new TestEntityOneToManyId(3l))
+            .testRootId(insertedCopy.getId())
             .build();
 
         insertedCopy.setTestEntityOneToManyList(Arrays.asList(testEntityOneToMany));
@@ -155,9 +155,9 @@ public class OneToManyAggregateRootRepository_ITest extends BasePersistence_ITes
         TestRootOneToMany insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityOneToMany testEntityOneToMany = TestEntityOneToMany.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityOneToManyId(15l))
-            .setTestRootId(insertedCopy.getId())
+            .name("TestEntityAdded")
+            .id(new TestEntityOneToManyId(15l))
+            .testRootId(insertedCopy.getId())
             .build();
 
         insertedCopy.getTestEntityOneToManyList().add(testEntityOneToMany);
@@ -203,9 +203,9 @@ public class OneToManyAggregateRootRepository_ITest extends BasePersistence_ITes
         TestRootOneToMany insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityOneToMany testEntityOneToMany = TestEntityOneToMany.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityOneToManyId(15l))
-            .setTestRootId(insertedCopy.getId())
+            .name("TestEntityAdded")
+            .id(new TestEntityOneToManyId(15l))
+            .testRootId(insertedCopy.getId())
             .build();
 
         insertedCopy.getTestEntityOneToManyList().add(testEntityOneToMany);

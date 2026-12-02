@@ -701,7 +701,8 @@ public class GeneralVisualSettings {
     /**
      * Returns up to how many fields a value object is shown inline: as field of the class referencing it, instead of
      * as class of its own connected by a composition. Fields of a value object inlined in turn count as one field,
-     * a value object containing a value object that is not inlined is never inlined itself.
+     * a value object containing a value object that is not inlined is never inlined itself. A collection of value
+     * objects is never inlined.
      *
      * @return the maximal number of fields of an inlined value object, {@code 0} to inline no value object
      */

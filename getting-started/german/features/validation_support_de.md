@@ -28,14 +28,17 @@ public class ShopApplication {
     }
 
     /**
-     * Enable DLC byte code extension for the domain model of the "sampleshop"
+     * Enable DLC byte code extension for the domain model
      */
     @PostConstruct
     public void postConstruct() {
-        ValidationDomainClassExtender.extend("sampleshop");
+        ValidationDomainClassExtender.extend("com.example.domain");
     }
 }
 ```
+
+Reine Unit-Tests haben keinen Spring-Kontext - dort die Erweiterung einmal pro Test-JVM aktivieren, z.B. mit einem
+JUnit-`LauncherSessionListener`, siehe [Activation in tests](../../../validation-extender/readme.md#activation-in-tests).
 
 ## Implementierung
 In jedem der Domain-Types kann eine Validierung und Umsetzung von Geschäftslogik implementiert werden.

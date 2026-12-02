@@ -39,7 +39,7 @@ public class TestEntityBOneToOneFollowingLeading extends EntityBase<TestEntityBO
     private TestRootOneToOneFollowingLeadingId testRootId;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntityBOneToOneFollowingLeading(TestEntityBOneToOneFollowingLeadingId id,
                                                long concurrencyVersion,
                                                String name

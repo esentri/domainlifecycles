@@ -28,9 +28,9 @@ public class EntityClonerTest {
     @Test
     public void clonedListFieldIsNotSharedWithTheOriginal() {
         var original = CloneTestEntity.builder()
-            .setId(new CloneTestEntityId(1L))
-            .setConcurrencyVersion(0)
-            .setTags(new ArrayList<>(List.of("a", "b")))
+            .id(new CloneTestEntityId(1L))
+            .concurrencyVersion(0)
+            .tags(new ArrayList<>(List.of("a", "b")))
             .build();
 
         var cloned = (CloneTestEntity) entityCloner.clone(original);
@@ -49,9 +49,9 @@ public class EntityClonerTest {
     @Test
     public void clonedArrayFieldIsNotSharedWithTheOriginal() {
         var original = CloneTestEntity.builder()
-            .setId(new CloneTestEntityId(2L))
-            .setConcurrencyVersion(0)
-            .setPayload(new byte[]{1, 2, 3})
+            .id(new CloneTestEntityId(2L))
+            .concurrencyVersion(0)
+            .payload(new byte[]{1, 2, 3})
             .build();
 
         var cloned = (CloneTestEntity) entityCloner.clone(original);
@@ -70,8 +70,8 @@ public class EntityClonerTest {
     @Test
     public void clonesASelfReferencingOptionalTypedEntityFieldWithoutThrowing() {
         var original = CycleTestEntity.builder()
-            .setId(new CycleTestEntityId(4L))
-            .setConcurrencyVersion(0)
+            .id(new CycleTestEntityId(4L))
+            .concurrencyVersion(0)
             .build();
         original.setSelf(original);
 
@@ -84,8 +84,8 @@ public class EntityClonerTest {
     @Test
     public void nullListAndArrayFieldsCloneAsNull() {
         var original = CloneTestEntity.builder()
-            .setId(new CloneTestEntityId(3L))
-            .setConcurrencyVersion(0)
+            .id(new CloneTestEntityId(3L))
+            .concurrencyVersion(0)
             .build();
 
         var cloned = (CloneTestEntity) entityCloner.clone(original);

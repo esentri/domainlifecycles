@@ -20,9 +20,9 @@ public class TestRootJooqRecordMapper extends AbstractRecordMapper<TestRootRecor
         }
         TestRootRecord testRootRecord = record.into(Tables.TEST_ROOT);
         return new InnerClassDomainObjectBuilder<TestRoot>(TestRoot.builder()
-            .setId(new TestRootId(testRootRecord.getId()))
-            .setName(testRootRecord.getName())
-            .setConcurrencyVersion(testRootRecord.getConcurrencyVersion()));
+            .id(new TestRootId(testRootRecord.getId()))
+            .name(testRootRecord.getName())
+            .concurrencyVersion(testRootRecord.getConcurrencyVersion()));
     }
 
     @Override

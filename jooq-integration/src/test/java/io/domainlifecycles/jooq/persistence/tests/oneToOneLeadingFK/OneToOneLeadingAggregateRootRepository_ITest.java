@@ -129,8 +129,8 @@ public class OneToOneLeadingAggregateRootRepository_ITest extends BasePersistenc
         TestRootOneToOneLeading insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityOneToOneLeading testEntityOneToOneLeading = TestEntityOneToOneLeading.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityOneToOneLeadingId(3l))
+            .name("TestEntityAdded")
+            .id(new TestEntityOneToOneLeadingId(3l))
             .build();
 
         insertedCopy.setTestEntityOneToOneLeading(testEntityOneToOneLeading);

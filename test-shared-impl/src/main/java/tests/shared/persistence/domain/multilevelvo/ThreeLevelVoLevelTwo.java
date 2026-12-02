@@ -36,7 +36,7 @@ public class ThreeLevelVoLevelTwo extends ValueObjectBase {
     private final ThreeLevelVoLevelThree levelThreeA;
     private final ThreeLevelVoLevelThree levelThreeB;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ThreeLevelVoLevelTwo(ThreeLevelVoLevelThree levelThreeA, ThreeLevelVoLevelThree levelThreeB
     ) {
         this.levelThreeA = levelThreeA;

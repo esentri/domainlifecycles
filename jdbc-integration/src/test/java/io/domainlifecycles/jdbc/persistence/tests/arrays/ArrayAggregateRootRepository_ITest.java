@@ -30,13 +30,13 @@ public class ArrayAggregateRootRepository_ITest extends JdbcBasePersistence_ITes
 
     private static TestRootArray build() {
         return TestRootArray.builder()
-            .setId(new TestRootArrayId(1L))
-            .setName("array root")
-            .setPayload(PAYLOAD.clone())
-            .setCryptoVo(CryptoVo.builder()
-                .setChiffrat(CHIFFRAT.clone())
-                .setSalt(SALT.clone())
-                .setKeyVersion(7L)
+            .id(new TestRootArrayId(1L))
+            .name("array root")
+            .payload(PAYLOAD.clone())
+            .cryptoVo(CryptoVo.builder()
+                .chiffrat(CHIFFRAT.clone())
+                .salt(SALT.clone())
+                .keyVersion(7L)
                 .build())
             .build();
     }
@@ -68,9 +68,9 @@ public class ArrayAggregateRootRepository_ITest extends JdbcBasePersistence_ITes
         byte[] updatedPayload = new byte[]{9, 8, 7};
         insertedCopy.setPayload(updatedPayload);
         insertedCopy.setCryptoVo(CryptoVo.builder()
-            .setChiffrat(new byte[]{42})
-            .setSalt(new byte[]{43})
-            .setKeyVersion(8L)
+            .chiffrat(new byte[]{42})
+            .salt(new byte[]{43})
+            .keyVersion(8L)
             .build());
         //when
         TestRootArray updated = arrayAggregateRootRepository.update(insertedCopy);
@@ -89,8 +89,8 @@ public class ArrayAggregateRootRepository_ITest extends JdbcBasePersistence_ITes
     public void testNullArrayFields() {
         //given
         TestRootArray root = TestRootArray.builder()
-            .setId(new TestRootArrayId(1L))
-            .setName("no arrays")
+            .id(new TestRootArrayId(1L))
+            .name("no arrays")
             .build();
         //when
         TestRootArray inserted = arrayAggregateRootRepository.insert(root);
@@ -107,9 +107,9 @@ public class ArrayAggregateRootRepository_ITest extends JdbcBasePersistence_ITes
     public void testEmptyArrayIsPreserved() {
         //given
         TestRootArray root = TestRootArray.builder()
-            .setId(new TestRootArrayId(1L))
-            .setName("empty")
-            .setPayload(new byte[0])
+            .id(new TestRootArrayId(1L))
+            .name("empty")
+            .payload(new byte[0])
             .build();
         //when
         TestRootArray inserted = arrayAggregateRootRepository.insert(root);

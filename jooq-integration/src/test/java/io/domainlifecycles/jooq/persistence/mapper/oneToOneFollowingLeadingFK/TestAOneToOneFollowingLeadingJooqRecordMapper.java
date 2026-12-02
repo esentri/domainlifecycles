@@ -24,12 +24,12 @@ public class TestAOneToOneFollowingLeadingJooqRecordMapper extends AbstractRecor
         TestEntityAOneToOneFollowingLeadingRecord testEntityAOneToOneFollowingLeadingRecord = record.into(
             Tables.TEST_ENTITY_A_ONE_TO_ONE_FOLLOWING_LEADING);
         return new InnerClassDomainObjectBuilder<>(TestEntityAOneToOneFollowingLeading.builder()
-            .setId(new TestEntityAOneToOneFollowingLeadingId(testEntityAOneToOneFollowingLeadingRecord.getId()))
-            .setName(testEntityAOneToOneFollowingLeadingRecord.getName())
-            .setTestRootId(testEntityAOneToOneFollowingLeadingRecord.getTestRootId() == null ?
+            .id(new TestEntityAOneToOneFollowingLeadingId(testEntityAOneToOneFollowingLeadingRecord.getId()))
+            .name(testEntityAOneToOneFollowingLeadingRecord.getName())
+            .testRootId(testEntityAOneToOneFollowingLeadingRecord.getTestRootId() == null ?
                 null : new TestRootOneToOneFollowingLeadingId(
                 testEntityAOneToOneFollowingLeadingRecord.getTestRootId()))
-            .setConcurrencyVersion(testEntityAOneToOneFollowingLeadingRecord.getConcurrencyVersion()));
+            .concurrencyVersion(testEntityAOneToOneFollowingLeadingRecord.getConcurrencyVersion()));
     }
 
     @Override

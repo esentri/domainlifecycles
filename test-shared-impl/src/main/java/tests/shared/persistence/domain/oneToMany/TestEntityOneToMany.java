@@ -38,7 +38,7 @@ public class TestEntityOneToMany extends EntityBase<TestEntityOneToManyId> {
     private String name;
     private TestRootOneToManyId testRootId;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntityOneToMany(TestEntityOneToManyId id,
                                TestRootOneToManyId testRootId,
                                String name,

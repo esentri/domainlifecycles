@@ -31,6 +31,6 @@ import lombok.Builder;
 
 import java.util.List;
 
-@Builder(setterPrefix = "set")
+@Builder
 public record ValueWithLists(List<MyEnum> enums, List<MyId> ids) implements ValueObject {
 }

@@ -45,7 +45,7 @@ public class TreeRoot extends AggregateRootBase<TreeRootId> {
 
     private List<TreeNode> directChildNodes;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TreeRoot(TreeRootId id,
                     String name,
                     long concurrencyVersion,

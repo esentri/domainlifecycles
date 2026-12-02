@@ -53,24 +53,24 @@ public class ManyToManyAggregateRootRepository_ITest extends BasePersistence_ITe
 
         insertedCopy.getTestEntityManyToManyAList().get(0).getTestEntityManyToManyJoinList().add(
             TestEntityManyToManyJoin.builder()
-                .setId(new TestEntityManyToManyJoinId(125L))
-                .setTestEntityManyToManyB(
+                .id(new TestEntityManyToManyJoinId(125L))
+                .testEntityManyToManyB(
                     TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(126L))
-                        .setName("NEW")
+                        .id(new TestEntityManyToManyBId(126L))
+                        .name("NEW")
                         .build())
-                .setTestEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(0).getId())
+                .testEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(0).getId())
                 .build()
         );
         insertedCopy.getTestEntityManyToManyAList().get(1).getTestEntityManyToManyJoinList().add(
             TestEntityManyToManyJoin.builder()
-                .setId(new TestEntityManyToManyJoinId(127L))
-                .setTestEntityManyToManyB(
+                .id(new TestEntityManyToManyJoinId(127L))
+                .testEntityManyToManyB(
                     TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(126L))
-                        .setName("NEW")
+                        .id(new TestEntityManyToManyBId(126L))
+                        .name("NEW")
                         .build())
-                .setTestEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(1).getId())
+                .testEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(1).getId())
                 .build()
         );
         persistenceEventTestHelper.resetEventsCaught();
@@ -100,24 +100,24 @@ public class ManyToManyAggregateRootRepository_ITest extends BasePersistence_ITe
 
         insertedCopy.getTestEntityManyToManyAList().get(0).getTestEntityManyToManyJoinList().add(
             TestEntityManyToManyJoin.builder()
-                .setId(new TestEntityManyToManyJoinId(125L))
-                .setTestEntityManyToManyB(
+                .id(new TestEntityManyToManyJoinId(125L))
+                .testEntityManyToManyB(
                     TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(126L))
-                        .setName("NEW1")
+                        .id(new TestEntityManyToManyBId(126L))
+                        .name("NEW1")
                         .build())
-                .setTestEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(0).getId())
+                .testEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(0).getId())
                 .build()
         );
         insertedCopy.getTestEntityManyToManyAList().get(1).getTestEntityManyToManyJoinList().add(
             TestEntityManyToManyJoin.builder()
-                .setId(new TestEntityManyToManyJoinId(127L))
-                .setTestEntityManyToManyB(
+                .id(new TestEntityManyToManyJoinId(127L))
+                .testEntityManyToManyB(
                     TestEntityManyToManyB.builder()
-                        .setId(new TestEntityManyToManyBId(126L))
-                        .setName("NEW")
+                        .id(new TestEntityManyToManyBId(126L))
+                        .name("NEW")
                         .build())
-                .setTestEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(1).getId())
+                .testEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(1).getId())
                 .build()
         );
         persistenceEventTestHelper.resetEventsCaught();
@@ -135,21 +135,21 @@ public class ManyToManyAggregateRootRepository_ITest extends BasePersistence_ITe
         TestRootManyToMany insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityManyToManyB b = TestEntityManyToManyB.builder()
-            .setId(new TestEntityManyToManyBId(126L))
-            .setName("NEW")
+            .id(new TestEntityManyToManyBId(126L))
+            .name("NEW")
             .build();
         insertedCopy.getTestEntityManyToManyAList().get(0).getTestEntityManyToManyJoinList().add(
             TestEntityManyToManyJoin.builder()
-                .setId(new TestEntityManyToManyJoinId(125L))
-                .setTestEntityManyToManyB(b)
-                .setTestEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(0).getId())
+                .id(new TestEntityManyToManyJoinId(125L))
+                .testEntityManyToManyB(b)
+                .testEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(0).getId())
                 .build()
         );
         insertedCopy.getTestEntityManyToManyAList().get(1).getTestEntityManyToManyJoinList().add(
             TestEntityManyToManyJoin.builder()
-                .setId(new TestEntityManyToManyJoinId(127L))
-                .setTestEntityManyToManyB(b)
-                .setTestEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(1).getId())
+                .id(new TestEntityManyToManyJoinId(127L))
+                .testEntityManyToManyB(b)
+                .testEntityManyToManyAId(insertedCopy.getTestEntityManyToManyAList().get(1).getId())
                 .build()
         );
         persistenceEventTestHelper.resetEventsCaught();
@@ -383,9 +383,9 @@ public class ManyToManyAggregateRootRepository_ITest extends BasePersistence_ITe
         TestRootManyToMany insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityManyToManyA testEntityManyToManyA = TestEntityManyToManyA.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityManyToManyAId(3l))
-            .setTestRootManyToMany(insertedCopy)
+            .name("TestEntityAdded")
+            .id(new TestEntityManyToManyAId(3l))
+            .testRootManyToMany(insertedCopy)
             .build();
 
         insertedCopy.setTestEntityManyToManyAList(Arrays.asList(testEntityManyToManyA));
@@ -416,9 +416,9 @@ public class ManyToManyAggregateRootRepository_ITest extends BasePersistence_ITe
         TestRootManyToMany insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityManyToManyA testEntityManyToManyA = TestEntityManyToManyA.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityManyToManyAId(15l))
-            .setTestRootManyToMany(insertedCopy)
+            .name("TestEntityAdded")
+            .id(new TestEntityManyToManyAId(15l))
+            .testRootManyToMany(insertedCopy)
             .build();
 
         insertedCopy.getTestEntityManyToManyAList().add(testEntityManyToManyA);
@@ -483,9 +483,9 @@ public class ManyToManyAggregateRootRepository_ITest extends BasePersistence_ITe
         TestRootManyToMany insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         TestEntityManyToManyA testEntityManyToManyA = TestEntityManyToManyA.builder()
-            .setName("TestEntityAdded")
-            .setId(new TestEntityManyToManyAId(15l))
-            .setTestRootManyToMany(insertedCopy)
+            .name("TestEntityAdded")
+            .id(new TestEntityManyToManyAId(15l))
+            .testRootManyToMany(insertedCopy)
             .build();
 
         insertedCopy.getTestEntityManyToManyAList().add(testEntityManyToManyA);

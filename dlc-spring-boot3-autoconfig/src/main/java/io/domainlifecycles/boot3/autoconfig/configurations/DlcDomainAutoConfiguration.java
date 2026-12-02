@@ -32,6 +32,8 @@ import io.domainlifecycles.mirror.api.DomainMirror;
 import io.domainlifecycles.mirror.reflect.ReflectiveDomainMirrorFactory;
 import io.domainlifecycles.mirror.serialize.DeserializingDomainMirrorFactory;
 import io.domainlifecycles.mirror.serialize.jackson2.JacksonDomainSerializer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.EnvironmentAware;
@@ -41,8 +43,10 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.util.StreamUtils;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -56,6 +60,8 @@ import java.util.Objects;
 @ConditionalOnProperty(prefix = "dlc.features.mirror", name = "enabled", havingValue = "true", matchIfMissing = true)
 @Deprecated
 public class DlcDomainAutoConfiguration implements EnvironmentAware {
+
+    private static final Logger log = LoggerFactory.getLogger(DlcDomainAutoConfiguration.class);
 
     private Environment environment;
 
@@ -76,10 +82,9 @@ public class DlcDomainAutoConfiguration implements EnvironmentAware {
         if (!Domain.isInitialized()) {
             String[] basePackages = environment.getProperty("dlc.features.mirror.base-packages", String[].class);
             if (basePackages == null || basePackages.length == 0) {
-                var mirrorSerialized = readMirrorFromMetaInfDlc();
+                var mirrorSerialized = readSerializedMirror(getClass().getClassLoader());
                 if( mirrorSerialized != null){
-                    var serializer = new JacksonDomainSerializer(false);
-                    Domain.initialize(new DeserializingDomainMirrorFactory(serializer));
+                    initializeFromSerializedMirror(mirrorSerialized);
                     return Domain.getDomainMirror();
                 }
                 throw DLCAutoConfigException.fail(
@@ -93,19 +98,58 @@ public class DlcDomainAutoConfiguration implements EnvironmentAware {
         return Domain.getDomainMirror();
     }
 
-    private String readMirrorFromMetaInfDlc() {
+    /**
+     * Initializes the {@link Domain} from the content of a mirror serialized at build time.
+     *
+     * @param mirrorSerialized the content of {@code META-INF/dlc/mirror.json}
+     */
+    static void initializeFromSerializedMirror(String mirrorSerialized) {
+        Domain.initialize(new DeserializingDomainMirrorFactory(new JacksonDomainSerializer(false)) {
+            @Override
+            public DomainMirror initializeDomainMirror() {
+                return deserializeDomainMirror(mirrorSerialized);
+            }
+        });
+    }
+
+    /**
+     * Deserializes the content of a mirror serialized at build time, without initializing the {@link Domain}.
+     *
+     * @param mirrorSerialized the content of {@code META-INF/dlc/mirror.json}
+     * @return the deserialized mirror
+     */
+    static DomainMirror deserializeSerializedMirror(String mirrorSerialized) {
+        return new JacksonDomainSerializer(false).deserialize(mirrorSerialized);
+    }
+
+    /**
+     * Reads the mirror serialized at build time ({@code META-INF/dlc/mirror.json}) from the classpath.
+     *
+     * @param classLoader the class loader to read it with
+     * @return the content of the first mirror file found on the classpath, or {@code null} if there is none
+     */
+    static String readSerializedMirror(ClassLoader classLoader) {
         try {
-            var resolver = new PathMatchingResourcePatternResolver(getClass().getClassLoader());
+            var resolver = new PathMatchingResourcePatternResolver(classLoader);
 
-            Resource[] resources = resolver.getResources("classpath*:META-INF/dlc/*");
+            // the same file DeserializingDomainMirrorFactory reads, the first one on the classpath wins
+            Resource[] resources = resolver.getResources(
+                "classpath*:" + DeserializingDomainMirrorFactory.META_INF_DLC_MIRROR_FILE_PATH);
 
-            Resource res = Arrays.stream(resources)
+            List<Resource> existing = Arrays.stream(resources)
                 .filter(Objects::nonNull)
                 .filter(Resource::exists)
-                .findFirst()
-                .orElse(null);
+                .toList();
 
-            if (res == null) return null;
+            if (existing.size() > 1) {
+                log.warn("Found {} mirror files '{}' on the classpath, using the first one: {}. Make sure only the "
+                        + "artifact containing the complete domain model provides a mirror file. All found: {}",
+                    existing.size(), DeserializingDomainMirrorFactory.META_INF_DLC_MIRROR_FILE_PATH,
+                    describe(existing.get(0)), existing.stream().map(DlcDomainAutoConfiguration::describe).toList());
+            }
+
+            if (existing.isEmpty()) return null;
+            Resource res = existing.get(0);
 
             try (var in = res.getInputStream()) {
                 String content = StreamUtils.copyToString(in, StandardCharsets.UTF_8);
@@ -114,6 +158,14 @@ public class DlcDomainAutoConfiguration implements EnvironmentAware {
         } catch (Exception e) {
             throw DLCAutoConfigException.fail(
                 "Failed reading mirror from 'META-INF/dlc'!");
+        }
+    }
+
+    private static String describe(Resource resource) {
+        try {
+            return resource.getURL().toString();
+        } catch (IOException e) {
+            return resource.getDescription();
         }
     }
 

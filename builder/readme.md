@@ -36,7 +36,7 @@ public class SampleClass {
         SampleClassBuilder() {
         }
 
-        public SampleClassBuilder setImmutableProperty(int immutableProperty) {
+        public SampleClassBuilder immutableProperty(int immutableProperty) {
             this.immutableProperty = immutableProperty;
             return this;
         }
@@ -53,6 +53,8 @@ public class SampleClass {
 ## DLC Builder Pattern requirements
 
 The Builder Pattern implementation provided above is compliant to the default Builder Pattern support of DLC.
+Builder methods are named like the properties they set (e.g. `immutableProperty(...)`). Builder methods
+prefixed with `set` (e.g. `setImmutableProperty(...)`) are supported as well, but are not required.
 
 The classes `InnerClassDOmainObjectBuilderProvider`,
 `InnerClassDomainObjectBuilder` and `InnerClassDomainObjectBuilderConfiguration` are used by default.

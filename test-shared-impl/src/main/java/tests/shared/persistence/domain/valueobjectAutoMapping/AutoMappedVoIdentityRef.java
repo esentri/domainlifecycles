@@ -36,7 +36,7 @@ public class AutoMappedVoIdentityRef extends ValueObjectBase {
     private final String value;
     private final AutoMappedVoEntityId idRef;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public AutoMappedVoIdentityRef(String value, AutoMappedVoEntityId idRef
     ) {
         this.value = value;

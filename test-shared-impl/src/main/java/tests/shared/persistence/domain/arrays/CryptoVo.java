@@ -47,7 +47,7 @@ public class CryptoVo implements ValueObject {
     private final byte[] salt;
     private final long keyVersion;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public CryptoVo(byte[] chiffrat, byte[] salt, long keyVersion) {
         this.chiffrat = chiffrat;
         this.salt = salt;

@@ -23,9 +23,9 @@ public class TestRootSimpleUuidJooqRecordMapper extends AbstractRecordMapper<Tes
         }
         TestRootSimpleUuidRecord testRootSimpleRecord = record.into(Tables.TEST_ROOT_SIMPLE_UUID);
         return new InnerClassDomainObjectBuilder<>(TestRootSimpleUuid.builder()
-            .setId(new TestRootSimpleUuidId(UUID.fromString(testRootSimpleRecord.getId())))
-            .setName(testRootSimpleRecord.getName())
-            .setConcurrencyVersion(testRootSimpleRecord.getConcurrencyVersion()));
+            .id(new TestRootSimpleUuidId(UUID.fromString(testRootSimpleRecord.getId())))
+            .name(testRootSimpleRecord.getName())
+            .concurrencyVersion(testRootSimpleRecord.getConcurrencyVersion()));
     }
 
     @Override

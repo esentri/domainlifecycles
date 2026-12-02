@@ -25,9 +25,9 @@ public class TestManyToManyJoinJooqRecordMapper extends AbstractRecordMapper<Tes
         }
         TestEntityManyToManyJoinRecord testEntityManyToManyARecord = record.into(Tables.TEST_ENTITY_MANY_TO_MANY_JOIN);
         return new InnerClassDomainObjectBuilder<>(TestEntityManyToManyJoin.builder()
-            .setId(new TestEntityManyToManyJoinId(testEntityManyToManyARecord.getId()))
-            .setTestEntityManyToManyAId(new TestEntityManyToManyAId(testEntityManyToManyARecord.getTestEntityAId()))
-            .setConcurrencyVersion(testEntityManyToManyARecord.getConcurrencyVersion()));
+            .id(new TestEntityManyToManyJoinId(testEntityManyToManyARecord.getId()))
+            .testEntityManyToManyAId(new TestEntityManyToManyAId(testEntityManyToManyARecord.getTestEntityAId()))
+            .concurrencyVersion(testEntityManyToManyARecord.getConcurrencyVersion()));
     }
 
     @Override

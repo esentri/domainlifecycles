@@ -40,7 +40,7 @@ public class TestEntity1 extends EntityBase<TestEntity1Id> {
     private TestEntity2 testEntity2A;
     private TestEntity2 testEntity2B;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntity1(TestEntity1Id id,
                        long concurrencyVersion,
                        TestRootId testRootId,

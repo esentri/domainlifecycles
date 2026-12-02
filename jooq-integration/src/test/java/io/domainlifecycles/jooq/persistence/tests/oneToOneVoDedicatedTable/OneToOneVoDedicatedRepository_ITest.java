@@ -104,7 +104,7 @@ public class OneToOneVoDedicatedRepository_ITest extends BasePersistence_ITest {
         TestRootOneToOneVoDedicated tr = TestDataGenerator.buildOneToOneVoDedicatedComplete();
         TestRootOneToOneVoDedicated inserted = oneToOneVoDedicatedRepository.insert(tr);
         TestRootOneToOneVoDedicated insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
-        insertedCopy.setVo(VoDedicated.builder().setName("UPDATED").build());
+        insertedCopy.setVo(VoDedicated.builder().name("UPDATED").build());
         persistenceEventTestHelper.resetEventsCaught();
         //when
         TestRootOneToOneVoDedicated updated = oneToOneVoDedicatedRepository.update(insertedCopy);
@@ -129,7 +129,7 @@ public class OneToOneVoDedicatedRepository_ITest extends BasePersistence_ITest {
         TestRootOneToOneVoDedicated insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         VoDedicated vo = VoDedicated.builder()
-            .setName("ADDED")
+            .name("ADDED")
             .build();
 
         insertedCopy.setVo(vo);

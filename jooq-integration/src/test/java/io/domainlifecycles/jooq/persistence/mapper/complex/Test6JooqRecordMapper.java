@@ -22,9 +22,9 @@ public class Test6JooqRecordMapper extends AbstractRecordMapper<TestEntity_6Reco
         }
         TestEntity_6Record testEntity_6Record = record.into(Tables.TEST_ENTITY_6);
         return new InnerClassDomainObjectBuilder<>(TestEntity6.builder()
-            .setId(new TestEntity6Id(testEntity_6Record.getId()))
-            .setName(testEntity_6Record.getName())
-            .setConcurrencyVersion(testEntity_6Record.getConcurrencyVersion()));
+            .id(new TestEntity6Id(testEntity_6Record.getId()))
+            .name(testEntity_6Record.getName())
+            .concurrencyVersion(testEntity_6Record.getConcurrencyVersion()));
     }
 
     @Override

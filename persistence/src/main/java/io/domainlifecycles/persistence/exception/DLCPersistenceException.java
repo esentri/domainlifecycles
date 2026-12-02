@@ -29,9 +29,12 @@ package io.domainlifecycles.persistence.exception;
 import static java.util.Objects.requireNonNull;
 
 /**
- * RuntimeException that causes DLC to shut down. Should should only be used for
- * cases where the code is bad, e.g. because a case is not covered that is
- * necessary for the framework to work correctly.
+ * RuntimeException signalling a failure of DLC persistence: a misconfiguration or a case not covered by the
+ * framework, or a failed database operation (the cause, if any, carries the original exception).
+ * <p>
+ * An optimistic locking conflict - the persisted state was changed or deleted concurrently - is signalled by the
+ * subtype {@link DLCOptimisticLockingException}, so callers can tell it apart (e.g. to retry the operation or to
+ * report a conflict to the client) by its type instead of its message.
  *
  * @author Tobias Herb
  * @author Mario Herb
@@ -90,11 +93,22 @@ public class DLCPersistenceException extends RuntimeException {
         return args.length > 0 ? String.format(detail, args) : detail;
     }
 
-    private DLCPersistenceException(final String message) {
+    /**
+     * Creates a new DLCPersistenceException with a detail message.
+     *
+     * @param message exception message
+     */
+    protected DLCPersistenceException(final String message) {
         super(message);
     }
 
-    private DLCPersistenceException(final String message, final Throwable cause) {
+    /**
+     * Creates a new DLCPersistenceException with a detail message and a cause.
+     *
+     * @param message exception message
+     * @param cause   Throwable
+     */
+    protected DLCPersistenceException(final String message, final Throwable cause) {
         super(message, cause);
     }
 }

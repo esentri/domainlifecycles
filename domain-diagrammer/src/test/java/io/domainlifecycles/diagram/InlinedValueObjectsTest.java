@@ -46,7 +46,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * {@code GeneralVisualSettings.maxInlinedValueObjectFields} (default 2): a value object with at most that many fields
  * is shown inline, as field of the class referencing it, instead of as class of its own connected by a composition.
  * A field holding a value object shown inline counts as one field; a value object containing one that is not shown
- * inline is not shown inline itself.
+ * inline is not shown inline itself. A collection of value objects is never shown inline: the value object becomes a
+ * class of its own, connected by a composition with the multiplicity of the collection.
  * <p>
  * The fixture in {@code fixtures.inlinedvalueobjects}: the aggregate {@code Order} holding {@code Name} (1 field),
  * {@code Money} (2 fields, one an enum) - also as list -, {@code Address} (3 fields), {@code PriceRange} (2 fields of
@@ -72,9 +73,21 @@ public class InlinedValueObjectsTest {
         var diagramText = generate(GeneralVisualSettings.builder().build());
 
         assertThat(orderBox(diagramText)).contains(
-            "name:<VO> Name", "price:<VO> Money", "discounts:<VO> List<Money>", "priceRange:<VO> PriceRange");
-        assertThat(boxes(diagramText)).doesNotContain(
-            PACKAGE + ".Name", PACKAGE + ".Money", PACKAGE + ".PriceRange");
+            "name:<VO> Name", "price:<VO> Money", "priceRange:<VO> PriceRange");
+        assertThat(boxes(diagramText)).doesNotContain(PACKAGE + ".Name", PACKAGE + ".PriceRange");
+    }
+
+    @Test
+    void testACollectionOfAnInlinableValueObjectIsConnectedByAComposition() {
+        var diagramText = generate(GeneralVisualSettings.builder().build());
+
+        assertThat(orderBox(diagramText)).as("the single price stays inline")
+            .contains("price:<VO> Money")
+            .doesNotContain("discounts:");
+        assertThat(boxes(diagramText)).containsOnlyOnce(PACKAGE + ".Money");
+        assertThat(diagramText)
+            .contains("[<AR>Order <<AggregateRoot>>]  +-[<label> discounts 0..*] - [<VO>Money <<ValueObject>>]")
+            .doesNotContain("[<label> price ");
     }
 
     @Test

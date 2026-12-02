@@ -39,7 +39,7 @@ public class TestRootOneToOneFollowingLeading extends AggregateRootBase<TestRoot
     private TestEntityAOneToOneFollowingLeading testEntityAOneToOneFollowingLeading;
     private TestEntityBOneToOneFollowingLeading testEntityBOneToOneFollowingLeading;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootOneToOneFollowingLeading(TestRootOneToOneFollowingLeadingId id,
                                             long concurrencyVersion,
                                             String name,

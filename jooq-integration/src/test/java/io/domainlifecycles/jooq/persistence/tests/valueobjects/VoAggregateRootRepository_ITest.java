@@ -402,7 +402,7 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         VoAggregateRoot inserted = voAggregateRootRepository.insert(r);
         VoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         copy.getValueObjectsOneToMany().add(SimpleVoOneToMany.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build());
         persistenceEventTestHelper.resetEventsCaught();
 
@@ -433,7 +433,7 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         VoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         copy.getValueObjectsOneToMany2().get(0).getOneToMany3Set().add(
             SimpleVoOneToMany3.builder()
-                .setValue("NEU3")
+                .value("NEU3")
                 .build()
         );
         persistenceEventTestHelper.resetEventsCaught();
@@ -542,15 +542,15 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         persistenceEventTestHelper.resetEventsCaught();
 
         copy.getEntities().add(VoEntity.builder()
-            .setId(new VoEntityId(15l))
-            .setText("Neu Entity")
-            .setRootId(new VoAggregateRootId(4l))
-            .setMyComplexVo(ComplexVo.builder()
-                .setValueA("NeuA")
-                .setValueB(SimpleVo.builder().setValue("NeuB").build())
+            .id(new VoEntityId(15l))
+            .text("Neu Entity")
+            .rootId(new VoAggregateRootId(4l))
+            .myComplexVo(ComplexVo.builder()
+                .valueA("NeuA")
+                .valueB(SimpleVo.builder().value("NeuB").build())
                 .build())
-            .setValueObjectsOneToMany(
-                new HashSet<>(TestDataGenerator.newArrayListOf(VoOneToManyEntity.builder().setValue("Neu VO").build())))
+            .valueObjectsOneToMany(
+                new HashSet<>(TestDataGenerator.newArrayListOf(VoOneToManyEntity.builder().value("Neu VO").build())))
             .build()
         );
 
@@ -593,7 +593,7 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         VoAggregateRoot inserted = voAggregateRootRepository.insert(r);
         VoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         copy.getValueObjectsOneToMany().add(SimpleVoOneToMany.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build());
         copy.getValueObjectsOneToMany().remove(0);
 
@@ -629,7 +629,7 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         VoOneToManyEntity toRemove = updatedEntity.getValueObjectsOneToMany().toArray(i -> new VoOneToManyEntity[i])[0];
         updatedEntity.getValueObjectsOneToMany().remove(toRemove);
         VoOneToManyEntity added = VoOneToManyEntity.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build();
         updatedEntity.getValueObjectsOneToMany().add(added);
 
@@ -726,10 +726,10 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         VoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         persistenceEventTestHelper.resetEventsCaught();
 
-        VoOneToManyEntity2 newInnerVo = VoOneToManyEntity2.builder().setValue("NEUNEU").build();
+        VoOneToManyEntity2 newInnerVo = VoOneToManyEntity2.builder().value("NEUNEU").build();
         VoOneToManyEntity newOuterVo = VoOneToManyEntity.builder()
-            .setValue("NEU")
-            .setOneToManySet(new HashSet<>(TestDataGenerator.newArrayListOf(newInnerVo)))
+            .value("NEU")
+            .oneToManySet(new HashSet<>(TestDataGenerator.newArrayListOf(newInnerVo)))
             .build();
         copy.getEntities().get(0).getValueObjectsOneToMany().add(newOuterVo);
         VoEntity updatedEntity = copy.getEntities().get(0);
@@ -797,7 +797,7 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         //when
 
         copy.getValueObjectsOneToMany().add(SimpleVoOneToMany.builder()
-            .setValue("NEU")
+            .value("NEU")
             .build());
         copy.getValueObjectsOneToMany().remove(0);
         copy.setText("Neu1111");
@@ -828,7 +828,7 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         VoAggregateRoot copy = persistenceEventTestHelper.kryo.copy(inserted);
         persistenceEventTestHelper.resetEventsCaught();
         //when
-        copy.setSimpleVo(SimpleVo.builder().setValue("NEW").build());
+        copy.setSimpleVo(SimpleVo.builder().value("NEW").build());
         VoAggregateRoot updated = voAggregateRootRepository.update(copy);
 
         //then
@@ -851,11 +851,11 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         persistenceEventTestHelper.resetEventsCaught();
         //when
         copy.setComplexVo(ComplexVo.builder()
-            .setValueA("newA")
-            .setValueB(
+            .valueA("newA")
+            .valueB(
                 SimpleVo
                     .builder()
-                    .setValue("newB")
+                    .value("newB")
                     .build()
             )
             .build());
@@ -965,10 +965,10 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         //when
         root.getValueObjectsOneToMany().clear();
         root.getValueObjectsOneToMany().add(
-            SimpleVoOneToMany.builder().setValue("ADDED").build()
+            SimpleVoOneToMany.builder().value("ADDED").build()
         );
         root.getValueObjectsOneToMany().add(
-            SimpleVoOneToMany.builder().setValue("ADDED").build()
+            SimpleVoOneToMany.builder().value("ADDED").build()
         );
         var updated = voAggregateRootRepository.update(root);
         //then
@@ -1041,9 +1041,9 @@ public class VoAggregateRootRepository_ITest extends BasePersistence_ITest {
         //when
         var entity = VoEntity
             .builder()
-            .setRootId(r.getId())
-            .setId(new VoEntityId(1l))
-            .setText("boom")
+            .rootId(r.getId())
+            .id(new VoEntityId(1l))
+            .text("boom")
             .build();
         inserted.setEntities(List.of(entity, entity));
         //then

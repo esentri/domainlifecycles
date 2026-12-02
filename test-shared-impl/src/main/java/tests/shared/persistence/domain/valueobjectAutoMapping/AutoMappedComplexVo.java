@@ -37,7 +37,7 @@ public class AutoMappedComplexVo extends ValueObjectBase {
     private final String valueA;
     private final AutoMappedSimpleVo valueB;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public AutoMappedComplexVo(String valueA, AutoMappedSimpleVo valueB
     ) {
         this.valueA = valueA;

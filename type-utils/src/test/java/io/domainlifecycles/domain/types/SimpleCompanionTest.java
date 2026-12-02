@@ -66,31 +66,31 @@ public class SimpleCompanionTest {
 
     @Test
     public void testNotEqualsValueObject() {
-        PromoCodeBv3 a = PromoCodeBv3.builder().setValue("blubb").build();
-        PromoCodeBv3 a2 = PromoCodeBv3.builder().setValue("blubb2").build();
+        PromoCodeBv3 a = PromoCodeBv3.builder().value("blubb").build();
+        PromoCodeBv3 a2 = PromoCodeBv3.builder().value("blubb2").build();
         Assertions.assertThat(a != a2).isTrue();
         Assertions.assertThat(ValueObjects.equals(a, a2)).isFalse();
     }
 
     @Test
     public void testEqualsValueObject() {
-        PromoCodeBv3 a = PromoCodeBv3.builder().setValue("blubb").build();
-        PromoCodeBv3 a2 = PromoCodeBv3.builder().setValue("blubb").build();
+        PromoCodeBv3 a = PromoCodeBv3.builder().value("blubb").build();
+        PromoCodeBv3 a2 = PromoCodeBv3.builder().value("blubb").build();
         Assertions.assertThat(a != a2).isTrue();
         Assertions.assertThat(ValueObjects.equals(a, a2)).isTrue();
     }
 
     @Test
     public void testToStringValueObject() {
-        PromoCodeBv3 a = PromoCodeBv3.builder().setValue("blubb").build();
+        PromoCodeBv3 a = PromoCodeBv3.builder().value("blubb").build();
         Assertions.assertThat(ValueObjects.toString(a)).isEqualTo(
             PromoCodeBv3.class.getName() + "@" + System.identityHashCode(a) + "(value=blubb)");
     }
 
     @Test
     public void testHashCodeEqualsValueObject() {
-        PromoCodeBv3 a = PromoCodeBv3.builder().setValue("blubb").build();
-        PromoCodeBv3 a2 = PromoCodeBv3.builder().setValue("blubb").build();
+        PromoCodeBv3 a = PromoCodeBv3.builder().value("blubb").build();
+        PromoCodeBv3 a2 = PromoCodeBv3.builder().value("blubb").build();
         Assertions.assertThat(a != a2).isTrue();
         Assertions.assertThat(ValueObjects.hashCode(a)).isEqualTo(ValueObjects.hashCode(a2));
     }
@@ -119,9 +119,9 @@ public class SimpleCompanionTest {
         AutoMappedVoAggregateRoot a = TestDataGenerator.buildAutoMappedVoAggregateMax();
         AutoMappedVoAggregateRoot a2 = TestDataGenerator.buildAutoMappedVoAggregateMax();
         a2.setEntities(List.of(AutoMappedVoEntity.builder()
-            .setId(new AutoMappedVoEntityId(22L))
-            .setText("Added")
-            .setRootId(a.getId())
+            .id(new AutoMappedVoEntityId(22L))
+            .text("Added")
+            .rootId(a.getId())
             .build()));
         var changes = Entities.detectChanges(a, a2, true);
         assertThat(changes.size()).isEqualTo(1);

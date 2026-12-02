@@ -3,7 +3,7 @@
 The DLC plugins provide several functions to integrate DLC in the build phase:
 - creating domain diagrams of the build domain classes within the bounded contexts
 - exporting a JSON domain model
-- uploading the domain model based on the current implementation to a DLC Domain Viewer instance (not available for now)
+- uploading the domain model based on the current implementation to a [DLC Diagram Viewer](https://github.com/esentri/diagram-viewer) instance
 
 ## General prerequisites
 To create class diagram images as SVG the plugins we use a Kroki Docker container, 
@@ -19,12 +19,12 @@ The plugin is able to create class diagrams in various formats of your implement
 An example configuration in your project could look like the following:
 ```groovy
 plugins {
-    id 'io.domainlifecycles.dlc-gradle-plugin' version '3.5.0'
+    id 'io.domainlifecycles.dlc-gradle-plugin' version '3.5.1'
 }
 
 dlcGradlePlugin {
     diagram {
-        fileOutputDir = layout.buildDirectory
+        fileOutputDir = layout.buildDirectory.dir("dlc")
         diagrams {
             diagramNomnoml {
                 domainModelPackages = ["io.domainlifecycles.test"]
@@ -46,11 +46,17 @@ You need to specify an output directory, where your file will be saved to with `
 Below that you can specify as many diagram configurations as you want, with different formats and specifications
 and even different packages which should be used to read the model with `domainModelPackages`.
 
+Use a directory of its own for `fileOutputDir`, e.g. `layout.buildDirectory.dir("dlc")`, not the build directory
+itself: Gradle treats the whole directory as output of the task. Set to `layout.buildDirectory`, it contains the
+outputs of other tasks (e.g. `build/classes`), so running `createDiagram` together with other tasks like
+`./gradlew build createDiagram` fails Gradle's task validation ("uses this output of task ':createDiagram' without
+declaring an explicit or implicit dependency").
+
 The specified DomainModel must be complete an self-contained. All classes that the model consists of must be defined within the `domainModelPackages`.
 To render only a specific part of the model, use the `explicitlyIncludedPackages`configuration option.
 
 Currently the DLC Gradle plugin is only published to Maven Central without a gradle plugin marker artifact. 
-To use it, you have to specify a special resolution strategy:
+To use it, you have to specify a special resolution strategy in your `settings.gradle`:
 ```groovy
 pluginManagement {
 
@@ -61,7 +67,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "io.domainlifecycles.dlc-gradle-plugin") {
-                useModule("io.domainlifecycles:dlc-gradle-plugin:3.5.0")
+                useModule("io.domainlifecycles:dlc-gradle-plugin:3.5.1")
             }
         }
     }
@@ -94,25 +100,58 @@ An example configuration in your project could look like the following:
 ```groovy
 dlcGradlePlugin {
     serializeMirror {
-        fileOutputDir = layout.buildDirectory
-        serializations{
-            [
-                serial {
-                    fileName = "model"
-                    domainModelPackages = ["io.domainlifecycles.test"]
-                }
-            ]
+        serializations {
+            serial {
+                domainModelPackages = ["io.domainlifecycles.test"]
+            }
         }
     }
 }
 ```
-Similar to the diagram configuration above, you need to specify where your JSON file should be saved to and its name,
-and finally, the packages where the model should be read from.
-However, you can leave the `fileOutputDir` and/or the `fileName` empty. The file will then be saved to the default path
-`src/main/resources/META-INF/dlc/mirror.json`.
+Each entry within `serializations` needs a name of its own (`serial` above), which you can choose freely, and the
+packages the model should be read from (`domainModelPackages`). Optionally, you can specify the name of the JSON file
+(`fileName`, including the file extension, default `mirror.json`). Several entries create several JSON files.
 
-The specified DomainModel must be complete and self-contained. 
+The specified DomainModel must be complete and self-contained.
 All classes that the model consists of must be defined within the `domainModelPackages`.
+
+#### Packaging the mirror with your application
+As soon as at least one serialization is configured, `serializeMirror` is part of the build (e.g. `./gradlew build`):
+it runs after the compilation and writes the JSON file to `build/generated/dlc/mirror/META-INF/dlc`. This directory
+is added to the output of the main source set, so the file is packaged as `META-INF/dlc/mirror.json` into the jar
+(or Spring Boot's `bootJar`), and it is available on the classpath of your tests. The file always reflects the
+current domain classes, and nothing is generated into `src`. Without any serialization configured, `serializeMirror`
+is not part of the build. To skip it, set the Gradle property `dlc.serializeMirror.skip`, e.g.
+`./gradlew build -Pdlc.serializeMirror.skip`.
+
+At runtime, DLC's Spring Boot autoconfiguration reads `META-INF/dlc/mirror.json` from the classpath, so keep the
+default `fileName` for the mirror read at runtime. But the configured base packages take precedence: if
+`dlcMirrorBasePackages` (`@EnableDlc`) or `dlc.features.mirror.base-packages` is set, the mirror is built by reflection
+at application start, and the JSON file is ignored. Without a mirror serialization configured (and without the JSON
+file), the base packages are required. See the
+[Domain Autoconfig](../dlc-spring-boot-autoconfig/readme.md#1-domain-autoconfig-dlcdomainautoconfiguration) for details.
+
+`serializeMirror` covers the project the plugin is applied to: its own classes and its classpath (including the
+projects it depends on). It does not aggregate the subprojects like `createDiagram` does. In a multi-project build,
+apply the plugin to the project whose artifact should contain the mirror, typically your application project,
+which depends on all domain projects. Don't configure serializations in several projects ending up on the same
+classpath: only the first `META-INF/dlc/mirror.json` found is read at runtime (the autoconfiguration logs a warning
+if it finds more than one).
+
+If you want to write the JSON file somewhere else, e.g. to commit it, set `fileOutputDir`:
+```groovy
+dlcGradlePlugin {
+    serializeMirror {
+        fileOutputDir = layout.projectDirectory.dir("src/main/resources/META-INF/dlc")
+        serializations {
+            serial {
+                domainModelPackages = ["io.domainlifecycles.test"]
+            }
+        }
+    }
+}
+```
+With a custom `fileOutputDir`, `serializeMirror` is not part of the build, but only runs when called explicitly.
 
 #### Run
 ```bash
@@ -120,11 +159,11 @@ gradle serializeMirror
 ```
 
 ### Diagram-Viewer Integration 
-If you have an instance of the Diagram-Viewer app running, whether it be on your local machine or on a hosted platform,
+If you have an instance of the [Diagram-Viewer](https://github.com/esentri/diagram-viewer) app running, whether it be on your local machine or on a hosted platform,
 you are able to quickly create new or update existing projects, without the need to upload a packaged archive file of
 your project in the UI.
 
-ATTENTION: The diagram viewer is released soon! Not available for now!
+The Diagram-Viewer is open source and available on GitHub: [esentri/diagram-viewer](https://github.com/esentri/diagram-viewer).
 
 #### Configuration
 An example configuration in your project could look like the following:
@@ -195,11 +234,18 @@ packages is not found, the same as if it were simply missing from the classpath.
 gradle domainModelUpload
 ```
 
-### Troubleshooting
+### Supported Gradle versions
 
-#### Jackson
-If you get an error message while compiling one of the needed projects regarding Jackson,
-try to alter your used Gradle Daemon version. Full support is provided for version **8.10.1**.
+The DLC Gradle plugin requires **Gradle 8.7 or newer**. It is tested with Gradle 8.7, 8.8, 8.9, 8.10.2, 8.12,
+8.14.3, 9.0.0 and 9.8.0 (on Java 17).
+
+Older Gradle versions fail while applying the plugin, e.g.:
+- Gradle 7.x and 8.0: `Failed to create Jar file ... jackson-core-3.x.jar`, caused by
+  `Unsupported class file major version 65` - these Gradle versions cannot process the Java 21 classes contained
+  in Jackson 3, which the plugin depends on.
+- Gradle 8.5 and 8.6: `Could not create an instance of type
+  io.domainlifecycles.plugin.extensions.SerializationConfigurationExtension`, caused by a
+  `GenericSignatureFormatError`.
 
 ## DLC-Maven-Plugin
 
@@ -214,7 +260,7 @@ An example configuration in your project's build plugins could look like the fol
         <plugin>
             <groupId>io.domainlifecycles</groupId>
             <artifactId>dlc-maven-plugin</artifactId>
-            <version>3.5.0</version>
+            <version>3.5.1</version>
             <executions>
                 <execution>
                     <id>createDiagramNomnoml</id>
@@ -263,7 +309,8 @@ If you create a Nomnoml file, you can use https://www.nomnoml.com/ to create a d
 or you try the built in plugin function, that spins up a Docker container to convert nomnoml to SVG.
 
 #### Run
-Depending on the Maven phase you specified:
+The goal runs as part of the Maven phase the execution is bound to (`compile` above), e.g. with `mvn compile`.
+To run it on its own, call the goal together with the id of the execution holding its configuration:
 ```bash
 mvn dlc:createDiagram@createDiagramNomnoml
 ```
@@ -279,21 +326,18 @@ An example configuration in your project could look like the following:
         <plugin>
             <groupId>io.domainlifecycles</groupId>
             <artifactId>dlc-maven-plugin</artifactId>
-            <version>3.5.0</version>
+            <version>3.5.1</version>
             <executions>
                 <execution>
                     <id>serializeMirror</id>
-                    <phase>compile</phase>
                     <goals>
                         <goal>serializeMirror</goal>
                     </goals>
                     <configuration>
-                        <fileOutputDir>target</fileOutputDir>
                         <serializations>
                             <serialization>
-                                <fileName>model</fileName>
                                 <domainModelPackages>
-                                    <contextPackage>io.domainlifecycles.test</contextPackage>
+                                    <domainModelPackage>io.domainlifecycles.test</domainModelPackage>
                                 </domainModelPackages>
                             </serialization>
                         </serializations>
@@ -304,23 +348,66 @@ An example configuration in your project could look like the following:
     </plugins>
 </build>
 ```
-Similar to the diagram configuration above, you need to specify where your JSON file should be saved to and its name,
-and finally, the packages where the model should be read from.
-However, you can leave the `fileOutputDir` and/or the `fileName` empty. The file will then be saved to the default path
-`src/main/resources/META-INF/dlc/mirror.json`.
+Each `serialization` needs the packages the model should be read from (`domainModelPackages`). Optionally, you can
+specify the name of the JSON file (`fileName`, including the file extension, default `mirror.json`). Several
+entries create several JSON files.
+
+The specified DomainModel must be complete and self-contained.
+All classes that the model consists of must be defined within the `domainModelPackages`.
+
+#### Packaging the mirror with your application
+The goal is bound to the phase `process-classes` by default: it runs after the compilation, before the tests and the
+packaging, and writes the JSON file to `target/classes/META-INF/dlc`. So the file is packaged as
+`META-INF/dlc/mirror.json` into the jar (or the Spring Boot jar), and it is available on the classpath of your tests.
+The file always reflects the current domain classes, and nothing is generated into `src`. As usual with Maven, the
+goal only runs as part of the build if an execution is configured. To skip it, set the property
+`dlc.serializeMirror.skip`, e.g. `mvn package -Ddlc.serializeMirror.skip`.
+
+At runtime, DLC's Spring Boot autoconfiguration reads `META-INF/dlc/mirror.json` from the classpath, so keep the
+default `fileName` for the mirror read at runtime. But the configured base packages take precedence: if
+`dlcMirrorBasePackages` (`@EnableDlc`) or `dlc.features.mirror.base-packages` is set, the mirror is built by reflection
+at application start, and the JSON file is ignored. Without a mirror serialization configured (and without the JSON
+file), the base packages are required. See the
+[Domain Autoconfig](../dlc-spring-boot-autoconfig/readme.md#1-domain-autoconfig-dlcdomainautoconfiguration) for details.
+
+The goal covers the module it is executed in: its own classes and its classpath (including the reactor modules it
+depends on). It does not aggregate the reactor like `createDiagram` does. In a multi-module build, configure the
+execution in the module whose artifact should contain the mirror, typically your application module, which depends
+on all domain modules (if you define the plugin in a parent POM, put it into `pluginManagement` and declare the
+execution in that module only). Don't configure the execution in several modules ending up on the same classpath:
+only the first `META-INF/dlc/mirror.json` found is read at runtime (the autoconfiguration logs a warning if it finds
+more than one).
+
+If you want to write the JSON file somewhere else, e.g. to commit it, set `fileOutputDir` (relative paths are resolved
+against the module's base directory), and run the goal explicitly instead of binding it to a phase:
+```xml
+<execution>
+    <id>serializeMirror</id>
+    <phase>none</phase>
+    <goals>
+        <goal>serializeMirror</goal>
+    </goals>
+    <configuration>
+        <fileOutputDir>src/main/resources/META-INF/dlc</fileOutputDir>
+        <!-- serializations as above -->
+    </configuration>
+</execution>
+```
 
 #### Run
-Depending on the the plugin execution specified above:
+The goal runs as part of the build, e.g. with `mvn package`, as it is bound to the phase `process-classes` by default.
+To run it on its own, call the goal together with the id of the execution holding its configuration (the classes
+have to be compiled before):
 ```bash
-mvn dlc:renderJson@renderJson
+mvn compile dlc:serializeMirror@serializeMirror
 ```
 
 ### Diagram-Viewer Integration
-If you have an instance of the Diagram-Viewer app running, whether it be on your local machine or on a hosted platform,
+If you have an instance of the [Diagram-Viewer](https://github.com/esentri/diagram-viewer) app running, whether it be on your local machine or on a hosted platform,
 you are able to quickly create new or update existing projects, without the need to upload a packaged archive file of
 your project in the UI.
 
-ATTENTION: The diagram viewer is released soon! Not available for now!
+The Diagram-Viewer is open source and available on GitHub: [esentri/diagram-viewer](https://github.com/esentri/diagram-viewer).
 
 #### Configuration
 An example configuration in your project could look like the following:
@@ -330,28 +417,28 @@ An example configuration in your project could look like the following:
         <plugin>
             <groupId>io.domainlifecycles</groupId>
             <artifactId>dlc-maven-plugin</artifactId>
-            <version>3.5.0</version>
+            <version>3.5.1</version>
             <executions>
                 <execution>
                     <id>upload</id>
                     <phase>compile</phase>
                     <goals>
-                        <goal>domainModelUpload</goal>
+                        <goal>uploadDomainModel</goal>
                     </goals>
                     <configuration>
-                    <domainModelPackages>
-                        <domainModelPackage>io.domainlifecycles.test</domainModelPackage>
-                    </domainModelPackages>
-                    <diagramViewerBaseUrl>http://localhost:8090</diagramViewerBaseUrl>
-                    <apiKey>YOUR-API-KEY</apiKey>
-                    <projectName>test-project</projectName>
-                    <runStaticAnalysis>true</runStaticAnalysis>
-                    <streamUpload>false</streamUpload>
-                    <staticAnalysisCacheSize>5000</staticAnalysisCacheSize>
-                    <staticAnalysisPackages>
-                        <staticAnalysisPackage>io.domainlifecycles.test</staticAnalysisPackage>
-                    </staticAnalysisPackages>
-                    <uploadRequestTimeoutMinutes>5</uploadRequestTimeoutMinutes>
+                        <domainModelPackages>
+                            <domainModelPackage>io.domainlifecycles.test</domainModelPackage>
+                        </domainModelPackages>
+                        <diagramViewerBaseUrl>http://localhost:8090</diagramViewerBaseUrl>
+                        <apiKey>YOUR-API-KEY</apiKey>
+                        <projectName>test-project</projectName>
+                        <runStaticAnalysis>true</runStaticAnalysis>
+                        <streamUpload>false</streamUpload>
+                        <staticAnalysisCacheSize>5000</staticAnalysisCacheSize>
+                        <staticAnalysisPackages>
+                            <staticAnalysisPackage>io.domainlifecycles.test</staticAnalysisPackage>
+                        </staticAnalysisPackages>
+                        <uploadRequestTimeoutMinutes>5</uploadRequestTimeoutMinutes>
                     </configuration>
                 </execution>
             </executions>
@@ -407,6 +494,8 @@ your domain's repository/outbound-service interfaces - a concrete implementation
 packages is not found, the same as if it were simply missing from the classpath.
 
 #### Run
+The goal runs as part of the Maven phase the execution is bound to (`compile` above), e.g. with `mvn compile`.
+To run it on its own, call the goal together with the id of the execution holding its configuration:
 ```bash
 mvn dlc:uploadDomainModel@upload
 ```
@@ -484,7 +573,7 @@ Supported Diagram configuration options are
 - showNonDomainClasses: boolean, default true (classes not implementing any domain marker interface are drawn too, but only when they have a relationship - in either direction - to a service kind)
 - showNonDomainClassFields: boolean, default false
 - showNonDomainClassMethods: boolean, default true
-- maxInlinedValueObjectFields: int, default 2 (value objects with at most this many fields are shown inline, as field of the class referencing them, instead of as class of their own connected by a composition; a field holding a value object shown inline counts as one field, 0 inlines none)
+- maxInlinedValueObjectFields: int, default 2 (value objects with at most this many fields are shown inline, as field of the class referencing them, instead of as class of their own connected by a composition; a field holding a value object shown inline counts as one field, a collection of value objects is never shown inline, 0 inlines none)
 - callApplicationServiceDriver: boolean, default false
 - fieldBlacklist: field names to be excluded in field list, default "concurrencyVersion"  
 - methodBlacklist: method names to be excluded in field list, default "builder", "validate", "concurrencyVersion", "id", "findResultById", "publish", "increaseVersion", "equals", "hashCode", "toString"
@@ -573,7 +662,7 @@ Gradle example, restricted to the flow of the `PlaceOrder` domain command:
 ```groovy
 dlcGradlePlugin {
     diagram {
-        fileOutputDir = layout.buildDirectory
+        fileOutputDir = layout.buildDirectory.dir("dlc")
         staticAnalysisCacheSize = 5000
         diagrams {
             placeOrderFlow {
@@ -613,7 +702,7 @@ Gradle example, restricted to the entry channels into the `OrderService` domain 
 ```groovy
 dlcGradlePlugin {
     diagram {
-        fileOutputDir = layout.buildDirectory
+        fileOutputDir = layout.buildDirectory.dir("dlc")
         diagrams {
             orderServiceEntryPoints {
                 domainModelPackages = ["io.domainlifecycles.test"]

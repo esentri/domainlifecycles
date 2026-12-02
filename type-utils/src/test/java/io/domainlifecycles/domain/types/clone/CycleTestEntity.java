@@ -18,7 +18,7 @@ public class CycleTestEntity extends EntityBase<CycleTestEntityId> {
     private CycleTestEntityId id;
     private Optional<CycleTestEntity> self;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public CycleTestEntity(CycleTestEntityId id, long concurrencyVersion, CycleTestEntity self) {
         super(concurrencyVersion);
         this.id = id;

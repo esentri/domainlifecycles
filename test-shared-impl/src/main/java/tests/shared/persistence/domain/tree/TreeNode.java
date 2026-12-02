@@ -50,7 +50,7 @@ public class TreeNode extends EntityBase<TreeNodeId> {
 
     private List<TreeNode> childNodes;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TreeNode(TreeNodeId id,
                     TreeRootId rootId,
                     TreeNodeId parentNodeId,

@@ -41,7 +41,7 @@ public class TestRootOneToMany extends AggregateRootBase<TestRootOneToManyId> {
     private String name;
     private List<TestEntityOneToMany> testEntityOneToManyList;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootOneToMany(TestRootOneToManyId id,
                              long concurrencyVersion,
                              String name,

@@ -20,17 +20,17 @@ public class VehicleRecordMapper extends AbstractRecordMapper<VehicleRecord, Veh
         VehicleRecord vehicleRecord = record.into(Tables.VEHICLE);
         if (Bike.class.getSimpleName().equals(vehicleRecord.getType())) {
             return new InnerClassDomainObjectBuilder(Bike.builder()
-                .setId(new VehicleId(vehicleRecord.getId()))
-                .setGears(vehicleRecord.getGears().intValue())
-                .setLengthCm(vehicleRecord.getLengthCm())
-                .setConcurrencyVersion(vehicleRecord.getConcurrencyVersion()));
+                .id(new VehicleId(vehicleRecord.getId()))
+                .gears(vehicleRecord.getGears().intValue())
+                .lengthCm(vehicleRecord.getLengthCm())
+                .concurrencyVersion(vehicleRecord.getConcurrencyVersion()));
         }
         if (Car.class.getSimpleName().equals(vehicleRecord.getType())) {
             return new InnerClassDomainObjectBuilder(Car.builder()
-                .setId(new VehicleId(vehicleRecord.getId()))
-                .setBrand(Car.Brand.valueOf(vehicleRecord.getBrand()))
-                .setLengthCm(vehicleRecord.getLengthCm())
-                .setConcurrencyVersion(vehicleRecord.getConcurrencyVersion()));
+                .id(new VehicleId(vehicleRecord.getId()))
+                .brand(Car.Brand.valueOf(vehicleRecord.getBrand()))
+                .lengthCm(vehicleRecord.getLengthCm())
+                .concurrencyVersion(vehicleRecord.getConcurrencyVersion()));
         }
         throw new IllegalStateException("Vehicles are only Cars or Bikes!");
 

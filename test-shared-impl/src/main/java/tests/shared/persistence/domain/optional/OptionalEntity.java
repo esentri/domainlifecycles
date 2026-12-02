@@ -47,7 +47,7 @@ public class OptionalEntity extends EntityBase<OptionalEntityId> {
     private List<MyComplexValueObject> complexValueObjectList;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public OptionalEntity(OptionalEntityId id,
                           long concurrencyVersion,
                           String mandatoryText,

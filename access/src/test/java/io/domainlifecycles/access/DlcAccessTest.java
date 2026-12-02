@@ -65,9 +65,9 @@ class DlcAccessTest {
     void testNewAccessorOk() {
 
         Car car = Car.builder()
-            .setId(new VehicleId(1L))
-            .setBrand(Brand.AUDI)
-            .setLengthCm(390)
+            .id(new VehicleId(1L))
+            .brand(Brand.AUDI)
+            .lengthCm(390)
             .build();
 
         DynamicDomainObjectAccessor accessor = DlcAccess.accessorFor(car);

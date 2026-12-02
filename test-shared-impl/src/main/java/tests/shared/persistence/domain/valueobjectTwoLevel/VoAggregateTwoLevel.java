@@ -40,7 +40,7 @@ public class VoAggregateTwoLevel extends AggregateRootBase<VoAggregateTwoLevelId
     private VoLevelOne levelOne;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public VoAggregateTwoLevel(VoAggregateTwoLevelId id,
                                long concurrencyVersion,
                                VoLevelOne levelOne

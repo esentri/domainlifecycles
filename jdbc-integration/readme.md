@@ -115,7 +115,7 @@ connection provider and dialect) per database.
 
 ```Groovy
 dependencies {
-    implementation 'io.domainlifecycles:jdbc-integration:3.5.0'
+    implementation 'io.domainlifecycles:jdbc-integration:3.5.1'
 }
 ```
 
@@ -123,7 +123,7 @@ dependencies {
 <dependency>
     <groupId>io.domainlifecycles</groupId>
     <artifactId>jdbc-integration</artifactId>
-    <version>3.5.0</version>
+    <version>3.5.1</version>
 </dependency>
 ```
 
@@ -308,15 +308,33 @@ their `SELECT` via `JdbcDialect.selectByColumnSql(...)` (see [dialects](#dialect
 passed to `selectWithSql`/`selectOne` directly is, by definition, already fully written by the caller and is
 not touched.
 
-A typical custom `findAll`-style query, resolving the resulting rows into full Aggregates via the fetcher:
+A typical custom `findAll`-style query, resolving the resulting rows into full Aggregates via the fetcher.
+`JdbcAggregateRepository` does not expose the connection provider or the schema metadata to subclasses, so the
+repository reads them off the injected `JdbcDomainPersistenceProvider` itself:
 
 ```Java
-public Stream<Order> findAllOrders() {
-    var fetcher = getFetcher();
-    var table = schemaMetadata.table("ORDER");
-    var records = JdbcRecordMapper.selectWithSql(connectionProvider, table, "SELECT * FROM " + table.qualifiedName());
-    return records.stream()
-        .map(record -> fetcher.fetchDeep(record).resultValue().get());
+@Component
+public class OrderRepository extends JdbcAggregateRepository<Order, OrderId> {
+
+    private final JdbcDomainPersistenceProvider jdbcDomainPersistenceProvider;
+    private final JdbcConnectionProvider connectionProvider;
+    private final JdbcSchemaMetadata schemaMetadata;
+
+    public OrderRepository(JdbcDomainPersistenceProvider jdbcDomainPersistenceProvider,
+                           PersistenceEventPublisher persistenceEventPublisher) {
+        super(Order.class, jdbcDomainPersistenceProvider, persistenceEventPublisher);
+        this.jdbcDomainPersistenceProvider = jdbcDomainPersistenceProvider;
+        this.connectionProvider = jdbcDomainPersistenceProvider.connectionProvider;
+        this.schemaMetadata = jdbcDomainPersistenceProvider.schemaMetadata;
+    }
+
+    public Stream<Order> findAllOrders() {
+        var fetcher = getFetcher();
+        var table = schemaMetadata.table("ORDER");
+        var records = JdbcRecordMapper.selectWithSql(connectionProvider, table, "SELECT * FROM " + table.qualifiedName());
+        return records.stream()
+            .map(record -> fetcher.fetchDeep(record).resultValue().get());
+    }
 }
 ```
 
@@ -327,20 +345,26 @@ difference is that a `RecordProvider<JdbcRecord, JdbcRecord>` operates on the ge
 sides, rather than on two distinct generated record types. Extending
 `io.domainlifecycles.jdbc.imp.JdbcRecordProvider` instead of implementing `RecordProvider<JdbcRecord,
 JdbcRecord>` directly gives access to the same `JdbcRecordMapper`-backed helpers as `protected` instance
-methods, so only `provide(JdbcRecord)`/`provideCollection(JdbcRecord)` need to be written:
+methods, so only `provide(JdbcRecord)`/`provideCollection(JdbcRecord)` need to be written. Within the
+`OrderRepository` shown above, using a dedicated fetcher instance, so the record provider does not affect the
+repository's default fetcher returned by `getFetcher()`:
 
 ```Java
-var itemTable = schemaMetadata.table("ORDER_ITEM");
-fetcher.withRecordProvider(
-    new JdbcRecordProvider(jdbcDomainPersistenceProvider) {
-        @Override
-        public Collection<JdbcRecord> provideCollection(JdbcRecord parentRecord) {
-            return selectByColumn(itemTable, "ORDER_ID", parentRecord.get("ID"));
-        }
-    },
-    Order.class,
-    OrderItem.class,
-    List.of("orderItems"));
+public Optional<Order> findOrderWithItems(OrderId id) {
+    var fetcher = new JdbcAggregateFetcher<Order, OrderId>(Order.class, jdbcDomainPersistenceProvider);
+    var itemTable = schemaMetadata.table("ORDER_ITEM");
+    fetcher.withRecordProvider(
+        new JdbcRecordProvider(jdbcDomainPersistenceProvider) {
+            @Override
+            public Collection<JdbcRecord> provideCollection(JdbcRecord parentRecord) {
+                return selectByColumn(itemTable, "ORDER_ID", parentRecord.get("ID"));
+            }
+        },
+        Order.class,
+        OrderItem.class,
+        List.of("orderItems"));
+    return fetcher.fetchDeep(id).resultValue();
+}
 ```
 
 <a name="or-mapping"></a>
@@ -388,10 +412,10 @@ public class VehicleJdbcRecordMapper extends AbstractRecordMapper<JdbcRecord, Ve
         }
         if (Bike.class.getSimpleName().equals(record.get("TYPE"))) {
             return new InnerClassDomainObjectBuilder(Bike.builder()
-                .setId(new VehicleId((Long) record.get("ID")))
-                .setGears((Integer) record.get("GEARS"))
-                .setLengthCm((Integer) record.get("LENGTH_CM"))
-                .setConcurrencyVersion((Long) record.get("CONCURRENCY_VERSION")), domainMirror);
+                .id(new VehicleId((Long) record.get("ID")))
+                .gears((Integer) record.get("GEARS"))
+                .lengthCm((Integer) record.get("LENGTH_CM"))
+                .concurrencyVersion((Long) record.get("CONCURRENCY_VERSION")), domainMirror);
         }
         // ... Car case ...
         throw new IllegalStateException("Vehicles are only Cars or Bikes!");
@@ -460,7 +484,8 @@ obtains the next value via the configured `JdbcDialect`:
 
 - A `UUID`-valued `Identity` is generated in memory, without a database round-trip.
 - Any other `Identity` value is generated from a database sequence named after the identity type's simple
-  name in snake case, e.g. `OrderId` &rarr; sequence `ORDER_ID_SEQ`.
+  name in snake case, e.g. `OrderId` &rarr; sequence `ORDER_ID_SEQ`. An identity declared as an inner class is
+  prefixed with its enclosing class(es): `Order.Id` &rarr; `ORDER_ID_SEQ`, `Order.OrderId` &rarr; `ORDER_ORDER_ID_SEQ`.
 - The technical, non-domain-visible primary key of a "record mapped" ValueObject table is generated from a
   sequence named after the table, e.g. table `ACTION_CODE` &rarr; sequence `ACTION_CODE_SEQ` - see
   [DLC Persistence - record mapped ValueObjects](../persistence/readme.md#record-mapped-valueobjects).

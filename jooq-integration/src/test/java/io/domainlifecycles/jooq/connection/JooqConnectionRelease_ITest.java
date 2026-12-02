@@ -32,6 +32,7 @@ import io.domainlifecycles.jooq.persistence.BaseDLCTestPersistenceConfiguration;
 import io.domainlifecycles.jooq.persistence.tests.simple.SimpleAggregateRootRepository;
 import io.domainlifecycles.persistence.cache.AggregateCacheSupport;
 import io.domainlifecycles.persistence.cache.ThreadBoundTransactionCacheProvider;
+import io.domainlifecycles.persistence.exception.DLCOptimisticLockingException;
 import io.domainlifecycles.persistence.spring.cache.SpringTransactionCacheProvider;
 import org.jooq.Configuration;
 import org.jooq.DSLContext;
@@ -87,7 +88,7 @@ class JooqConnectionRelease_ITest {
 
     private static TestRootSimple newRoot(DSLContext dslContext) {
         var id = (TestRootSimpleId) new JooqEntityIdentityProvider(dslContext).provideFor(TestRootSimple.class.getName());
-        return TestRootSimple.builder().setId(id).setName("ConnectionRelease").build();
+        return TestRootSimple.builder().id(id).name("ConnectionRelease").build();
     }
 
     /**
@@ -406,7 +407,7 @@ class JooqConnectionRelease_ITest {
 
                 outerRoot.setName("Outer");
                 repository(dslContext, provider).update(outerRoot);
-            })).as("optimistic locking conflict").isInstanceOf(RuntimeException.class);
+            })).as("optimistic locking conflict").isInstanceOf(DLCOptimisticLockingException.class);
 
             assertThat(nameOf(dslContext, provider, id)).isEqualTo("CommittedInner");
             assertThat(dataSource.openConnections()).isZero();

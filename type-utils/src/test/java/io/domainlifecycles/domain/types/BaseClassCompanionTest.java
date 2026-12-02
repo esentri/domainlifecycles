@@ -85,7 +85,7 @@ public class BaseClassCompanionTest {
 
     @Test
     public void testStringValueObject() {
-        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().setValue(BigDecimal.TEN).build();
+        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().value(BigDecimal.TEN).build();
         Assertions.assertThat(a.toString()).isEqualTo(
             ConverterBigDecimalVo.class.getName() + "@" + System.identityHashCode(a) + "(value=10)");
     }
@@ -110,32 +110,32 @@ public class BaseClassCompanionTest {
 
     @Test
     public void testEqualsValueObject() {
-        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().setValue(BigDecimal.ONE).build();
-        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().setValue(BigDecimal.ONE).build();
+        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().value(BigDecimal.ONE).build();
+        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().value(BigDecimal.ONE).build();
         Assertions.assertThat(a != a2).isTrue();
         Assertions.assertThat(a).isEqualTo(a2);
     }
 
     @Test
     public void testNotEqualsValueObject() {
-        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().setValue(BigDecimal.ONE).build();
-        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().setValue(BigDecimal.TEN).build();
+        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().value(BigDecimal.ONE).build();
+        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().value(BigDecimal.TEN).build();
         Assertions.assertThat(a != a2).isTrue();
         Assertions.assertThat(a).isNotEqualTo(a2);
     }
 
     @Test
     public void testHashcodeValueObject() {
-        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().setValue(BigDecimal.TEN).build();
-        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().setValue(BigDecimal.TEN).build();
+        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().value(BigDecimal.TEN).build();
+        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().value(BigDecimal.TEN).build();
         Assertions.assertThat(a != a2).isTrue();
         Assertions.assertThat(a.hashCode()).isEqualTo(a2.hashCode());
     }
 
     @Test
     public void testNotEqualsHashCodeValueObject() {
-        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().setValue(BigDecimal.TEN).build();
-        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().setValue(BigDecimal.ONE).build();
+        ConverterBigDecimalVo a = ConverterBigDecimalVo.builder().value(BigDecimal.TEN).build();
+        ConverterBigDecimalVo a2 = ConverterBigDecimalVo.builder().value(BigDecimal.ONE).build();
         Assertions.assertThat(a != a2).isTrue();
         Assertions.assertThat(a.hashCode()).isNotEqualTo(a2.hashCode());
     }
@@ -200,7 +200,7 @@ public class BaseClassCompanionTest {
     public void testNotEqualsAutoMappedComplexVo() {
         AutoMappedVoAggregateRoot a = TestDataGenerator.buildAutoMappedVoAggregateMax();
         AutoMappedComplexVo c1 = a.getMyComplexVo();
-        AutoMappedComplexVo c2 = AutoMappedComplexVo.builder().setValueA("A1NEW").build();
+        AutoMappedComplexVo c2 = AutoMappedComplexVo.builder().valueA("A1NEW").build();
 
         Assertions.assertThat(c1 != c2).isTrue();
         Assertions.assertThat(c1).isNotEqualTo(c2);
@@ -210,7 +210,7 @@ public class BaseClassCompanionTest {
     public void testNotEqualsHashcodeAutoMappedComplexVo() {
         AutoMappedVoAggregateRoot a = TestDataGenerator.buildAutoMappedVoAggregateMax();
         AutoMappedComplexVo c1 = a.getMyComplexVo();
-        AutoMappedComplexVo c2 = AutoMappedComplexVo.builder().setValueA("A1NEW").build();
+        AutoMappedComplexVo c2 = AutoMappedComplexVo.builder().valueA("A1NEW").build();
 
         Assertions.assertThat(c1 != c2).isTrue();
         Assertions.assertThat(c1.hashCode()).isNotEqualTo(c2.hashCode());
@@ -220,21 +220,21 @@ public class BaseClassCompanionTest {
     public void testEqualsAutoMappedVoOneToManyEntity2() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build()
             ))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build()
             ))
             .build();
@@ -247,21 +247,21 @@ public class BaseClassCompanionTest {
     public void testEqualsHashcodeAutoMappedVoOneToManyEntity() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build()
             ))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build()
             ))
             .build();
@@ -274,21 +274,21 @@ public class BaseClassCompanionTest {
     public void testNotEqualsAutoMappedVoOneToManyEntityLowerLevelDiff() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build()
             ))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel2")
+                    .value("VoLowerLevel2")
                     .build()
             ))
             .build();
@@ -301,21 +301,21 @@ public class BaseClassCompanionTest {
     public void testNotEqualsHashcodeAutoMappedVoOneToManyEntityLowerLevelDiff() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build()
             ))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel2")
+                    .value("VoLowerLevel2")
                     .build()
             ))
             .build();
@@ -328,23 +328,23 @@ public class BaseClassCompanionTest {
     public void testNotEqualsAutoMappedVoOneToManyEntityLowerAdd() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(AutoMappedVoOneToManyEntity2
+            .value("Value")
+            .oneToManySet(Set.of(AutoMappedVoOneToManyEntity2
                 .builder()
-                .setValue("VoLowerLevel")
+                .value("VoLowerLevel")
                 .build()))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build(),
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel2")
+                    .value("VoLowerLevel2")
                     .build()
             ))
             .build();
@@ -357,23 +357,23 @@ public class BaseClassCompanionTest {
     public void testNotEqualsHashcodeAutoMappedVoOneToManyEntityLowerAdd() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(AutoMappedVoOneToManyEntity2
+            .value("Value")
+            .oneToManySet(Set.of(AutoMappedVoOneToManyEntity2
                 .builder()
-                .setValue("VoLowerLevel")
+                .value("VoLowerLevel")
                 .build()))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel")
+                    .value("VoLowerLevel")
                     .build(),
                 AutoMappedVoOneToManyEntity2
                     .builder()
-                    .setValue("VoLowerLevel2")
+                    .value("VoLowerLevel2")
                     .build()
             ))
             .build();
@@ -386,16 +386,16 @@ public class BaseClassCompanionTest {
     public void testNotEqualsAutoMappedVoOneToManyEntityLowerLess() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(AutoMappedVoOneToManyEntity2
+            .value("Value")
+            .oneToManySet(Set.of(AutoMappedVoOneToManyEntity2
                 .builder()
-                .setValue("VoLowerLevel")
+                .value("VoLowerLevel")
                 .build()))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(new HashSet<>())
+            .value("Value")
+            .oneToManySet(new HashSet<>())
             .build();
 
         Assertions.assertThat(vo1 != vo2).isTrue();
@@ -406,16 +406,16 @@ public class BaseClassCompanionTest {
     public void testNotEqualsHashcodeAutoMappedVoOneToManyEntityLowerLess() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(AutoMappedVoOneToManyEntity2
+            .value("Value")
+            .oneToManySet(Set.of(AutoMappedVoOneToManyEntity2
                 .builder()
-                .setValue("VoLowerLevel")
+                .value("VoLowerLevel")
                 .build()))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(new HashSet<>())
+            .value("Value")
+            .oneToManySet(new HashSet<>())
             .build();
 
         Assertions.assertThat(vo1 != vo2).isTrue();
@@ -426,15 +426,15 @@ public class BaseClassCompanionTest {
     public void testNotEqualsAutoMappedVoOneToManyEntityLowerNull() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(AutoMappedVoOneToManyEntity2
+            .value("Value")
+            .oneToManySet(Set.of(AutoMappedVoOneToManyEntity2
                 .builder()
-                .setValue("VoLowerLevel")
+                .value("VoLowerLevel")
                 .build()))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
+            .value("Value")
             .build();
 
         Assertions.assertThat(vo1 != vo2).isTrue();
@@ -445,17 +445,17 @@ public class BaseClassCompanionTest {
     public void testNotEqualsHashcodeAutoMappedVoOneToManyEntityLowerNull() {
         AutoMappedVoOneToManyEntity vo1 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(
+            .value("Value")
+            .oneToManySet(
                 Set.of(
                     AutoMappedVoOneToManyEntity2
                         .builder()
-                        .setValue("VoLowerLevel")
+                        .value("VoLowerLevel")
                         .build()))
             .build();
         AutoMappedVoOneToManyEntity vo2 = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
+            .value("Value")
             .build();
 
         Assertions.assertThat(vo1 != vo2).isTrue();
@@ -466,18 +466,18 @@ public class BaseClassCompanionTest {
     public void testToStringAutoMappedVoOneToManyEntityLowerAdd() {
         AutoMappedVoOneToManyEntity2 lowerVo1 = AutoMappedVoOneToManyEntity2
             .builder()
-            .setValue("VoLowerLevel")
+            .value("VoLowerLevel")
             .build();
 
         AutoMappedVoOneToManyEntity2 lowerVo2 = AutoMappedVoOneToManyEntity2
             .builder()
-            .setValue("VoLowerLevel2")
+            .value("VoLowerLevel2")
             .build();
 
         AutoMappedVoOneToManyEntity vo = AutoMappedVoOneToManyEntity
             .builder()
-            .setValue("Value")
-            .setOneToManySet(Set.of(
+            .value("Value")
+            .oneToManySet(Set.of(
                 lowerVo1,
                 lowerVo2
             ))

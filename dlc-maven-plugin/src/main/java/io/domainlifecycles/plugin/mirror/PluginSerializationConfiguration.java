@@ -54,7 +54,10 @@ import java.util.List;
  */
 public class PluginSerializationConfiguration {
 
-    @Parameter(property = "fileName", defaultValue = "mirror.json")
+    private static final String DEFAULT_MIRROR_JSON_FILE_NAME = "mirror.json";
+
+    // Maven doesn't apply defaultValue to the fields of a nested configuration object, see getFileName()
+    @Parameter(property = "fileName", defaultValue = DEFAULT_MIRROR_JSON_FILE_NAME)
     private String fileName;
 
     @Parameter(property = "domainModelPackages", required = true)
@@ -80,12 +83,12 @@ public class PluginSerializationConfiguration {
      * Retrieves the name of the file associated with this configuration.
      *
      * The file name represents the intended name for the JSON output
-     * as defined in the plugin's serialization configuration.
+     * as defined in the plugin's serialization configuration, {@code mirror.json} if none is defined.
      *
      * @return the name of the file to be used for JSON output
      */
     public String getFileName() {
-        return fileName;
+        return fileName == null || fileName.isBlank() ? DEFAULT_MIRROR_JSON_FILE_NAME : fileName;
     }
 
     /**

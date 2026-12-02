@@ -37,13 +37,13 @@ public class VehicleExtendedRepository_ITest extends BasePersistence_ITest {
     public void testInsertCar() {
         //given
         CarWithEngine car = CarWithEngine.builder()
-            .setId(new VehicleExtendedId(1l))
-            .setBrand(CarWithEngine.Brand.AUDI)
-            .setLengthCm(350)
-            .setEngine(Engine.builder()
-                .setId(new EngineId(1l))
-                .setPs(400)
-                .setType(Engine.EngineType.ELECTRIC)
+            .id(new VehicleExtendedId(1l))
+            .brand(CarWithEngine.Brand.AUDI)
+            .lengthCm(350)
+            .engine(Engine.builder()
+                .id(new EngineId(1l))
+                .ps(400)
+                .type(Engine.EngineType.ELECTRIC)
                 .build())
             .build();
         persistenceEventTestHelper.resetEventsCaught();
@@ -65,13 +65,13 @@ public class VehicleExtendedRepository_ITest extends BasePersistence_ITest {
     public void testUpdateCar() {
         //given
         CarWithEngine car = CarWithEngine.builder()
-            .setId(new VehicleExtendedId(1l))
-            .setBrand(CarWithEngine.Brand.AUDI)
-            .setLengthCm(350)
-            .setEngine(Engine.builder()
-                .setId(new EngineId(1l))
-                .setPs(400)
-                .setType(Engine.EngineType.ELECTRIC)
+            .id(new VehicleExtendedId(1l))
+            .brand(CarWithEngine.Brand.AUDI)
+            .lengthCm(350)
+            .engine(Engine.builder()
+                .id(new EngineId(1l))
+                .ps(400)
+                .type(Engine.EngineType.ELECTRIC)
                 .build())
             .build();
         CarWithEngine inserted = (CarWithEngine) vehicleRepository.insert(car);
@@ -93,13 +93,13 @@ public class VehicleExtendedRepository_ITest extends BasePersistence_ITest {
     public void testDeleteCar() {
         //given
         CarWithEngine car = CarWithEngine.builder()
-            .setId(new VehicleExtendedId(1l))
-            .setBrand(CarWithEngine.Brand.AUDI)
-            .setLengthCm(350)
-            .setEngine(Engine.builder()
-                .setId(new EngineId(1l))
-                .setPs(400)
-                .setType(Engine.EngineType.ELECTRIC)
+            .id(new VehicleExtendedId(1l))
+            .brand(CarWithEngine.Brand.AUDI)
+            .lengthCm(350)
+            .engine(Engine.builder()
+                .id(new EngineId(1l))
+                .ps(400)
+                .type(Engine.EngineType.ELECTRIC)
                 .build())
             .build();
         CarWithEngine inserted = (CarWithEngine) vehicleRepository.insert(car);
@@ -123,18 +123,18 @@ public class VehicleExtendedRepository_ITest extends BasePersistence_ITest {
         //given
         var components = new ArrayList<BikeComponent>();
         components.add(BikeComponent.builder()
-            .setManufacturer("Shimano")
-            .setType(BikeComponent.BikeComponentType.BREAKS)
+            .manufacturer("Shimano")
+            .type(BikeComponent.BikeComponentType.BREAKS)
             .build());
         components.add(BikeComponent.builder()
-            .setManufacturer("Canyon")
-            .setType(BikeComponent.BikeComponentType.FRAME)
+            .manufacturer("Canyon")
+            .type(BikeComponent.BikeComponentType.FRAME)
             .build());
         BikeWithComponents bike = BikeWithComponents.builder()
-            .setId(new VehicleExtendedId(1l))
-            .setGears(18)
-            .setLengthCm(150)
-            .setBikeComponents(components)
+            .id(new VehicleExtendedId(1l))
+            .gears(18)
+            .lengthCm(150)
+            .bikeComponents(components)
             .build();
         persistenceEventTestHelper.resetEventsCaught();
         //when
@@ -156,18 +156,18 @@ public class VehicleExtendedRepository_ITest extends BasePersistence_ITest {
         //given
         var components = new ArrayList<BikeComponent>();
         components.add(BikeComponent.builder()
-            .setManufacturer("Shimano")
-            .setType(BikeComponent.BikeComponentType.BREAKS)
+            .manufacturer("Shimano")
+            .type(BikeComponent.BikeComponentType.BREAKS)
             .build());
         components.add(BikeComponent.builder()
-            .setManufacturer("Canyon")
-            .setType(BikeComponent.BikeComponentType.FRAME)
+            .manufacturer("Canyon")
+            .type(BikeComponent.BikeComponentType.FRAME)
             .build());
         BikeWithComponents bike = BikeWithComponents.builder()
-            .setId(new VehicleExtendedId(1l))
-            .setGears(18)
-            .setLengthCm(150)
-            .setBikeComponents(components)
+            .id(new VehicleExtendedId(1l))
+            .gears(18)
+            .lengthCm(150)
+            .bikeComponents(components)
             .build();
         BikeWithComponents inserted = (BikeWithComponents) vehicleRepository.insert(bike);
         BikeWithComponents insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
@@ -189,18 +189,18 @@ public class VehicleExtendedRepository_ITest extends BasePersistence_ITest {
         //given
         var components = new ArrayList<BikeComponent>();
         components.add(BikeComponent.builder()
-            .setManufacturer("Shimano")
-            .setType(BikeComponent.BikeComponentType.BREAKS)
+            .manufacturer("Shimano")
+            .type(BikeComponent.BikeComponentType.BREAKS)
             .build());
         components.add(BikeComponent.builder()
-            .setManufacturer("Canyon")
-            .setType(BikeComponent.BikeComponentType.FRAME)
+            .manufacturer("Canyon")
+            .type(BikeComponent.BikeComponentType.FRAME)
             .build());
         BikeWithComponents bike = BikeWithComponents.builder()
-            .setId(new VehicleExtendedId(1l))
-            .setGears(18)
-            .setLengthCm(150)
-            .setBikeComponents(components)
+            .id(new VehicleExtendedId(1l))
+            .gears(18)
+            .lengthCm(150)
+            .bikeComponents(components)
             .build();
         BikeWithComponents inserted = (BikeWithComponents) vehicleRepository.insert(bike);
         persistenceEventTestHelper.resetEventsCaught();
@@ -226,27 +226,27 @@ public class VehicleExtendedRepository_ITest extends BasePersistence_ITest {
         //given
         var components = new ArrayList<BikeComponent>();
         components.add(BikeComponent.builder()
-            .setManufacturer("Shimano")
-            .setType(BikeComponent.BikeComponentType.BREAKS)
+            .manufacturer("Shimano")
+            .type(BikeComponent.BikeComponentType.BREAKS)
             .build());
         components.add(BikeComponent.builder()
-            .setManufacturer("Canyon")
-            .setType(BikeComponent.BikeComponentType.FRAME)
+            .manufacturer("Canyon")
+            .type(BikeComponent.BikeComponentType.FRAME)
             .build());
         BikeWithComponents bike = BikeWithComponents.builder()
-            .setId(new VehicleExtendedId(1l))
-            .setGears(18)
-            .setLengthCm(150)
-            .setBikeComponents(components)
+            .id(new VehicleExtendedId(1l))
+            .gears(18)
+            .lengthCm(150)
+            .bikeComponents(components)
             .build();
         CarWithEngine car = CarWithEngine.builder()
-            .setId(new VehicleExtendedId(2l))
-            .setBrand(CarWithEngine.Brand.AUDI)
-            .setLengthCm(350)
-            .setEngine(Engine.builder()
-                .setId(new EngineId(1l))
-                .setPs(400)
-                .setType(Engine.EngineType.ELECTRIC)
+            .id(new VehicleExtendedId(2l))
+            .brand(CarWithEngine.Brand.AUDI)
+            .lengthCm(350)
+            .engine(Engine.builder()
+                .id(new EngineId(1l))
+                .ps(400)
+                .type(Engine.EngineType.ELECTRIC)
                 .build())
             .build();
         persistenceEventTestHelper.resetEventsCaught();

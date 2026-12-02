@@ -30,7 +30,7 @@ import io.domainlifecycles.domain.types.ValueObject;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Builder;
 
-@Builder(setterPrefix = "set")
+@Builder
 public record RecordVo(@NotEmpty String value1, Long value2) implements ValueObject {
 
     public RecordVo(String value1, Long value2) {

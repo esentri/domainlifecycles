@@ -103,7 +103,7 @@ public class TypeTestValueObject extends ValueObjectBase {
     public TypeTestValueObject() {
     }
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TypeTestValueObject(boolean aBoolean,
                                char aChar,
                                String string,

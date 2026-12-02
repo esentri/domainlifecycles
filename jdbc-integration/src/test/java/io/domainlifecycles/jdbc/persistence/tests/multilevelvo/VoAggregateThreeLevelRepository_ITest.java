@@ -148,7 +148,7 @@ public class VoAggregateThreeLevelRepository_ITest extends JdbcBasePersistence_I
         VoAggregateThreeLevel r = TestDataGenerator.buildVoAggregateThreeLevelMiddle();
         VoAggregateThreeLevel inserted = voAggregateThreeLevelRepository.insert(r);
         VoAggregateThreeLevel copy = persistenceEventTestHelper.kryo.copy(inserted);
-        copy.setComplexVo(ComplexVo.builder().setValueA("NEW").build());
+        copy.setComplexVo(ComplexVo.builder().valueA("NEW").build());
         persistenceEventTestHelper.resetEventsCaught();
 
         //when
@@ -223,7 +223,7 @@ public class VoAggregateThreeLevelRepository_ITest extends JdbcBasePersistence_I
         //when
 
         copy.setThreeLevelVo(null);
-        copy.setComplexVo(ComplexVo.builder().setValueB(SimpleVo.builder().setValue("NEW").build()).build());
+        copy.setComplexVo(ComplexVo.builder().valueB(SimpleVo.builder().value("NEW").build()).build());
         copy.setInfo("Neu1111");
 
         VoAggregateThreeLevel updated = voAggregateThreeLevelRepository.update(copy);
@@ -247,7 +247,7 @@ public class VoAggregateThreeLevelRepository_ITest extends JdbcBasePersistence_I
         VoAggregateThreeLevel copy = persistenceEventTestHelper.kryo.copy(inserted);
         persistenceEventTestHelper.resetEventsCaught();
         //when
-        copy.setComplexVo(ComplexVo.builder().setValueA("NEW").build());
+        copy.setComplexVo(ComplexVo.builder().valueA("NEW").build());
         VoAggregateThreeLevel updated = voAggregateThreeLevelRepository.update(copy);
 
         //then
@@ -268,9 +268,9 @@ public class VoAggregateThreeLevelRepository_ITest extends JdbcBasePersistence_I
         persistenceEventTestHelper.resetEventsCaught();
         //when
         copy.setThreeLevelVo(ThreeLevelVo.builder()
-            .setOwnValue(5)
-            .setLevelTwoA(ThreeLevelVoLevelTwo.builder()
-                .setLevelThreeB(ThreeLevelVoLevelThree.builder().setText("heyho").build()
+            .ownValue(5)
+            .levelTwoA(ThreeLevelVoLevelTwo.builder()
+                .levelThreeB(ThreeLevelVoLevelThree.builder().text("heyho").build()
                 )
                 .build())
             .build());
@@ -295,11 +295,11 @@ public class VoAggregateThreeLevelRepository_ITest extends JdbcBasePersistence_I
         persistenceEventTestHelper.resetEventsCaught();
         //when
         copy.setComplexVo(ComplexVo.builder()
-            .setValueA("newA")
-            .setValueB(
+            .valueA("newA")
+            .valueB(
                 SimpleVo
                     .builder()
-                    .setValue("newB")
+                    .value("newB")
                     .build()
             )
             .build());

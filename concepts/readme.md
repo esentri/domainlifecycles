@@ -642,20 +642,20 @@ public final class OrderPlacementService implements OrderPlacementOperations {
     public Order placeOrder(final PlaceOrder placeOrder) {
         var placed = orderRepository.insert(
                 Order.builder()
-                        .setId(orderRepository.newOrderId())
-                        .setCustomerId(placeOrder.customerId())
-                        .setStatus(OrderStatus.PENDING)
-                        .setCreation(Instant.now())
-                        .setItems(
+                        .id(orderRepository.newOrderId())
+                        .customerId(placeOrder.customerId())
+                        .status(OrderStatus.PENDING)
+                        .creation(Instant.now())
+                        .items(
                                 placeOrder.items()
                                         .stream()
                                         .map(item ->
                                                 OrderItem
                                                         .builder()
-                                                        .setId(orderRepository.newOrderItemId())
-                                                        .setProductId(item.productId())
-                                                        .setQuantity(item.quantity())
-                                                        .setProductPrice(
+                                                        .id(orderRepository.newOrderItemId())
+                                                        .productId(item.productId())
+                                                        .quantity(item.quantity())
+                                                        .productPrice(
                                                                 productRepository
                                                                         .find(item.productId())
                                                                         .map(Product::getPrice)
@@ -715,9 +715,9 @@ public class OrderFactory implements Factory {
 
     public Order createFor(PlaceOrder placeOrder) {
         return Order.builder()
-            .setId(orderRepository.newOrderId())
-            .setCustomerId(placeOrder.customerId())
-            .setStatus(OrderStatus.PENDING)
+            .id(orderRepository.newOrderId())
+            .customerId(placeOrder.customerId())
+            .status(OrderStatus.PENDING)
             .build();
     }
 }

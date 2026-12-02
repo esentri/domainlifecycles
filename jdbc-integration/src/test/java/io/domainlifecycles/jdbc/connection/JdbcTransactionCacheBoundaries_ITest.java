@@ -118,7 +118,7 @@ class JdbcTransactionCacheBoundaries_ITest {
     private TestRootSimpleId insertedRoot(JdbcDomainPersistenceProvider provider) {
         var id = (TestRootSimpleId) new JdbcEntityIdentityProvider(provider.connectionProvider, provider.dialect)
             .provideFor(TestRootSimple.class.getName());
-        repository(provider).insert(TestRootSimple.builder().setId(id).setName(ORIGINAL).build());
+        repository(provider).insert(TestRootSimple.builder().id(id).name(ORIGINAL).build());
         return id;
     }
 
@@ -132,18 +132,18 @@ class JdbcTransactionCacheBoundaries_ITest {
     private TestRootOneToManyId insertedAggregate(JdbcDomainPersistenceProvider provider) {
         var id = new TestRootOneToManyId(newId());
         aggregates(provider).insert(TestRootOneToMany.builder()
-            .setId(id)
-            .setName(ORIGINAL)
-            .setTestEntityOneToManyList(new ArrayList<>(List.of(child(id, KEPT), child(id, REMOVED))))
+            .id(id)
+            .name(ORIGINAL)
+            .testEntityOneToManyList(new ArrayList<>(List.of(child(id, KEPT), child(id, REMOVED))))
             .build());
         return id;
     }
 
     private static TestEntityOneToMany child(TestRootOneToManyId rootId, String name) {
         return TestEntityOneToMany.builder()
-            .setId(new TestEntityOneToManyId(newId()))
-            .setName(name)
-            .setTestRootId(rootId)
+            .id(new TestEntityOneToManyId(newId()))
+            .name(name)
+            .testRootId(rootId)
             .build();
     }
 

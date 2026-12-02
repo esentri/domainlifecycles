@@ -23,9 +23,9 @@ public class TestRootOneToOneFollowingJooqRecordMapper extends AbstractRecordMap
         TestRootOneToOneFollowingRecord testRootOneToOneFollowingRecord = record.into(
             Tables.TEST_ROOT_ONE_TO_ONE_FOLLOWING);
         return new InnerClassDomainObjectBuilder<>(TestRootOneToOneFollowing.builder()
-            .setId(new TestRootOneToOneFollowingId(testRootOneToOneFollowingRecord.getId()))
-            .setName(testRootOneToOneFollowingRecord.getName())
-            .setConcurrencyVersion(testRootOneToOneFollowingRecord.getConcurrencyVersion()));
+            .id(new TestRootOneToOneFollowingId(testRootOneToOneFollowingRecord.getId()))
+            .name(testRootOneToOneFollowingRecord.getName())
+            .concurrencyVersion(testRootOneToOneFollowingRecord.getConcurrencyVersion()));
     }
 
     @Override

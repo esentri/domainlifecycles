@@ -34,7 +34,7 @@ public class SimpleVo extends ValueObjectBase {
 
     private final String value;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public SimpleVo(String value
     ) {
         this.value = value;

@@ -24,9 +24,9 @@ public class TestManyToManyAJdbcRecordMapper extends AbstractRecordMapper<JdbcRe
             return null;
         }
         return new InnerClassDomainObjectBuilder<>(TestEntityManyToManyA.builder()
-            .setId(new TestEntityManyToManyAId((Long) record.get(PhysicalNames.name("ID"))))
-            .setName((String) record.get(PhysicalNames.name("NAME")))
-            .setConcurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
+            .id(new TestEntityManyToManyAId((Long) record.get(PhysicalNames.name("ID"))))
+            .name((String) record.get(PhysicalNames.name("NAME")))
+            .concurrencyVersion((Long) record.get(PhysicalNames.name("CONCURRENCY_VERSION"))));
     }
 
     @Override

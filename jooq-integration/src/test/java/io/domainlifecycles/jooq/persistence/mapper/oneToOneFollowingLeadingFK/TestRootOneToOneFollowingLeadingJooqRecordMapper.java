@@ -21,9 +21,9 @@ public class TestRootOneToOneFollowingLeadingJooqRecordMapper extends AbstractRe
         TestRootOneToOneFollowingLeadingRecord testRootOneToOneFollowingLeadingRecord = record.into(
             Tables.TEST_ROOT_ONE_TO_ONE_FOLLOWING_LEADING);
         return new InnerClassDomainObjectBuilder<>(TestRootOneToOneFollowingLeading.builder()
-            .setId(new TestRootOneToOneFollowingLeadingId(testRootOneToOneFollowingLeadingRecord.getId()))
-            .setName(testRootOneToOneFollowingLeadingRecord.getName())
-            .setConcurrencyVersion(testRootOneToOneFollowingLeadingRecord.getConcurrencyVersion()));
+            .id(new TestRootOneToOneFollowingLeadingId(testRootOneToOneFollowingLeadingRecord.getId()))
+            .name(testRootOneToOneFollowingLeadingRecord.getName())
+            .concurrencyVersion(testRootOneToOneFollowingLeadingRecord.getConcurrencyVersion()));
     }
 
     @Override

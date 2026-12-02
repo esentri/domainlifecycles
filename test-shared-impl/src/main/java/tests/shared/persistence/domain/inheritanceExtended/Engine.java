@@ -38,7 +38,7 @@ public class Engine extends EntityBase<EngineId> {
     private EngineType type;
     private int ps;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public Engine(long concurrencyVersion, EngineId id, EngineType type, int ps) {
         super(concurrencyVersion);
         this.id = id;

@@ -44,7 +44,7 @@ public class TestRootArray extends AggregateRootBase<TestRootArrayId> {
     private byte[] payload;
     private CryptoVo cryptoVo;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootArray(TestRootArrayId id,
                          long concurrencyVersion,
                          String name,

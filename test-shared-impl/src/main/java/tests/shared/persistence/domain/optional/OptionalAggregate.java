@@ -51,7 +51,7 @@ public class OptionalAggregate extends AggregateRootBase<OptionalAggregateId> {
     private List<RefValueObject> refValueObjectList;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public OptionalAggregate(OptionalAggregateId id,
                              long concurrencyVersion,
                              String mandatoryText,

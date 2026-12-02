@@ -48,7 +48,7 @@ public class RootIdEnumList extends AggregateRootBase<RootIdEnumListId> {
     private List<ValueWithLists> valueWithListsList;
     private EntityIdEnumList entity;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public RootIdEnumList(RootIdEnumListId id,
                           String name,
                           EntityIdEnumList entity,

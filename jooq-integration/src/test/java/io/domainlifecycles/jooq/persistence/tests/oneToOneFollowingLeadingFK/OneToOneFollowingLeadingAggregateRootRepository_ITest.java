@@ -192,9 +192,9 @@ public class OneToOneFollowingLeadingAggregateRootRepository_ITest extends BaseP
 
         TestEntityAOneToOneFollowingLeading testEntityAOneToOneFollowingLeading =
             TestEntityAOneToOneFollowingLeading.builder()
-                .setName("TestEntityAdded")
-                .setId(new TestEntityAOneToOneFollowingLeadingId(3L))
-                .setTestRootId(insertedCopy.getId())
+                .name("TestEntityAdded")
+                .id(new TestEntityAOneToOneFollowingLeadingId(3L))
+                .testRootId(insertedCopy.getId())
                 .build();
 
         insertedCopy.setTestEntityAOneToOneFollowingLeading(testEntityAOneToOneFollowingLeading);
@@ -222,8 +222,8 @@ public class OneToOneFollowingLeadingAggregateRootRepository_ITest extends BaseP
 
         TestEntityBOneToOneFollowingLeading testEntityBOneToOneFollowingLeading =
             TestEntityBOneToOneFollowingLeading.builder()
-                .setName("TestEntityAdded")
-                .setId(new TestEntityBOneToOneFollowingLeadingId(3L))
+                .name("TestEntityAdded")
+                .id(new TestEntityBOneToOneFollowingLeadingId(3L))
                 .build();
 
         insertedCopy.setTestEntityBOneToOneFollowingLeading(testEntityBOneToOneFollowingLeading);
@@ -251,15 +251,15 @@ public class OneToOneFollowingLeadingAggregateRootRepository_ITest extends BaseP
 
         TestEntityBOneToOneFollowingLeading testEntityBOneToOneFollowingLeading =
             TestEntityBOneToOneFollowingLeading.builder()
-                .setName("TestEntityBAdded")
-                .setId(new TestEntityBOneToOneFollowingLeadingId(3L))
+                .name("TestEntityBAdded")
+                .id(new TestEntityBOneToOneFollowingLeadingId(3L))
                 .build();
 
         TestEntityAOneToOneFollowingLeading testEntityAOneToOneFollowingLeading =
             TestEntityAOneToOneFollowingLeading.builder()
-                .setName("TestEntityAAdded")
-                .setId(new TestEntityAOneToOneFollowingLeadingId(3L))
-                .setTestRootId(insertedCopy.getId())
+                .name("TestEntityAAdded")
+                .id(new TestEntityAOneToOneFollowingLeadingId(3L))
+                .testRootId(insertedCopy.getId())
                 .build();
 
         insertedCopy.setTestEntityBOneToOneFollowingLeading(testEntityBOneToOneFollowingLeading);

@@ -35,7 +35,7 @@ public class Car extends Vehicle {
     private Brand brand;
 
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public Car(VehicleId id, long concurrencyVersion, Integer lengthCm, Brand brand) {
         super(id, concurrencyVersion, lengthCm);
         this.brand = brand;

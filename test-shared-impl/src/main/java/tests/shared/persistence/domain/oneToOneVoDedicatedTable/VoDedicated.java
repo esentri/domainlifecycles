@@ -29,6 +29,6 @@ package tests.shared.persistence.domain.oneToOneVoDedicatedTable;
 import io.domainlifecycles.domain.types.ValueObject;
 import lombok.Builder;
 
-@Builder(setterPrefix = "set")
+@Builder
 public record VoDedicated(String name) implements ValueObject {
 }

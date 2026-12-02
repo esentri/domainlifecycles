@@ -36,7 +36,7 @@ public class ThreeLevelVoLevelThree extends ValueObjectBase {
     private final String text;
     private final String another;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public ThreeLevelVoLevelThree(String text, String another
     ) {
         this.text = text;

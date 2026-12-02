@@ -61,7 +61,7 @@ public class TestRootTemporal extends AggregateRootBase<TestRootTemporalId> {
     private OffsetDateTime offsetDateTime;
     private OffsetTime offsetTime;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootTemporal(TestRootTemporalId id,
                             long concurrencyVersion,
                             LocalDate localDate,

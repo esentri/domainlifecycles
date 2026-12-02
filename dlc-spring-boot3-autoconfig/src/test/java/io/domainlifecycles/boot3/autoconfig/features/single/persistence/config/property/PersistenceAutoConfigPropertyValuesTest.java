@@ -86,8 +86,8 @@ public class PersistenceAutoConfigPropertyValuesTest {
         );
 
         TestRootSimple trs = TestRootSimple.builder()
-            .setId(new TestRootSimpleId(1L))
-            .setName("TestRoot")
+            .id(new TestRootSimpleId(1L))
+            .name("TestRoot")
             .build();
         persistenceEventTestHelper.resetEventsCaught();
 

@@ -39,7 +39,7 @@ public class TestRootOneToOneVoDedicated extends AggregateRootBase<TestRootOneTo
     private String name;
     private VoDedicated vo;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestRootOneToOneVoDedicated(TestRootOneToOneVoDedicatedId id,
                                        long concurrencyVersion,
                                        String name,

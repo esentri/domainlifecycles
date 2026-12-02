@@ -59,8 +59,8 @@ class JooqPersistenceDisabledByPropertyTest {
         );
 
         TestRootSimple trs = TestRootSimple.builder()
-            .setId(new TestRootSimpleId(3L))
-            .setName("TestRootJooqDisabled")
+            .id(new TestRootSimpleId(3L))
+            .name("TestRootJooqDisabled")
             .build();
         persistenceEventTestHelper.resetEventsCaught();
 

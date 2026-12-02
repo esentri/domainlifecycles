@@ -42,7 +42,7 @@ public class VoEntity extends EntityBase<VoEntityId> {
     private Set<VoOneToManyEntity> valueObjectsOneToMany;
     private ComplexVo myComplexVo;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public VoEntity(VoEntityId id,
                     VoAggregateRootId rootId,
                     long concurrencyVersion,

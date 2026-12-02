@@ -27,13 +27,20 @@
 package io.domainlifecycles.jooq.imp;
 
 import io.domainlifecycles.jooq.imp.provider.JooqDomainPersistenceProvider;
+import io.domainlifecycles.persistence.exception.DLCOptimisticLockingException;
 import io.domainlifecycles.persistence.repository.persister.BasePersister;
 import io.domainlifecycles.persistence.repository.persister.Persister;
 import org.jooq.DSLContext;
 import org.jooq.UpdatableRecord;
+import org.jooq.exception.DataChangedException;
 
 /**
  * jOOQ specific implementation of a {@link Persister}.
+ * <p>
+ * Optimistic locking is done by jOOQ itself (see {@code Settings#setExecuteWithOptimisticLocking}). A conflict it
+ * detects on {@code UPDATE}/{@code DELETE} - signalled by jOOQ's {@link DataChangedException} - is rethrown as
+ * {@link DLCOptimisticLockingException} with the jOOQ exception as cause, the same exception {@code JdbcPersister}
+ * throws, so a conflict is detected the same way with both persistence implementations.
  *
  * @author Mario Herb
  */
@@ -70,7 +77,11 @@ public class JooqPersister extends BasePersister<UpdatableRecord<?>> implements 
     @Override
     protected void doUpdate(UpdatableRecord<?> record) {
         record.attach(dslContext.configuration());
-        record.update();
+        try {
+            record.update();
+        } catch (DataChangedException e) {
+            throw optimisticLockConflict(record, e);
+        }
     }
 
     /**
@@ -79,7 +90,11 @@ public class JooqPersister extends BasePersister<UpdatableRecord<?>> implements 
     @Override
     protected void doDelete(UpdatableRecord<?> record) {
         record.attach(dslContext.configuration());
-        record.delete();
+        try {
+            record.delete();
+        } catch (DataChangedException e) {
+            throw optimisticLockConflict(record, e);
+        }
     }
 
     /**
@@ -89,7 +104,17 @@ public class JooqPersister extends BasePersister<UpdatableRecord<?>> implements 
     protected void doIncreaseVersion(UpdatableRecord<?> record) {
         record.attach(dslContext.configuration());
         record.changed(true);
-        record.update();
+        try {
+            record.update();
+        } catch (DataChangedException e) {
+            throw optimisticLockConflict(record, e);
+        }
+    }
+
+    private DLCOptimisticLockingException optimisticLockConflict(UpdatableRecord<?> record, DataChangedException e) {
+        var key = record.key();
+        var primaryKeyValue = key.size() == 1 ? key.get(0) : key.intoList();
+        return new DLCOptimisticLockingException(record.getTable().getName(), primaryKeyValue, e);
     }
 
 }

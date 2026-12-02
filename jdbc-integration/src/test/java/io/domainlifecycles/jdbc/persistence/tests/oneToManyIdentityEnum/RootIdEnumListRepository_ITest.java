@@ -242,8 +242,8 @@ public class RootIdEnumListRepository_ITest extends JdbcBasePersistence_ITest {
         var originalEntity = insertedCopy.getEntity();
         insertedCopy.setEntity(EntityIdEnumList
             .builder()
-                .setId(new EntityIdEnumList.EntityIdEnumListId(22l))
-                .setConcurrencyVersion(22)
+                .id(new EntityIdEnumList.EntityIdEnumListId(22l))
+                .concurrencyVersion(22)
             .build());
         persistenceEventTestHelper.resetEventsCaught();
         //when
@@ -546,8 +546,8 @@ public class RootIdEnumListRepository_ITest extends JdbcBasePersistence_ITest {
         RootIdEnumList insertedCopy = persistenceEventTestHelper.kryo.copy(inserted);
 
         var newElement = ValueWithLists.builder()
-            .setEnums(List.of(tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.ONE))
-            .setIds(List.of(new MyId(30l)))
+            .enums(List.of(tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.ONE))
+            .ids(List.of(new MyId(30l)))
             .build();
         insertedCopy.getValueWithListsList().add(newElement);
 
@@ -596,8 +596,8 @@ public class RootIdEnumListRepository_ITest extends JdbcBasePersistence_ITest {
 
         var replacedElement = insertedCopy.getValueWithListsList().get(0);
         var replacementElement = ValueWithLists.builder()
-            .setEnums(List.of(tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.TWO))
-            .setIds(List.of(new MyId(40l), new MyId(41l)))
+            .enums(List.of(tests.shared.persistence.domain.oneToManyIdentityEnum.MyEnum.TWO))
+            .ids(List.of(new MyId(40l), new MyId(41l)))
             .build();
         insertedCopy.getValueWithListsList().set(0, replacementElement);
 

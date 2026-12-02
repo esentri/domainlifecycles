@@ -1,6 +1,7 @@
 package io.domainlifecycles.jdbc.persistence.tests.simple;
 
 import io.domainlifecycles.jdbc.persistence.JdbcBasePersistence_ITest;
+import io.domainlifecycles.persistence.exception.DLCOptimisticLockingException;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -76,4 +77,24 @@ public class SimpleAggregateRootRepository_ITest extends JdbcBasePersistence_ITe
         persistenceEventTestHelper.addExpectedEvent(PersistenceEvent.PersistenceEventType.DELETED, deleted.get());
         persistenceEventTestHelper.assertEvents();
     }
+
+    @Test
+    public void testConcurrentUpdateSimpleEntityFailsWithOptimisticLockingConflict() {
+        //given
+        TestRootSimple inserted = simpleAggregateRootRepository.insert(TestDataGenerator.buildTestRootSimple());
+        TestRootSimple firstCopy = persistenceEventTestHelper.kryo.copy(inserted);
+        TestRootSimple secondCopy = persistenceEventTestHelper.kryo.copy(inserted);
+        firstCopy.setName("FIRST");
+        simpleAggregateRootRepository.update(firstCopy);
+        secondCopy.setName("SECOND");
+        //when
+        //then
+        Assertions.assertThatThrownBy(() -> simpleAggregateRootRepository.update(secondCopy))
+            .isInstanceOf(DLCOptimisticLockingException.class)
+            .hasMessageContaining("Optimistic locking conflict");
+        Optional<TestRootSimple> found = simpleAggregateRootRepository
+            .findResultById(inserted.getId()).resultValue();
+        Assertions.assertThat(found).hasValueSatisfying(r -> Assertions.assertThat(r.getName()).isEqualTo("FIRST"));
+    }
+
 }

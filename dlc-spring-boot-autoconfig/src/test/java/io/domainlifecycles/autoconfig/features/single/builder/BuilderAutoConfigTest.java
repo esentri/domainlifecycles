@@ -74,7 +74,7 @@ public class BuilderAutoConfigTest {
 
     @Test
     public void testBuild() {
-        var aggregateRootTestBuilder = TestRootSimple.builder().setId(new TestRootSimpleId(5L)).setName("Test-Name");
+        var aggregateRootTestBuilder = TestRootSimple.builder().id(new TestRootSimpleId(5L)).name("Test-Name");
         var innerBuilder = new InnerClassDomainObjectBuilder<>(aggregateRootTestBuilder);
         var built = innerBuilder.build();
         assertThat(built).isNotNull();

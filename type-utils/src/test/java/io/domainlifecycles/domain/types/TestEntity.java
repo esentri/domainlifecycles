@@ -9,7 +9,7 @@ public class TestEntity extends EntityBase<TestEntityId> {
 
     public TestEntityId id;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public TestEntity(TestEntityId id, long concurrencyVersion) {
         super(concurrencyVersion);
         this.id = id;

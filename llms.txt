@@ -111,13 +111,13 @@ Key features:
      processed commands
    - Domain diagrams can be reduced to just the classes taking part in one such flow
    - JSON (de)serialization of an analysis result (Jackson 2/3), so it can be produced once (e.g. in
-     a build step) and consumed elsewhere, e.g. by an external diagram viewer tool
+     a build step) and consumed elsewhere, e.g. by the DLC Diagram Viewer (https://github.com/esentri/diagram-viewer)
 
 10. Plugins (Gradle / Maven)
    - Build-time generation of domain diagrams, optionally restricted to a flow (see above)
    - Exporting Domain Mirror at build time (no runtime reflection needed)
-   - Uploading the domain model (and, optionally, the static analysis result) to a Diagram Viewer
-     instance as part of the build
+   - Uploading the domain model (and, optionally, the static analysis result) to a DLC Diagram Viewer
+     instance (https://github.com/esentri/diagram-viewer) as part of the build
    - Not part of the Spring Boot starters - added as a separate build plugin
      (io.domainlifecycles.dlc-gradle-plugin / dlc-maven-plugin)
 
@@ -136,10 +136,10 @@ For a full working example:
 
 ## Recommended dependency setup
 For Spring Boot 4.x apps:
-- io.domainlifecycles:spring-boot-starter:3.5.0
+- io.domainlifecycles:spring-boot-starter:3.5.1
 
 For Spring Boot 3.x apps:
-- io.domainlifecycles:spring-boot3-starter:3.5.0
+- io.domainlifecycles:spring-boot3-starter:3.5.1
 
 These starters pull in the appropriate DLC modules and integrations, including both persistence backends
 (`jooq-integration` and `jdbc-integration`) - the Spring autoconfig picks the right one automatically: jOOQ

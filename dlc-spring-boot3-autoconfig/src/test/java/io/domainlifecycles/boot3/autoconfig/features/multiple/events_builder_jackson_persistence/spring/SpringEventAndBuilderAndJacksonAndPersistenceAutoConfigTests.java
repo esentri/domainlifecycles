@@ -112,7 +112,7 @@ public class SpringEventAndBuilderAndJacksonAndPersistenceAutoConfigTests {
 
     @Test
     public void testTestRootSimpleJacksonMapping() throws JsonProcessingException {
-        TestRootSimple testRootSimple = TestRootSimple.builder().setId(new TestRootSimpleId(1L)).setName("TEST").build();
+        TestRootSimple testRootSimple = TestRootSimple.builder().id(new TestRootSimpleId(1L)).name("TEST").build();
         String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(testRootSimple);
 
         TestRootSimple mappedTestRootSimple = objectMapper.readValue(json, TestRootSimple.class);
@@ -130,8 +130,8 @@ public class SpringEventAndBuilderAndJacksonAndPersistenceAutoConfigTests {
         );
 
         TestRootSimple trs = TestRootSimple.builder()
-            .setId(new TestRootSimpleId(1L))
-            .setName("TestRoot")
+            .id(new TestRootSimpleId(1L))
+            .name("TestRoot")
             .build();
         persistenceEventTestHelper.resetEventsCaught();
 
@@ -148,7 +148,7 @@ public class SpringEventAndBuilderAndJacksonAndPersistenceAutoConfigTests {
 
     @Test
     public void testBuild() {
-        var aggregateRootTestBuilder = TestRootSimple.builder().setId(new TestRootSimpleId(5L)).setName("Test-Name");
+        var aggregateRootTestBuilder = TestRootSimple.builder().id(new TestRootSimpleId(5L)).name("Test-Name");
         var innerBuilder = new InnerClassDomainObjectBuilder<>(aggregateRootTestBuilder);
         var built = innerBuilder.build();
         assertThat(built).isNotNull();

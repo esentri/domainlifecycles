@@ -21,7 +21,7 @@ public class VoOneToManyEntityJooqRecordMapper extends AbstractRecordMapper<VoOn
         }
         VoOneToManyEntityRecord voOneToManyEntityRecord = record.into(Tables.VO_ONE_TO_MANY_ENTITY);
         return new InnerClassDomainObjectBuilder<>(VoOneToManyEntity.builder()
-            .setValue(voOneToManyEntityRecord.getValue()));
+            .value(voOneToManyEntityRecord.getValue()));
     }
 
     @Override

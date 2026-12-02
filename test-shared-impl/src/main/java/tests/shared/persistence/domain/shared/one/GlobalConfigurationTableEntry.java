@@ -36,7 +36,7 @@ public class GlobalConfigurationTableEntry extends Entry<GlobalConfigurationTabl
     private GlobalConfigurationTableEntryId id;
     private ConfigurationId configurationId;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public GlobalConfigurationTableEntry(
         ConfigurationId configurationId,
         GlobalConfigurationTableEntryId id,

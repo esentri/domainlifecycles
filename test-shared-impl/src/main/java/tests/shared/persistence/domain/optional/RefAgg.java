@@ -40,7 +40,7 @@ public class RefAgg extends AggregateRootBase<RefAggId> {
     private String mandatoryText;
     private Optional<String> optionalText;
 
-    @Builder(setterPrefix = "set")
+    @Builder
     public RefAgg(RefAggId id,
                   long concurrencyVersion,
                   String mandatoryText,
